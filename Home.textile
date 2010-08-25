@@ -1,1 +1,2 @@
-Welcome to the arachni wiki!
+You're probably looking for help, there's nothing here yet but give the docs a shot:
+"http://zapotek.github.com/arachni/":http://zapotek.github.com/arachni/
