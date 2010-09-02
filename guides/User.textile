@@ -3,7 +3,6 @@ Alright, let's dive right in.
 Let's start by looking at the help output of Arachni.
 
 <pre>
-<code>
 $ ./arachni_cli.rb -h
 Arachni v0.1 [0.1] initiated.
        Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
@@ -20,9 +19,6 @@ Arachni v0.1 [0.1] initiated.
   
     -h
     --help                      output this
-    
-    -r
-    --resume                    resume suspended session
     
     -v                          be verbose
 
@@ -141,4 +137,127 @@ Arachni v0.1 [0.1] initiated.
                                   (default: http)
     
 </pre>
-</code>
+
+There are a lot of options, costumizations and tweaks you can use but fear not don't let yourself be overwhelmed. 
+This guide will walk you through each and everyone one of them and teach you how to use them in order to make your scans as efficient as possible.
+
+If you intend to scan big and complex sites it's best that you read through this guide and evaluate all available options.
+
+h2. General
+
+h3. Verbosity (-v)
+
+When verbosity is enabled Arachni will give you detailed information about what's going on during the whole process.
+
+h4. Examples
+
+h5. Verbose mode disabled
+
+Observe that there's no "-v" flag in the following run. 
+_Don't worry about the rest of the parameters right now._
+
+*Quick note:*
+Arachni's output messages are classified into several categories, each of them prefixed with a different colored symbol.
+"[*]" messages are status messages.
+"[+]" messages are "ok" messages - positive matches.
+_I won't bother with the colorings during the examples._
+
+<pre>
+$ ./arachni_cli.rb -p --mods=xss http://localhost/zapotek/tests/forms/xss.php
+Arachni v0.1 [0.1] initiated.
+       Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
+                                           <tasos.laskos@gmail.com>
+       Website: http://www.segfault.gr
+
+
+ [*] Initing...
+
+
+
+ [*] [HTTP: 200] http://localhost/zapotek/tests/forms/xss.php
+ [*] Arachni::Modules::Audit::XSS
+ [*] XSS: Auditing form input '__orig' with action http://localhost/zapotek/tests/forms/xss.php
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+</pre>
+
+h5. Verbose mode enabled
+
+See the extra information in this example.
+"[v]" messages are verbose messages.
+In this case the verbose messages give information about the inputs that discovered the XSS vulnerability.
+
+<pre>
+$ ./arachni_cli.rb -pv --mods=xss http://localhost/zapotek/tests/forms/xss.php
+Arachni v0.1 [0.1] initiated.
+       Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
+                                           <tasos.laskos@gmail.com>
+       Website: http://www.segfault.gr
+
+
+ [*] Initing...
+
+
+
+ [*] [HTTP: 200] http://localhost/zapotek/tests/forms/xss.php
+ [v] [Forms: 2  ]
+
+
+ [*] Arachni::Modules::Audit::XSS
+ [*] XSS: Auditing form input '__orig' with action http://localhost/zapotek/tests/forms/xss.php
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [v] XSS: Injected str: <ScRIPT>a=/RANDOMIZE/
+ [v] XSS: ID str:       <ScRIPT>a=/RANDOMIZE/
+ [v] XSS: Matched regex: (?-mix:<ScRIPT>a=\/RANDOMIZE\/)
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [v] XSS: Injected str: <ScRIPT>a=/RANDOMIZE/
+ [v] XSS: ID str:       <ScRIPT>a=/RANDOMIZE/
+ [v] XSS: Matched regex: (?-mix:<ScRIPT>a=\/RANDOMIZE\/)
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [v] XSS: Injected str: <ScRIPt SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [v] XSS: ID str:       <ScRIPt SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [v] XSS: Matched regex: (?-mix:<ScRIPt SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [v] XSS: Injected str: <ScRIPt SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [v] XSS: ID str:       <ScRIPt SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [v] XSS: Matched regex: (?-mix:<ScRIPt SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [v] XSS: Injected str: <ScRIPt/XSS SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [v] XSS: ID str:       <ScRIPt/XSS SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [v] XSS: Matched regex: (?-mix:<ScRIPt\/XSS SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [v] XSS: Injected str: <ScRIPt/XSS SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [v] XSS: ID str:       <ScRIPt/XSS SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [v] XSS: Matched regex: (?-mix:<ScRIPt\/XSS SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [v] XSS: Injected str: <ScRIPt/SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [v] XSS: ID str:       <ScRIPt/SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [v] XSS: Matched regex: (?-mix:<ScRIPt\/SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [v] XSS: Injected str: <ScRIPt/SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [v] XSS: ID str:       <ScRIPt/SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [v] XSS: Matched regex: (?-mix:<ScRIPt\/SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
+</pre>
+
