@@ -138,7 +138,7 @@ Arachni v0.1 [0.1] initiated.
     
 </pre>
 
-There are a lot of options, costumizations and tweaks you can use but fear not don't let yourself be overwhelmed. 
+There are a lot of options, customizations and tweaks you can use but fear not and don't let yourself be overwhelmed. 
 This guide will walk you through each and everyone one of them and teach you how to use them in order to make your scans as efficient as possible.
 
 If you intend to scan big and complex sites it's best that you read through this guide and evaluate all available options.
@@ -151,7 +151,7 @@ When verbosity is enabled Arachni will give you detailed information about what'
 
 h4. Examples
 
-h5. Verbose mode disabled
+*Verbose mode disabled*
 
 Observe that there's no "-v" flag in the following run. 
 _Don't worry about the rest of the parameters right now._
@@ -195,7 +195,7 @@ Arachni v0.1 [0.1] initiated.
  [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
 </pre>
 
-h5. Verbose mode enabled
+*Verbose mode enabled*
 
 See the extra information in this example.
 "[v]" messages are verbose messages.
