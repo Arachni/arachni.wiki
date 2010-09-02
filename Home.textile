@@ -1,22 +1,19 @@
 Welcome to the Arachni wiki.
 
 Here you will find all the documentation you need.
-However, if you think that something is missing contact me and I will update the wiki.
+_However, if you think that something is missing contact me and I will update the wiki._
 
 h2. [[User guide | User]]
  
-Take a look in the user's guide to learn how to best utlize Arachni to scan
-your websites and create useful reports.
+Take a look in the user's guide to learn how to best utlize Arachni to scan your websites and create useful reports.
  
 h2. [[Developer guide | Developer]]
  
 Interested in contributing to the project? Great!
 The developer's guide will walk you through creating your own modules and reports.
  
-If functionality that you need is missing from Arachni you'll be pleasantly surprised by
-how easy it is to remedy that situation yourself.
+If functionality that you need is missing from Arachni you'll be pleasantly surprised by how easy it is to remedy that situation yourself.
 
 h2. "Arachni Core":http://zapotek.github.com/arachni/
 
-If you want to take a look at Arachni's inner workings you can browse through the
-Yardoc generated "documentation":http://zapotek.github.com/arachni/.
+If you want to take a look at Arachni's inner workings you can browse through the Yardoc generated "documentation":http://zapotek.github.com/arachni/.
