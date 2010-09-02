@@ -141,7 +141,7 @@ Arachni v0.1 [0.1] initiated.
 There are a lot of options, customizations and tweaks you can use but fear not and don't let yourself be overwhelmed. 
 This guide will walk you through each and everyone one of them and teach you how to use them in order to make your scans as efficient as possible.
 
-If you intend to scan big and complex sites it's best that you read through this guide and evaluate all available options.
+If you intend to scan big and complex sites it's best that you read through this guide and evaluate all available options. 
 
 h2. General
 
@@ -266,3 +266,29 @@ Arachni v0.1 [0.1] initiated.
  [v] XSS: Matched regex: (?-mix:<ScRIPt\/SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
 </pre>
 
+h3. Debug mode (--debug)
+
+This is similar to the verbosity flag discussed above so I won't go into details.
+When this flag is enabled the system will output a lot of messages detailing what's happening internally.
+
+Only use it during debugging unless you want to be flooded by annoying and obscure messages. 
+
+h3. Only positives (--only-positives)
+
+This will supress all messages except for positive matches -- vulnerabilities.
+
+h3. Thread count limit (--threads)
+
+You can force Arachni to use a limited number of threads.
+
+The "--threads" option expects an integer.
+Thus <pre>$ ./arachni_cli.rb -p --threads=1 --mods=xss http://localhost/zapotek/tests/forms/xss.php</pre>
+will force Arachni to only use only one thread.
+
+By default Arachni will run all loaded modules in parallel, so if you load three modules Arachni will spawn three threads.
+
+This can be very helpful when scanning a localhost web application since less threads will result in less web server stress.
+
+h3. Cookie jar (--cookie-jar)
+
+_to be continued_
