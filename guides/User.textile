@@ -151,6 +151,11 @@ When verbosity is enabled Arachni will give you detailed information about what'
 
 h4. Examples
 
+Let's give this a try:
+<pre>arachni_cli.rb -p --mods=xss http://localhost/zapotek/tests/forms/xss.php</pre>
+
+This will load the XSS module and audit all the forms (-p) in "http://localhost/zapotek/tests/forms/xss.php".
+
 *Verbose mode disabled*
 
 Observe that there's no "-v" flag in the following run. 
