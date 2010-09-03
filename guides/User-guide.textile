@@ -307,7 +307,7 @@ This can be very helpful when scanning a localhost web application since less th
 
 h3. Cookie jar (--cookie-jar)
 
-*Expects*: file
+*Expects*: cookiejar file
 *Default*: disabled
 *Multiple invocations?*: no
 
@@ -356,7 +356,7 @@ h4. Example
  
 h3. Load profile (--load-profile)
 
-*Expects*: file
+*Expects*: Arachni Framework Profile (.afp) file
 *Default*: disabled
 *Multiple invocations?*: no
 
@@ -493,7 +493,7 @@ Tells Arachni to audit the cookies of the page.
 
 h3. Exclude cookie (--exclude-cookie)
 
-*Expects*: string
+*Expects*: cookie name
 *Default*: disabled
 *Multiple invocations?*: yes
 
@@ -747,13 +747,284 @@ Targets:
 Path:   /home/zapotek/workspace/arachni/modules/audit/audit_objects.rb
 </pre>
 
+h3. Modules (--mods/-m)
+
+*Expects*: modname,modname,... OR '*'
+*Default*: disabled
+*Multiple invocations?*: no
+
+Tells Arachni which modules to load.
+You can specify the modules to load as comma separated values (without spaces) or '*' to load all modules.
+
+h4. Example
+
+As CSV:
+<pre>
+$ ./arachni_cli.rb -g --mods=xss,sqli,path_traversal http://localhost/
+</pre>
+
+All modules:
+<pre>
+$ ./arachni_cli.rb -g --mods=* http://localhost/
+</pre>
+
+h3. Modules run last (--mods-run-last)
+
+*Expects*: <n/a>
+*Default*: disabled
+*Multiple invocations?*: no
+
+This tells Arachni to run the modules *after* the crawling has finished.
+By default each page is audited as soon as it is discovered.
+
+
+h2. Reports
+
+h3. List reports (--lsrep)
+
+*Expects*: <n/a>
+*Default*: disabled
+*Multiple invocations?*: no
+
+Lists all available reports.
+
+h4. Example
+
+<pre>
+$ ./arachni_cli.rb --lsrep
+Arachni v0.1 [0.1] initiated.
+       Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
+                                           <tasos.laskos@gmail.com>
+       Website: http://www.segfault.gr
+
+
+ [~] Available reports:
+
+ [*] ap:
+--------------------
+Name:           AP
+Description:    Awesome prints an AuditStore hash.
+Author:         zapotek
+Version:        0.1
+Path:   /home/zapotek/workspace/arachni/reports/ap.rb
+
+ [*] stdout:
+--------------------
+Name:           Stdout
+Description:    Prints the results to standard output.
+Author:         zapotek
+Version:        0.1
+Path:   /home/zapotek/workspace/arachni/reports/stdout.rb
+
+ [*] html:
+--------------------
+Name:           HTML Report
+Description:    Exports a report as an HTML document.
+Options:
+ [~]    headers - Include headers in the report?
+ [~]    Values: true/false (Default: true)
+
+ [~]    html_response - Include the HTML response in the report?
+ [~]    Values: true/false (Default: true)
+
+Author:         zapotek
+Version:        0.1
+Path:   /home/zapotek/workspace/arachni/reports/html.rb
+</pre>
+
+h3. Save a report (--repsave)
+
+*Expects*: filename
+*Default*: enabled
+*Multiple invocations?*: no
+
+Tells Arachni to save the results of the audit to an Arachni Framework Report (.afr) file.
+
+This is enabled by default.
+
+h4. Example
+
+Without "--repsave".
+_Notice the last 2 lines of output._
+<pre>
+$ ./arachni_cli.rb -pv --mods=xss http://localhost/zapotek/tests/forms/xss.php
+Arachni v0.1 [0.1] initiated.
+       Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
+                                           <tasos.laskos@gmail.com>
+       Website: http://www.segfault.gr
+
+
+ [*] Initing...
 
 
 
+ [*] [HTTP: 200] http://localhost/zapotek/tests/forms/xss.php
+ [v] [Forms: 2  ]
+
+<output omitted>
+
+ [*] Dumping audit results in 'localhost-2010-09-03 06:03:17 +0300.afr'.
+ [*] Done!
+</pre>
+
+With "--repsave".
+_Notice the last 2 lines of output._
+<pre>
+$ ./arachni_cli.rb -pv --mods=xss http://localhost/zapotek/tests/forms/xss.php --repsave=myrep
+Arachni v0.1 [0.1] initiated.
+       Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
+                                           <tasos.laskos@gmail.com>
+       Website: http://www.segfault.gr
 
 
-_to be continued_
+ [*] Initing...
 
 
 
+ [*] [HTTP: 200] http://localhost/zapotek/tests/forms/xss.php
+ [v] [Forms: 2  ]
+
+<output omitted>
+
+ [*] Dumping audit results in 'myrep.afr'.
+ [*] Done!
+</pre>
+
+
+h3. Load a report (--repload)
+
+*Expects*: Arachni Framework Report (.afr) file
+*Default*: disabled
+*Multiple invocations?*: no
+
+Tells Arachni to load an Arachni Framework Report (.afr) file.
+You can use this option to load a report file and convert it to another format.
+
+h4. Example
+
+Load a report and send it to the "stdout" report.
+<pre>
+$ ./arachni_cli.rb --report=stdout --repload=myrep.afr
+
+<output omitted>
+
+ [+] 1 vulnerabilities were detected.
+
+ [+] Cross-Site Scripting (XSS)
+ [~] **************
+ [~] Var: xss
+ [~] Url: http://localhost/zapotek/tests/forms/xss.php
+ [~] Elem: form
+ [~] Description: Client-side code, like JavaScript, can
+                    be injected into the web application.
+
+ [~] References:
+ [~]    ha.ckers:               http://ha.ckers.org/xss.html
+ [~]    Secunia:                http://secunia.com/advisories/9716/
+
+ [~] CWE: 79 <http://cwe.mitre.org/data/definitions/79.html>
+ [~] Severity: High
+ [~] Cvssv2: 9.0
+ [~] Module name: XSS
+
+ [~] Variations
+ [~] #1
+ [~]    url: http://localhost/zapotek/tests/forms/xss.php
+ [~]    injected: <ScRIPT>a=/RANDOMIZE/
+ [~]    id: <ScRIPT>a=/RANDOMIZE/
+ [~]    regexp: (?-mix:<ScRIPT>a=\/RANDOMIZE\/)
+
+ [~] #2
+ [~]    url: http://localhost/zapotek/tests/forms/xss.php
+ [~]    injected: <ScRIPT>a=/RANDOMIZE/
+ [~]    id: <ScRIPT>a=/RANDOMIZE/
+ [~]    regexp: (?-mix:<ScRIPT>a=\/RANDOMIZE\/)
+
+ [~] #3
+ [~]    url: http://localhost/zapotek/tests/forms/xss.php
+ [~]    injected: <ScRIPt SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [~]    id: <ScRIPt SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [~]    regexp: (?-mix:<ScRIPt SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
+
+ [~] #4
+ [~]    url: http://localhost/zapotek/tests/forms/xss.php
+ [~]    injected: <ScRIPt SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [~]    id: <ScRIPt SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [~]    regexp: (?-mix:<ScRIPt SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
+
+ [~] #5
+ [~]    url: http://localhost/zapotek/tests/forms/xss.php
+ [~]    injected: <ScRIPt/XSS SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [~]    id: <ScRIPt/XSS SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [~]    regexp: (?-mix:<ScRIPt\/XSS SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
+
+ [~] #6
+ [~]    url: http://localhost/zapotek/tests/forms/xss.php
+ [~]    injected: <ScRIPt/XSS SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [~]    id: <ScRIPt/XSS SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [~]    regexp: (?-mix:<ScRIPt\/XSS SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
+
+ [~] #7
+ [~]    url: http://localhost/zapotek/tests/forms/xss.php
+ [~]    injected: <ScRIPt/SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [~]    id: <ScRIPt/SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [~]    regexp: (?-mix:<ScRIPt\/SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
+
+ [~] #8
+ [~]    url: http://localhost/zapotek/tests/forms/xss.php
+ [~]    injected: <ScRIPt/SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [~]    id: <ScRIPt/SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [~]    regexp: (?-mix:<ScRIPt\/SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
+
+
+-----
+Found a false positive?
+Report it: http://github.com/Zapotek/arachni/issues
+-----
+
+</pre>
+
+Load an AFR file and create an HTML report from it.
+<pre>
+$ ./arachni_cli.rb --report=html --repload=myrep.afr --repsave=myrep
+
+<output omitted>
+
+ [*] Creating HTML report...
+ [*] Saved in 'myrep.afr.html'.
+</pre>
+
+h3. Report (--report)
+
+*Expects*: repname
+*Default*: stdout
+*Multiple invocations?*: yes
+
+Tells Arachni which report module to use, <repname> must be one of the available reports listed by "--lsrep".
+
+h2. Proxy
+
+h3. Proxy server (--proxy)
+
+*Expects*: server:port
+*Default*: disabled
+*Multiple invocations?*: no
+
+Tells Arachni to send all requests via a proxy server.
+
+h3. Proxy authentication (--proxy-auth)
+
+*Expects*: username:password
+*Default*: disabled
+*Multiple invocations?*: no
+
+Tells Arachni authenticate itself with the proxy server using the supplied username and password.
+
+h3. (--proxy-type)
+
+*Expects*: socks OR http
+*Default*: disabled OR http
+*Multiple invocations?*: no
+
+Tells Arachni what protocol to use to connect and comunicate with the proxy server.
 
