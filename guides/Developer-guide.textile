@@ -13,3 +13,170 @@ This document will guide you through the stages of Module and Report development
 ## "Writing a Report":#writing_a_report
 ## "API References":writing_reports_api
 
+h2(#writing_modules). "Writing Modules":#writing_modules
+
+There is only one thing you need to do when developing a module:
+* Implement an abstract class
+
+That's pretty much all, no need to mess with configuration files or get intimate with the core.
+
+Later in the document we'll look through the API documentation, but not yet.
+For now we'll go through the basics and keep it very simple and go one step at a time.
+
+First of all, I assume that you have a local copy of Arachni, if not checkout the latest copy:
+<pre><code>
+git clone git://github.com/Zapotek/arachni.git
+</code></pre>
+
+Modules reside in the "modules/" directory and are split into 2 categories: "audit" and "recon" modules.
+
+The difference between the two is that audit modules attack the website using vectors like forms, links, cookies and headrs.
+While recon modules look for things without the need to actively interact with the web application.
+
+For example:
+* An XSS module would be an audit module because it needs to send input to the web application and evaluate the  output.
+* A module that looks for common directories, like "admin",  is a recon module because it does not interact with the web application. Same for a module that scans the web application's pages for visible e-mail addresses.
+
+The difference between the two types is purely behavioral, technically they are the same and they share the same API. 
+
+Let's now look at the structure of a module:
+_Pay close attention to the comments_
+```ruby
+module Arachni
+module Modules
+
+# for an audit module
+module Audit
+
+# for a recon module
+#module Recon
+
+class ModName < Arachni::Module::Base # *always* extend Arachni::Module::Base
+
+    #
+    # REQUIRED
+    #
+    # Register us with the system.
+    # If you ommit this the system won't be able to see you.
+    #
+    include Arachni::Module::Registrar
+    
+    #
+    # REQUIRED
+    #
+    # Initializes the module and the parent.
+    #
+    def initialize( page )
+        # unless you want to do something freaky
+        # *do not* ommit the following line
+        super( page )
+
+        # init your stuff here
+    end
+
+    #
+    # OPTIONAL
+    #
+    # Gets called before any other method, right after initialization.
+    # It provides you with a way to setup your module's data.
+    #
+    def prepare( )
+    end
+
+    #
+    # REQUIRED
+    #
+    # This is used to deliver the module's payload whatever it may be.
+    #
+    def run( )
+    end
+
+    #
+    # OPTIONAL
+    #
+    # This is called after run() has finished executing,
+    # it allows you to clean up after yourself.
+    #
+    def clean_up( )
+    end
+
+    #
+    # REQUIRED
+    #
+    # Do not ommit any of the info.
+    #
+    def self.info
+        {
+            'Name'           => 'ModName',
+            'Description'    => %q{Tutorial module.},
+            #
+            # Arachni needs to know what elements the module plans to audit
+            # before invoking it. If a page doesn't have any of those elements
+            # there's no point putting the module in the thread queue.
+            #
+            # If you want the module to run no-matter what leave the array
+            # empty or don't define it at all.
+            # 
+            'Elements'       => [
+                Vulnerability::Element::FORM,
+                Vulnerability::Element::LINK,
+                Vulnerability::Element::COOKIE
+            ],
+            'Author'         => 'zapotek',
+            'Version'        => '0.1',
+            'References'     => {
+                'My reference'  => 'http://test.com'
+            },
+            'Targets'        => { 'PHP' => 'all' },
+            
+            'Vulnerability'   => {
+                'Name'        => %q{Vulnerability name},
+                'Description' => %q{Vulnerability description.},
+                'CWE'         => '94',
+                #
+                # Severity can be:
+                #
+                # Vulnerability::Severity::HIGH
+                # Vulnerability::Severity::MEDIUM
+                # Vulnerability::Severity::LOW
+                # Vulnerability::Severity::INFORMATIONAL
+                #
+                'Severity'    => Vulnerability::Severity::HIGH,
+                'CVSSV2'       => '7.5',
+                'Remedy_Guidance'    => '',
+                'Remedy_Code' => '',
+            }
+            
+        }
+    end
+    
+    #
+    # OPTIONAL
+    #
+    # In case you depend on other modules you can return an array
+    # of their names (not their class names, the module names as they
+    # appear by the "-l" CLI argument) and they will be loaded for you.
+    #
+    # This is also great for creating audit/discovery/whatever profiles.
+    #
+    def self.deps
+        # example:
+        # ['eval', 'sqli']
+        []
+    end
+
+end
+end
+end
+end
+
+```
+
+h3(#writing_modules_example). "Example":#writing_modules_example
+
+We'll now write a very simple module.
+
+
+
+
+_to be continues_
