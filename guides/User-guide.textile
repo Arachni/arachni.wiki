@@ -375,7 +375,7 @@ h3. Exclude (--exclude/-e)
 *Default*: disabled
 *Multiple invocations?*: yes
 
-The "exclude" option expects a regular expression and exclude URL matching that expression from the crawling process.
+The "exclude" option expects a regular expression and excludes URLs matching that expression from the crawling process.
  
 h4. Example
 
@@ -499,6 +499,258 @@ h3. Exclude cookie (--exclude-cookie)
 
 Tells Arachni to exclude -- not audit -- a cookie by name.
 Usually used to avoid auditing a session ID cookie from the cookie-jar.
+
+h3. Audit headers (--audit-headers)
+
+*Expects*: <n/a>
+*Default*: disabled
+*Multiple invocations?*: no
+
+Tells Arachni to audit the HTTP headers of the page.
+
+h2. Modules
+
+h3. List modules (--lsmod)
+
+*Expects*: <n/a>
+*Default*: disabled
+*Multiple invocations?*: no
+
+Tells Arachni to list all available modules and exit.
+
+h4. Example
+
+<pre>
+$ ./arachni_cli.rb --lsmod
+Arachni v0.1 [0.1] initiated.
+       Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
+                                           <tasos.laskos@gmail.com>
+       Website: http://www.segfault.gr
+
+
+ [~] Available modules:
+
+ [*] backup_files:
+--------------------
+Name:           BackupFiles
+Description:    Tries to find sensitive backup files.
+Dependencies:
+Author:         zapotek
+Version:        0.1
+References:
+Targets:
+ [~] Generic            all
+Path:   /home/zapotek/workspace/arachni/modules/recon/backup_files.rb
+
+ [*] extract_objects:
+--------------------
+Name:           ExtractObjects
+Description:    Extracts all 'object' elements from a webpage.
+Dependencies:
+Author:         zapotek
+Version:        0.1
+References:
+Targets:
+ [~] Generic            all
+Path:   /home/zapotek/workspace/arachni/modules/recon/extract_objects.rb
+
+ [*] common_directories:
+--------------------
+Name:           CommonDirectories
+Description:    Tries to find common directories on the server.
+Dependencies:
+Author:         zapotek
+Version:        0.1
+References:
+Targets:
+ [~] Generic            all
+Path:   /home/zapotek/workspace/arachni/modules/recon/common_directories.rb
+
+ [*] common_files:
+--------------------
+Name:           CommonFiles
+Description:    Tries to find common sensitive files on the server.
+Dependencies:
+Author:         zapotek
+Version:        0.1
+References:
+Targets:
+ [~] Generic            all
+Path:   /home/zapotek/workspace/arachni/modules/recon/common_files.rb
+
+ [*] blind_sqli:
+--------------------
+Name:           BlindSQLInjection
+Description:    Blind SQL injection audit module
+HTML Elements:  form, link, cookie
+Dependencies:
+Author:         zapotek
+Version:        0.1
+References:
+ [~] OWASP              http://www.owasp.org/index.php/Blind_SQL_Injection
+ [~] MITRE - CAPEC              http://capec.mitre.org/data/definitions/7.html
+Targets:
+ [~] Generic            all
+Path:   /home/zapotek/workspace/arachni/modules/audit/blind_sqli.rb
+
+ [*] xss_uri:
+--------------------
+Name:           XSSURI
+Description:    Cross-Site Scripting module for path injection
+Dependencies:
+Author:         zapotek
+Version:        0.1
+References:
+ [~] ha.ckers           http://ha.ckers.org/xss.html
+ [~] Secunia            http://secunia.com/advisories/9716/
+Targets:
+ [~] Generic            all
+Path:   /home/zapotek/workspace/arachni/modules/audit/xss_uri.rb
+
+ [*] sqli:
+--------------------
+Name:           SQLInjection
+Description:    SQL injection recon module
+HTML Elements:  form, link, cookie
+Dependencies:
+Author:         zapotek
+Version:        0.1
+References:
+ [~] UnixWiz            http://unixwiz.net/techtips/sql-injection.html
+ [~] Wikipedia          http://en.wikipedia.org/wiki/SQL_injection
+ [~] SecuriTeam         http://www.securiteam.com/securityreviews/5DP0N1P76E.html
+ [~] OWASP              http://www.owasp.org/index.php/SQL_Injection
+Targets:
+ [~] Generic            all
+Path:   /home/zapotek/workspace/arachni/modules/audit/sqli.rb
+
+ [*] eval:
+--------------------
+Name:           Eval
+Description:    eval() recon module. Tries to inject code
+                into the web application.
+HTML Elements:  form, link, cookie
+Dependencies:
+Author:         zapotek
+Version:        0.1
+References:
+ [~] PHP                http://php.net/manual/en/function.eval.php
+ [~] Perl               http://perldoc.perl.org/functions/eval.html
+ [~] Python             http://docs.python.org/py3k/library/functions.html#eval
+ [~] ASP                http://www.aspdev.org/asp/asp-eval-execute/
+ [~] Ruby               http://en.wikipedia.org/wiki/Eval#Ruby
+Targets:
+ [~] Generic            all
+Path:   /home/zapotek/workspace/arachni/modules/audit/eval.rb
+
+ [*] simple_cmd_exec:
+--------------------
+Name:           SimpleCmdExec
+Description:    Simple shell command execution recon module
+HTML Elements:  form, link, cookie
+Dependencies:
+Author:         zapotek
+Version:        0.1
+References:
+ [~] OWASP              http://www.owasp.org/index.php/OS_Command_Injection
+Targets:
+ [~] PHP                all
+Path:   /home/zapotek/workspace/arachni/modules/audit/simple_cmd_exec.rb
+
+ [*] path_traversal:
+--------------------
+Name:           PathTraversal
+Description:    Path Traversal module.
+HTML Elements:  form, link, cookie
+Dependencies:
+Author:         zapotek
+Version:        0.1
+References:
+ [~] OWASP              http://www.owasp.org/index.php/Path_Traversal
+ [~] WASC               http://projects.webappsec.org/Path-Traversal
+Targets:
+ [~] Generic            all
+Path:   /home/zapotek/workspace/arachni/modules/audit/path_traversal.rb
+
+ [*] response_splitting:
+--------------------
+Name:           ResponseSplitting
+Description:    Response Splitting recon module.
+                Tries to inject some data into the webapp and figure out
+                if any of them end up in the response header.
+HTML Elements:  form, link, cookie
+Dependencies:
+Author:         zapotek
+Version:        0.1
+References:
+ [~] SecuriTeam         http://www.securiteam.com/securityreviews/5WP0E2KFGK.html
+ [~] OWASP              http://www.owasp.org/index.php/HTTP_Response_Splitting
+Targets:
+ [~] Generic            all
+Path:   /home/zapotek/workspace/arachni/modules/audit/response_splitting.rb
+
+ [*] xss_path:
+--------------------
+Name:           XSSPath
+Description:    Cross-Site Scripting module for path injection
+Dependencies:
+Author:         zapotek
+Version:        0.1
+References:
+ [~] ha.ckers           http://ha.ckers.org/xss.html
+ [~] Secunia            http://secunia.com/advisories/9716/
+Targets:
+ [~] Generic            all
+Path:   /home/zapotek/workspace/arachni/modules/audit/xss_path.rb
+
+ [*] xss:
+--------------------
+Name:           XSS
+Description:    Cross-Site Scripting recon module
+HTML Elements:  form, link, cookie, header
+Dependencies:
+Author:         zapotek
+Version:        0.1
+References:
+ [~] ha.ckers           http://ha.ckers.org/xss.html
+ [~] Secunia            http://secunia.com/advisories/9716/
+Targets:
+ [~] Generic            all
+Path:   /home/zapotek/workspace/arachni/modules/audit/xss.rb
+
+ [*] simple_rfi:
+--------------------
+Name:           SimpleRFI
+Description:    Simple Remote File Inclusion recon module
+HTML Elements:  form, link, cookie
+Dependencies:
+Author:         zapotek
+Version:        0.1
+References:
+ [~] WASC               http://projects.webappsec.org/Remote-File-Inclusion
+ [~] Wikipedia          http://en.wikipedia.org/wiki/Remote_File_Inclusion
+Targets:
+ [~] PHP                all
+Path:   /home/zapotek/workspace/arachni/modules/audit/simple_rfi.rb
+
+ [*] audit_objects:
+--------------------
+Name:           AuditObjects
+Description:    Audits all object elements discovered by
+                the ExtractObjects module.
+Dependencies:   extract_objects
+Author:         zapotek
+Version:        0.1
+References:
+Targets:
+ [~] Generic            all
+Path:   /home/zapotek/workspace/arachni/modules/audit/audit_objects.rb
+</pre>
+
+
+
+
+
 
 _to be continued_
 
