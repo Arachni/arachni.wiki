@@ -21,12 +21,10 @@ There is only one thing you need to do when developing a module:
 That's pretty much all, no need to mess with configuration files or get intimate with the core.
 
 Later in the document we'll look through the API documentation, but not yet.
-For now we'll go through the basics and keep it very simple and go one step at a time.
+For now we'll go through the basics, keep it very simple and take it one step at a time.
 
 First of all, I assume that you have a local copy of Arachni, if not checkout the latest copy:
-<pre><code>
-git clone git://github.com/Zapotek/arachni.git
-</code></pre>
+<pre><code>git clone git://github.com/Zapotek/arachni.git</code></pre>
 
 Modules reside in the "modules/" directory and are split into 2 categories: "audit" and "recon" modules.
 
