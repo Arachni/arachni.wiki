@@ -3,6 +3,7 @@ Welcome to the Developer's guide.
 
 This document will guide you through the stages of Module and Report development and teach you how to develop your own Modules and Reports in just a few minutes.
 
+# "Coding guidelines":http://zapotek.github.com/arachni/file.HACKING.html
 # "Writing Modules":#writing_modules
 ## "Structure":#writing_modules_structure
 ## "Examples":#writing_modules_examples
