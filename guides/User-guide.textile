@@ -157,7 +157,40 @@ If you intend to scan big and complex sites it's best that you read through this
 ##* "Example":#save-profile_example
 ## "Load profile ==(--load-profile)==":#load-profile
 ##* "Example":#load-profile_example
-
+# "Crawler":#crawler
+## "Exclude ==(--exclude/-e)==":#exclude
+##* "Example":#exclude_example
+## "Include ==(--include/-i)==":#include
+## "Redundant ==(--redundant)==":#redundant
+## "Follow subdomains ==(-f/--follow-subdomains)==":#follow-subdomains
+## "Obey robots.txt file ==(--obey-robots-txt)==":#obey-robots-txt
+## "Depth limit ==(--depth)==":#depth
+## "Link count limit ==(--link-count)==":#link-count
+## "Redirect limit ==(--redirect-limit)==":#redirect-limit
+# "Auditor":#auditor
+## "Audit links ==(--audit-links/-g)==":#audit-links
+## "Audit forms ==(--audit-forms/-p)==":#audit-forms
+## "Audit cookies ==(--audit-cookies/-c)==":#audit-cookies
+## "Exclude cookie ==(--exclude-cookie)==":#exclude-cookies
+## "Audit headers ==(--audit-headers)==":#audit-headers
+# "Modules":#modules
+## "List modules ==(--lsmod)==":#lsmod
+##* "Example":#lsmod_example
+## "Modules ==(--mods/-m)==":#mods
+##* "Example":#mods_example
+## "Modules run last ==(--mods-run-last)==":#mods-run-last
+# "Reports":#reports
+## "List reports ==(--lsrep)==":#lsrep
+##* "Example":#lsrep_example
+## "Save a report ==(--repsave)==":#repsave
+##* "Example":#repsave_example
+## "Load a report ==(--repload)==":#repload
+##* "Example":#repload_example
+## "Report ==(--report)==":#report
+# "Proxy":#proxy
+## "Proxy server ==(--proxy)==":#proxy_server
+## "Proxy authentication ==(--proxy-auth)==":#proxy-auth
+## "Proxy type ==(--proxy-type)==":#proxy-type
 
 h2(#general). "General":#general
 
@@ -172,7 +205,9 @@ When verbosity is enabled Arachni will give you detailed information about what'
 h4(#verbosity_example). "Example":#verbosity_example
 
 Let's give this a try:
+==
 <pre>arachni_cli.rb -p --mods=xss http://localhost/zapotek/tests/forms/xss.php</pre>
+==
 
 This will load the XSS module and audit all the forms (-p) in "http://localhost/zapotek/tests/forms/xss.php".
 
@@ -186,7 +221,7 @@ Arachni's output messages are classified into several categories, each of them p
 "[*]" messages are status messages.
 "[+]" messages are "ok" messages - positive matches.
 _I won't bother with the colorings during the examples._
-
+==
 <pre>
 $ ./arachni_cli.rb -p --mods=xss http://localhost/zapotek/tests/forms/xss.php
 Arachni v0.1 [0.1] initiated.
@@ -219,6 +254,7 @@ Arachni v0.1 [0.1] initiated.
  [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
  [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
 </pre>
+==
 
 *Verbose mode enabled*
 
@@ -226,6 +262,7 @@ See the extra information in this example.
 "[v]" messages are verbose messages.
 In this case the verbose messages give information about the inputs that discovered the XSS vulnerability.
 
+==
 <pre>
 $ ./arachni_cli.rb -pv --mods=xss http://localhost/zapotek/tests/forms/xss.php
 Arachni v0.1 [0.1] initiated.
@@ -285,6 +322,7 @@ Arachni v0.1 [0.1] initiated.
  [v] XSS: ID str:       <ScRIPt/SrC=http://RANDOMIZE/x.js></ScRIPt>
  [v] XSS: Matched regex: (?-mix:<ScRIPt\/SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
 </pre>
+==
 
 h3(#debug). "Debug mode ==(--debug)==":debug
 
@@ -314,7 +352,7 @@ h3(#threads). "Thread count limit ==(--threads)==":#threads
 You can force Arachni to use a limited number of threads.
 
 The "--threads" option expects an integer.
-Thus <pre>$ ./arachni_cli.rb -p --threads=1 --mods=xss http://localhost/zapotek/tests/forms/xss.php</pre>
+Thus ==<pre>$ ./arachni_cli.rb -p --threads=1 --mods=xss http://localhost/zapotek/tests/forms/xss.php</pre>==
 will force Arachni to only use only one thread.
 
 By default Arachni will run all loaded modules in parallel, so if you load three modules Arachni will spawn three threads.
@@ -356,8 +394,9 @@ The "--authed-by" value should contain information about the person who authoriz
 
 h4(#authed-by_example). "Example":#authed-by_example
 
+==
 <pre> --authed-by='John Doe <jdoe@test.com>'</pre>
-
+==
 h3(#save-profile). "Save profile ==(--save-profile)==":#save-profile
 
 *Expects*: filename
@@ -368,7 +407,9 @@ This option allows you to save your current running configuration, all the optio
 
 h4(#save-profile_example). "Example":#save-profile_example
 
+==
 <pre>./arachni_cli.rb -pv --mods=xss http://localhost/zapotek/tests/forms/xss.php --save-profile=myprofile</pre>
+ ==
  
 h3(#load-profile). "Load profile ==(--load-profile)==":#load-profile
 
@@ -381,11 +422,13 @@ The load profile option does not restrict your ability to specify more options o
 
 h4(#load-profile_example). "Example":#load-profile_example
 
+==
 <pre>./arachni_cli.rb --load-profile=myprofile.afp</pre>
+==
 
-h2. Crawler
+h2(#crawler). "Crawler":#crawler
 
-h3. Exclude ==(--exclude/-e)==
+h3(#exclude). "Exclude ==(--exclude/-e)=="#exclude
 
 *Expects*: regexp
 *Default*: disabled
@@ -393,10 +436,11 @@ h3. Exclude ==(--exclude/-e)==
 
 The "exclude" option expects a regular expression and excludes URLs matching that expression from the crawling process.
  
-h4. Example
+h4(#exclude_example). "Example":#exclude_example
 
 In this simple example we tell Arachni to exclude all URLs that contain the string "xss".
 Thus no further action was taken.
+==
 <pre>
 $ ./arachni_cli.rb -pv --mods=xss http://localhost/zapotek/tests/forms/xss.php --exclude=xss
 Arachni v0.1 [0.1] initiated.
@@ -415,8 +459,9 @@ Arachni v0.1 [0.1] initiated.
  [*] Dumping audit results in 'localhost-2010-09-03 03:44:07 +0300.afr'.
  [*] Done!
 </pre>
+==
 
-h3. Include ==(--include/-i)==
+h3(#include). "Include ==(--include/-i)==":#include
 
 *Expects*: regexp
 *Default*: '.*'
@@ -425,20 +470,22 @@ h3. Include ==(--include/-i)==
 This is the exact oposite of the "exclude" option.
 When a regular expression is passed to the "include" option, *only* URLs matching that regular expression will be crawled.
 
-h3. Redundant ==(--redundant)==
+h3(#redundant). "Redundant ==(--redundant)==":#redundant
 
 *Expects*: regexp:integer
 *Default*: disabled
 *Multiple invocations?*: yes
 
 The redundant option expects a regular expression and a counter, like so:
+==
 <pre>--redundant='calendar.php':3</pre>
+==
 
 This will cause URLs that contain "calendar.php" to be crawled only 3 times.
 
 This option is useful when auditing a website that has a lot of redundant pages like a photo gallery or a dynamically generated calendar.
 
-h3. Follow subdomains ==(-f/--follow-subdomains)==
+h3(#follow-subdomains). "Follow subdomains ==(-f/--follow-subdomains)==":#follow-subdomains
 
 *Expects*: <n/a>
 *Default*: disabled
@@ -446,7 +493,7 @@ h3. Follow subdomains ==(-f/--follow-subdomains)==
 
 This flag will cause Arachni to follow links to subdomains.
 
-h3. Obey robots.txt file ==(--obey-robots-txt)==
+h3(#obey-robots-txt). "Obey robots.txt file ==(--obey-robots-txt)==":#obey-robots-txt
 
 *Expects*: <n/a>
 *Default*: disabled
@@ -454,36 +501,33 @@ h3. Obey robots.txt file ==(--obey-robots-txt)==
 
 This flag will cause the crawler to respect the "robots.txt" file of the website under audit.
 
-h3. Depth limit ==(--depth)==
+h3(#depth). "Depth limit ==(--depth)==":#depth
 
 *Expects*: integer
 *Default*: infinite
 *Multiple invocations?*: no
 
-The "depth" option expects an integer.
 It specifies how deep into the site structure the crawler should go.
 
-h3. Link count limit ==(--link-count)==
+h3(#link-count). "Link count limit ==(--link-count)==":#link-count
 
 *Expects*: integer
 *Default*: infinite
 *Multiple invocations?*: no
 
-The "link-count" option expects an integer.
 It specifies how many links the crawler should follow.
 
-h3. Redirect limit ==(--redirect-limit)==
+h3(#redirect-limit). "Redirect limit ==(--redirect-limit)==":#redirect-limit
 
 *Expects*: integer
 *Default*: infinite
 *Multiple invocations?*: no
 
-The "redirect-limit" option expects an integer.
 It specifies how many redirects the crawler should follow.
 
-h2. Auditor
+h2(#auditor). Auditor
 
-h3. Audit links ==(--audit-links/-g)==
+h3(#audit-links). "Audit links ==(--audit-links/-g)==":#audit-links
 
 *Expects*: <n/a>
 *Default*: disabled
@@ -491,7 +535,7 @@ h3. Audit links ==(--audit-links/-g)==
 
 Tells Arachni to audit the link elements of the page and their variables.
 
-h3. Audit forms ==(--audit-forms/-p)==
+h3(#audit-forms). "Audit forms ==(--audit-forms/-p)==":#audit-forms
 
 *Expects*: <n/a>
 *Default*: disabled
@@ -499,7 +543,7 @@ h3. Audit forms ==(--audit-forms/-p)==
 
 Tells Arachni to audit the form elements of the page and their inputs.
 
-h3. Audit cookies ==(--audit-cookies/-c)==
+h3(#audit-cookies). "Audit cookies ==(--audit-cookies/-c)==":#audit-cookies
 
 *Expects*: <n/a>
 *Default*: disabled
@@ -507,7 +551,7 @@ h3. Audit cookies ==(--audit-cookies/-c)==
 
 Tells Arachni to audit the cookies of the page.
 
-h3. Exclude cookie ==(--exclude-cookie)==
+h3(#exclude-cookie). "Exclude cookie ==(--exclude-cookie)==":#exclude-cookie
 
 *Expects*: cookie name
 *Default*: disabled
@@ -516,7 +560,7 @@ h3. Exclude cookie ==(--exclude-cookie)==
 Tells Arachni to exclude -- not audit -- a cookie by name.
 Usually used to avoid auditing a session ID cookie from the cookie-jar.
 
-h3. Audit headers ==(--audit-headers)==
+h3(#audit-headers). "Audit headers ==(--audit-headers)==":#audit-headers
 
 *Expects*: <n/a>
 *Default*: disabled
@@ -524,9 +568,9 @@ h3. Audit headers ==(--audit-headers)==
 
 Tells Arachni to audit the HTTP headers of the page.
 
-h2. Modules
+h2(#modules). "Modules":#modules
 
-h3. List modules ==(--lsmod)==
+h3(#lsmod). "List modules ==(--lsmod)==":#lsmod
 
 *Expects*: <n/a>
 *Default*: disabled
@@ -534,8 +578,9 @@ h3. List modules ==(--lsmod)==
 
 Tells Arachni to list all available modules and exit.
 
-h4. Example
+h4(#lsmod_example). "Example":#lsmod_example
 
+==
 <pre>
 $ ./arachni_cli.rb --lsmod
 Arachni v0.1 [0.1] initiated.
@@ -762,8 +807,9 @@ Targets:
  [~] Generic            all
 Path:   /home/zapotek/workspace/arachni/modules/audit/audit_objects.rb
 </pre>
+==
 
-h3. Modules ==(--mods/-m)==
+h3(#mods). "Modules ==(--mods/-m)==":#mods
 
 *Expects*: modname,modname,... OR '*'
 *Default*: disabled
@@ -772,19 +818,23 @@ h3. Modules ==(--mods/-m)==
 Tells Arachni which modules to load.
 You can specify the modules to load as comma separated values (without spaces) or '*' to load all modules.
 
-h4. Example
+h4(#mods_example). "Example":#mods_example
 
 As CSV:
+==
 <pre>
 $ ./arachni_cli.rb -g --mods=xss,sqli,path_traversal http://localhost/
 </pre>
+==
 
 All modules:
+==
 <pre>
 $ ./arachni_cli.rb -g --mods=* http://localhost/
 </pre>
+==
 
-h3. Modules run last ==(--mods-run-last)==
+h3(#mods-run-last). "Modules run last ==(--mods-run-last)==":#mods-run-last
 
 *Expects*: <n/a>
 *Default*: disabled
@@ -794,9 +844,9 @@ This tells Arachni to run the modules *after* the crawling has finished.
 By default each page is audited as soon as it is discovered.
 
 
-h2. Reports
+h2(#reports). "Reports":#reports
 
-h3. List reports ==(--lsrep)==
+h3(#lsrep). List reports ==(--lsrep)==":#lsrep
 
 *Expects*: <n/a>
 *Default*: disabled
@@ -804,8 +854,9 @@ h3. List reports ==(--lsrep)==
 
 Lists all available reports.
 
-h4. Example
+h4(#lsrep_example). "Example":#lsrep_example
 
+==
 <pre>
 $ ./arachni_cli.rb --lsrep
 Arachni v0.1 [0.1] initiated.
@@ -847,8 +898,9 @@ Author:         zapotek
 Version:        0.1
 Path:   /home/zapotek/workspace/arachni/reports/html.rb
 </pre>
+==
 
-h3. Save a report ==(--repsave)==
+h3(#repsave). "Save a report ==(--repsave)==":#repsave
 
 *Expects*: filename
 *Default*: enabled
@@ -858,10 +910,12 @@ Tells Arachni to save the results of the audit to an Arachni Framework Report (.
 
 This is enabled by default.
 
-h4. Example
+h4(#repsave_example). "Example":#repsave_example
 
 Without "--repsave".
 _Notice the last 2 lines of output._
+
+==
 <pre>
 $ ./arachni_cli.rb -pv --mods=xss http://localhost/zapotek/tests/forms/xss.php
 Arachni v0.1 [0.1] initiated.
@@ -905,9 +959,9 @@ Arachni v0.1 [0.1] initiated.
  [*] Dumping audit results in 'myrep.afr'.
  [*] Done!
 </pre>
+==
 
-
-h3. Load a report ==(--repload)==
+h3(#repload). "Load a report ==(--repload)==":#repload
 
 *Expects*: Arachni Framework Report (.afr) file
 *Default*: disabled
@@ -916,9 +970,10 @@ h3. Load a report ==(--repload)==
 Tells Arachni to load an Arachni Framework Report (.afr) file.
 You can use this option to load a report file and convert it to another format.
 
-h4. Example
+h4(#repload_example). "Example":#repload_example
 
 Load a report and send it to the "stdout" report.
+==
 <pre>
 $ ./arachni_cli.rb --report=stdout --repload=myrep.afr
 
@@ -999,8 +1054,10 @@ Report it: http://github.com/Zapotek/arachni/issues
 -----
 
 </pre>
+==
 
 Load an AFR file and create an HTML report from it.
+==
 <pre>
 $ ./arachni_cli.rb --report=html --repload=myrep.afr --repsave=myrep
 
@@ -1009,8 +1066,9 @@ $ ./arachni_cli.rb --report=html --repload=myrep.afr --repsave=myrep
  [*] Creating HTML report...
  [*] Saved in 'myrep.afr.html'.
 </pre>
+==
 
-h3. Report ==(--report)==
+h3(#report). "Report ==(--report)==":#report
 
 *Expects*: repname
 *Default*: stdout
@@ -1018,9 +1076,9 @@ h3. Report ==(--report)==
 
 Tells Arachni which report module to use, <repname> must be one of the available reports listed by "--lsrep".
 
-h2. Proxy
+h2(#proxy). "Proxy":#proxy
 
-h3. Proxy server ==(--proxy)==
+h3(#proxy_server). "Proxy server ==(--proxy)==":#proxy_server
 
 *Expects*: server:port
 *Default*: disabled
@@ -1028,7 +1086,7 @@ h3. Proxy server ==(--proxy)==
 
 Tells Arachni to send all requests via a proxy server.
 
-h3. Proxy authentication ==(--proxy-auth)==
+h3(#proxy-auth). "Proxy authentication ==(--proxy-auth)==":#proxy-auth
 
 *Expects*: username:password
 *Default*: disabled
@@ -1036,7 +1094,7 @@ h3. Proxy authentication ==(--proxy-auth)==
 
 Tells Arachni authenticate itself with the proxy server using the supplied username and password.
 
-h3. Proxy type ==(--proxy-type)==
+h3(#proxy-type). "Proxy type ==(--proxy-type)==":#proxy-type
 
 *Expects*: socks OR http
 *Default*: disabled OR http
