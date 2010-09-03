@@ -159,7 +159,7 @@ If you intend to scan big and complex sites it's best that you read through this
 ### Example
 
 
-h2.{#general} General
+h2(#general). General
 
 h3. Verbosity (-v)
 
