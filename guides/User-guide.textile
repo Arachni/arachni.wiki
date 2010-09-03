@@ -513,7 +513,7 @@ h3(#redirect-limit). "Redirect limit ==(--redirect-limit)==":#redirect-limit
 
 It specifies how many redirects the crawler should follow.
 
-h2(#auditor). Auditor
+h2(#auditor). "Auditor":#auditor
 
 h3(#audit-links). "Audit links ==(--audit-links/-g)==":#audit-links
 
