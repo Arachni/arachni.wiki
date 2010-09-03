@@ -15,13 +15,13 @@ If that's not enough to get you started there's no need to worry, the next chapt
 ### "Interacting with the Framework":#writing_modules_examples_framework
 #### "Registering vulnerabilities":#writing_modules_examples_framework_vulnerabilities
 #### "Using the DataStore":#writing_modules_examples_framework_datastore
-## "Writing Recon Modules":writing_modules_recon
+## "Writing Recon Modules":#writing_modules_recon
 ## "Writing Audit Modules":#writing_modules_audit
 ## "API References":#writing_modules_api
 # "Writing Reports":#writing_reports
 ## "Examples":#writing_reports_examples
 ## "Writing a Report":#writing_a_report
-## "API References":writing_reports_api
+## "API References":#writing_reports_api
 
 h2(#writing_modules). "Writing Modules":#writing_modules
 
@@ -396,7 +396,7 @@ Now that you have an idea of how things work it's time we dive a bit deeper.
 
 The following examples will show you how to register vulnerabilities and share your data with other modules using the DataStore system.
 
-h3(#writing_modules_examples_framework_vulnerabilities). "Registering vulnerabilities":#writing_modules_examples_framework_vulnerabilities
+h4(#writing_modules_examples_framework_vulnerabilities). "Registering vulnerabilities":#writing_modules_examples_framework_vulnerabilities
 
 Before examining the following code take a look at the documentation of the "Vulnerability":http://zapotek.github.com/arachni/Arachni/Vulnerability.html class.
 
@@ -558,7 +558,7 @@ Report it: http://github.com/Zapotek/arachni/issues
 
 You should be looking at something similar.
 
-h3(#writing_modules_examples_framework_datastore). "Using the DataStore":#writing_modules_examples_framework_datastore
+h4(#writing_modules_examples_framework_datastore). "Using the DataStore":#writing_modules_examples_framework_datastore
 
 The following modules demonstrate how to use the DataStore:
 * "ExtractObjects":http://zapotek.github.com/arachni/Arachni/Modules/Recon/ExtractObjects.html
@@ -567,5 +567,20 @@ The following modules demonstrate how to use the DataStore:
 You can see their code here:
 * modules/recon/extract_objects.rb
 * modules/audit/audit_objects.rb 
+
+h3(#writing_modules_recon). "Writing Recon Modules":#writing_modules_recon
+
+h3(#writing_modules_audit). "Writing Audit Modules":#writing_modules_audit
+
+h3(#writing_modules_api). "API References":#writing_modules_api
+
+h2(#writing_reports). "Writing Reports":#writing_reports
+
+h3(#writing_reports_examples). "Examples":#writing_reports_examples
+
+h3(#writing_a_report). "Writing a Report":#writing_a_report
+
+h3(#writing_reports_api). "API References":#writing_reports_api
+
 
 _to be continued_
