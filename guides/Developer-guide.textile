@@ -7,6 +7,7 @@ This document will guide you through the stages of Module and Report development
 ## "Structure":#writing_modules_structure
 ## "Examples":#writing_modules_examples
 ### "Basic":#writing_modules_examples_basic
+### "Properly structured":#writing_modules_examples_proper
 ## "Writing Recon Modules":writing_modules_recon
 ## "Writing Audit Modules":#writing_modules_audit
 ## "API References":#writing_modules_api
@@ -288,5 +289,98 @@ And there's our output.
 Congratulations, you just wrote your first module!
 
 See? It wasn't as hard as you thought. ;)
+
+h3(#writing_modules_examples_proper). "Properly structured":#writing_modules_examples_proper
+
+This time we'll take advantage of the proper module structure and use the optional methods you saw in the structure example.
+
+Of course for a module as simple as this following the proper structure is overkill but it'll give you a good example.
+If you are going to be writting complex modules in the future you *should* get into the habit of doing it properly.
+(And ideally use Yardoc comments to document them.) 
+
+```ruby
+module Arachni
+module Modules
+module Audit
+
+#
+# Hello world audit module.
+#
+# It outputs the string "Hello World!".
+#
+# @author: Anastasios "Zapotek" Laskos
+#                                      <tasos.laskos@gmail.com>
+#                                      <zapotek@segfault.gr>
+# @version: 0.2
+#
+# @see http://github.com/Zapotek/arachni/wiki/Developer-guide
+#
+class HelloWorld < Arachni::Module::Base
+
+    include Arachni::Module::Registrar
+    
+    #
+    # Initialize our module's attibutes
+    #
+    def initialize( page )
+      @__message = ''
+    end
+    
+    #
+    # Prepare the attributes
+    #
+    # In this situation this is overkill but it'll give you an idea.
+    #
+    def prepare
+      @__message = 'Hello World!'
+    end
+
+    #
+    # Output the string in @__message
+    #
+    def run( )
+      
+      print_status( '-----' )
+      print_status( @__message )
+      print_status( '-----' )
+      
+    end
+    
+    #
+    # nothing to clean up :)
+    #    
+    def clean_up
+    end
+
+    def self.info
+        {
+            'Name'           => 'HelloWorld',
+            'Description'    => %q{Hello world module.},
+            'Author'         => 'zapotek',
+            'Version'        => '0.2',
+            'References'     => {
+                'Arachni Wiki'  => 'http://github.com/Zapotek/arachni/wiki/Developer-guide'
+            },
+            'Targets'        => { 'PHP' => 'all' },
+            
+            'Vulnerability'   => {
+                'Name'        => %q{Example vulnerability},
+                'Description' => %q{Vulnerability description.},
+                'CWE'         => '0',
+                'Severity'    => Vulnerability::Severity::INFORMATIONAL,
+                'CVSSV2'       => '0',
+                'Remedy_Guidance'    => '',
+                'Remedy_Code' => '',
+            }
+            
+        }
+    end
+    
+end
+end
+end
+end
+
+```
 
 _to be continued_
