@@ -144,7 +144,7 @@ This guide will walk you through each and everyone one of them and teach you how
 If you intend to scan big and complex sites it's best that you read through this guide and evaluate all available options. 
 
 # "General":#general
-## "Verbosity ( -v )":#verbosity
+## "Verbosity ==*(-v)*==":#verbosity
 ##* "Example":#verbosity_example
 ## "Debug mode (--debug)":debug
 ## "Only positives (--only-positives)":#only-positives
