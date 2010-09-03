@@ -143,7 +143,23 @@ This guide will walk you through each and everyone one of them and teach you how
 
 If you intend to scan big and complex sites it's best that you read through this guide and evaluate all available options. 
 
-h2. General
+# "General":#general
+## Verbosity (-v)
+### Example
+## Debug mode (--debug)
+## Only positives (--only-positives)
+## Thread count limit (--threads)
+## Cookie jar (--cookie-jar)
+## User agent (--user-agent)
+## Authorized by (--authed-by)
+### Example
+## Save profile (--save-profile)
+### Example
+## Load profile (--load-profile)
+### Example
+
+
+h2. "General":{#general}
 
 h3. Verbosity (-v)
 
@@ -153,7 +169,7 @@ h3. Verbosity (-v)
 
 When verbosity is enabled Arachni will give you detailed information about what's going on during the whole process.
 
-h4. Examples
+h4. Example
 
 Let's give this a try:
 <pre>arachni_cli.rb -p --mods=xss http://localhost/zapotek/tests/forms/xss.php</pre>
