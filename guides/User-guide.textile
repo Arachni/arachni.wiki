@@ -50,6 +50,7 @@ _If you intend to scan big and complex sites it's best that you read through thi
 ##* "Example":#repsave_example
 ## "Load a report ==(--repload)==":#repload
 ##* "Example":#repload_example
+## "Report options ==(--repopts)==":#repopts
 ## "Report ==(--report)==":#report
 # "Proxy":#proxy
 ## "Proxy server ==(--proxy)==":#proxy_server
@@ -905,6 +906,15 @@ $ ./arachni_cli.rb --report=html --repload=myrep.afr --repsave=myrep
  [*] Creating HTML report...
  [*] Saved in 'myrep.afr.html'.
 </code></pre>
+
+h3(#repopts). "Report options ==(--repopts)==":#repopts
+
+*Expects*: <option1>:<value>,<option2>:<value>,...
+*Default*: disabled
+*Multiple invocations?*: no
+
+Provides the user with the ability to pass options to the loaded reports.
+These options will apply to all loaded reports.
 
 h3(#report). "Report ==(--report)==":#report
 

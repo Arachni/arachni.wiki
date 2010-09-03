@@ -19,7 +19,10 @@ If that's not enough to get you started there's no need to worry, the next chapt
 ## "Writing Audit Modules":#writing_modules_audit
 ## "API References":#writing_modules_api
 # "Writing Reports":#writing_reports
+## "Structure":#writing_reports_structure
 ## "Examples":#writing_reports_examples
+### "Basic":#writing_reports_examples_basic
+### "With Options":#writing_reports_examples_options
 ## "Writing a Report":#writing_a_report
 ## "API References":#writing_reports_api
 
@@ -623,7 +626,85 @@ These are wrappers of the "UI::Output":http://zapotek.github.com/arachni/Arachni
 
 h2(#writing_reports). "Writing Reports":#writing_reports
 
+Writting reports is a lot simpler than writing modules.
+They are pure Ruby inside an implemented abstract class without the need to use any API.
+
+Reports reside in the "reports/" directory.
+
+h3(#writing_reports_structure). "Structure":#writing_reports_structure
+
+Lets look at the structure of a Report.
+```ruby
+module Arachni
+module Reports    
+
+class MyReport < Arachni::Report::Base
+    
+    # register us with the system
+    include Arachni::Report::Registrar
+    
+    #
+    # @param [AuditStore]  audit_store
+    # @param [Hash]   options    options passed to the report
+    # @param [String]    outfile    where to save the report
+    #
+    def initialize( audit_store, options = nil, outfile = nil )
+    end
+    
+    #
+    # REQUIRED
+    #
+    # Use it to run your report.
+    #
+    def run( )
+    end
+    
+    #
+    # REQUIRED
+    #
+    # Do not ommit any of the info.
+    #
+    def self.info
+        {
+            'Name'           => 'MyReport',
+            #
+            # you can provide the user with options to allow him to
+            # customize the report to his needs.
+            #
+            # Arachni doesn't do any checking whatsoever.
+            #
+            'Options'        => {
+                'headers' =>
+                    ['true/false (Default: true)', 'Include headers in the report?' ],
+                'html_response' =>
+                    [ 'true/false (Default: true)', 'Include the HTML response in the report?' ]
+            },
+            'Description'    => %q{Example report.},
+            'Author'         => 'zapotek',
+            'Version'        => '0.1',
+        }
+    end
+    
+end
+end
+end
+
+```
+
 h3(#writing_reports_examples). "Examples":#writing_reports_examples
+
+Time to go through some examples.
+
+The first example will be a very simple report that uses AwesomePrint to output the AuditStore.
+The second example will utilize options.
+
+h4(#writing_reports_examples_basic). "Basic":#writing_reports_examples_basic
+
+To avoid deprecated code we'll use the "AP":http://zapotek.github.com/arachni/Arachni/Reports/AP.html report as an example.
+Take a look here: "reports/ap.rb".
+
+h4(#writing_reports_examples_options). "Basic":#writing_reports_examples_options
+
 
 h3(#writing_a_report). "Writing a Report":#writing_a_report
 
