@@ -556,5 +556,12 @@ You should be looking at something similar.
 
 h3(#writing_modules_examples_framework_datastore). "Using the DataStore":#writing_modules_examples_framework_datastore
 
+The following modules demonstrate how to use the DataStore:
+* "ExtractObjects":http://zapotek.github.com/arachni/Arachni/Modules/Recon/ExtractObjects.html
+* "AuditObjects":http://zapotek.github.com/arachni/Arachni/Modules/Audit/AuditObjects.html
+
+You can see their code here:
+* modules/recon/extract_objects.rb
+* modules/audit/audit_objects.rb 
 
 _to be continued_
