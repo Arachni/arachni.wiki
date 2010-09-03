@@ -2,7 +2,7 @@ Alright, let's dive right in.
 
 Let's start by looking at the help output of Arachni.
 
-<code><pre>
+<pre><code>
 $ ./arachni_cli.rb -h
 Arachni v0.1 [0.1] initiated.
        Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
@@ -136,7 +136,7 @@ Arachni v0.1 [0.1] initiated.
     --proxy-type=<type>         proxy type can be either socks or http
                                   (default: http)
     
-</pre></code>
+</code></pre>
 
 There are a lot of options, customizations and tweaks you can use but fear not and don't let yourself be overwhelmed. 
 This guide will walk you through each and everyone one of them and teach you how to use them in order to make your scans as efficient as possible.
@@ -205,7 +205,7 @@ When verbosity is enabled Arachni will give you detailed information about what'
 h4(#verbosity_example). "Example":#verbosity_example
 
 Let's give this a try:
-<code><pre>arachni_cli.rb -p --mods=xss http://localhost/zapotek/tests/forms/xss.php</pre></code>
+<pre><code>arachni_cli.rb -p --mods=xss http://localhost/zapotek/tests/forms/xss.php</code></pre>
 
 This will load the XSS module and audit all the forms (-p) in "http://localhost/zapotek/tests/forms/xss.php".
 
@@ -220,7 +220,7 @@ Arachni's output messages are classified into several categories, each of them p
 "[+]" messages are "ok" messages - positive matches.
 _I won't bother with the colorings during the examples._
 
-<code><pre>
+<pre><code>
 $ ./arachni_cli.rb -p --mods=xss http://localhost/zapotek/tests/forms/xss.php
 Arachni v0.1 [0.1] initiated.
        Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
@@ -251,7 +251,7 @@ Arachni v0.1 [0.1] initiated.
  [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
  [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
  [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
-</pre></code>
+</code></pre>
 
 *Verbose mode enabled*
 
@@ -259,7 +259,7 @@ See the extra information in this example.
 "[v]" messages are verbose messages.
 In this case the verbose messages give information about the inputs that discovered the XSS vulnerability.
 
-<code><pre>
+<pre><code>
 $ ./arachni_cli.rb -pv --mods=xss http://localhost/zapotek/tests/forms/xss.php
 Arachni v0.1 [0.1] initiated.
        Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
@@ -317,7 +317,7 @@ Arachni v0.1 [0.1] initiated.
  [v] XSS: Injected str: <ScRIPt/SrC=http://RANDOMIZE/x.js></ScRIPt>
  [v] XSS: ID str:       <ScRIPt/SrC=http://RANDOMIZE/x.js></ScRIPt>
  [v] XSS: Matched regex: (?-mix:<ScRIPt\/SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
-</pre></code>
+</code></pre>
 
 h3(#debug). "Debug mode ==(--debug)==":debug
 
@@ -347,7 +347,7 @@ h3(#threads). "Thread count limit ==(--threads)==":#threads
 You can force Arachni to use a limited number of threads.
 
 The "--threads" option expects an integer.
-Thus <code><pre>$ ./arachni_cli.rb -p --threads=1 --mods=xss http://localhost/zapotek/tests/forms/xss.php</pre></code>
+Thus <pre><code>$ ./arachni_cli.rb -p --threads=1 --mods=xss http://localhost/zapotek/tests/forms/xss.php</code></pre>
 will force Arachni to only use only one thread.
 
 By default Arachni will run all loaded modules in parallel, so if you load three modules Arachni will spawn three threads.
@@ -389,7 +389,7 @@ The "--authed-by" value should contain information about the person who authoriz
 
 h4(#authed-by_example). "Example":#authed-by_example
 
-<code><pre> --authed-by='John Doe <jdoe@test.com>'</pre></code>
+<pre><code> --authed-by='John Doe <jdoe@test.com>'</code></pre>
 
 h3(#save-profile). "Save profile ==(--save-profile)==":#save-profile
 
@@ -401,7 +401,7 @@ This option allows you to save your current running configuration, all the optio
 
 h4(#save-profile_example). "Example":#save-profile_example
 
-<code><pre>./arachni_cli.rb -pv --mods=xss http://localhost/zapotek/tests/forms/xss.php --save-profile=myprofile</pre></code>
+<pre><code>./arachni_cli.rb -pv --mods=xss http://localhost/zapotek/tests/forms/xss.php --save-profile=myprofile</code></pre>
  
 h3(#load-profile). "Load profile ==(--load-profile)==":#load-profile
 
@@ -414,7 +414,7 @@ The load profile option does not restrict your ability to specify more options o
 
 h4(#load-profile_example). "Example":#load-profile_example
 
-<code><pre>./arachni_cli.rb --load-profile=myprofile.afp</pre></code>
+<pre><code>./arachni_cli.rb --load-profile=myprofile.afp</code></pre>
 
 h2(#crawler). "Crawler":#crawler
 
@@ -430,7 +430,7 @@ h4(#exclude_example). "Example":#exclude_example
 
 In this simple example we tell Arachni to exclude all URLs that contain the string "xss".
 Thus no further action was taken.
-<code><pre>
+<pre><code>
 $ ./arachni_cli.rb -pv --mods=xss http://localhost/zapotek/tests/forms/xss.php --exclude=xss
 Arachni v0.1 [0.1] initiated.
        Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
@@ -447,7 +447,7 @@ Arachni v0.1 [0.1] initiated.
 
  [*] Dumping audit results in 'localhost-2010-09-03 03:44:07 +0300.afr'.
  [*] Done!
-</pre></code>
+</code></pre>
 
 h3(#include). "Include ==(--include/-i)==":#include
 
@@ -465,7 +465,7 @@ h3(#redundant). "Redundant ==(--redundant)==":#redundant
 *Multiple invocations?*: yes
 
 The redundant option expects a regular expression and a counter, like so:
-<code><pre>--redundant='calendar.php':3</pre></code>
+<pre><code>--redundant='calendar.php':3</code></pre>
 
 This will cause URLs that contain "calendar.php" to be crawled only 3 times.
 
@@ -566,7 +566,7 @@ Tells Arachni to list all available modules and exit.
 
 h4(#lsmod_example). "Example":#lsmod_example
 
-<code><pre>
+<pre><code>
 $ ./arachni_cli.rb --lsmod
 Arachni v0.1 [0.1] initiated.
        Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
@@ -791,7 +791,7 @@ References:
 Targets:
  [~] Generic            all
 Path:   /home/zapotek/workspace/arachni/modules/audit/audit_objects.rb
-</pre></code>
+</code></pre>
 
 h3(#mods). "Modules ==(--mods/-m)==":#mods
 
@@ -805,14 +805,14 @@ You can specify the modules to load as comma separated values (without spaces) o
 h4(#mods_example). "Example":#mods_example
 
 As CSV:
-<code><pre>
+<pre><code>
 $ ./arachni_cli.rb -g --mods=xss,sqli,path_traversal http://localhost/
-</pre></code>
+</code></pre>
 
 All modules:
-<code><pre>
+<pre><code>
 $ ./arachni_cli.rb -g --mods=* http://localhost/
-</pre></code>
+</code></pre>
 
 h3(#mods-run-last). "Modules run last ==(--mods-run-last)==":#mods-run-last
 
@@ -836,7 +836,7 @@ Lists all available reports.
 
 h4(#lsrep_example). "Example":#lsrep_example
 
-<code><pre>
+<pre><code>
 $ ./arachni_cli.rb --lsrep
 Arachni v0.1 [0.1] initiated.
        Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
@@ -876,7 +876,7 @@ Options:
 Author:         zapotek
 Version:        0.1
 Path:   /home/zapotek/workspace/arachni/reports/html.rb
-</pre></code>
+</code></pre>
 
 h3(#repsave). "Save a report ==(--repsave)==":#repsave
 
@@ -893,7 +893,7 @@ h4(#repsave_example). "Example":#repsave_example
 Without "--repsave".
 _Notice the last 2 lines of output._
 
-<code><pre>
+<pre><code>
 $ ./arachni_cli.rb -pv --mods=xss http://localhost/zapotek/tests/forms/xss.php
 Arachni v0.1 [0.1] initiated.
        Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
@@ -912,11 +912,11 @@ Arachni v0.1 [0.1] initiated.
 
  [*] Dumping audit results in 'localhost-2010-09-03 06:03:17 +0300.afr'.
  [*] Done!
-</pre></code>
+</code></pre>
 
 With "--repsave".
 _Notice the last 2 lines of output._
-<code><pre>
+<pre><code>
 $ ./arachni_cli.rb -pv --mods=xss http://localhost/zapotek/tests/forms/xss.php --repsave=myrep
 Arachni v0.1 [0.1] initiated.
        Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
@@ -935,7 +935,7 @@ Arachni v0.1 [0.1] initiated.
 
  [*] Dumping audit results in 'myrep.afr'.
  [*] Done!
-</pre></code>
+</code></pre>
 
 h3(#repload). "Load a report ==(--repload)==":#repload
 
@@ -949,7 +949,7 @@ You can use this option to load a report file and convert it to another format.
 h4(#repload_example). "Example":#repload_example
 
 Load a report and send it to the "stdout" report.
-<code><pre>
+<pre><code>
 $ ./arachni_cli.rb --report=stdout --repload=myrep.afr
 
 <output omitted>
@@ -1028,19 +1028,19 @@ Found a false positive?
 Report it: http://github.com/Zapotek/arachni/issues
 -----
 
-</pre></code>
+</code></pre>
 ==
 
 Load an AFR file and create an HTML report from it.
 ==
-<code><pre>
+<pre><code>
 $ ./arachni_cli.rb --report=html --repload=myrep.afr --repsave=myrep
 
 <output omitted>
 
  [*] Creating HTML report...
  [*] Saved in 'myrep.afr.html'.
-</pre></code>
+</code></pre>
 
 h3(#report). "Report ==(--report)==":#report
 
