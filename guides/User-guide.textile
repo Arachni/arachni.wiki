@@ -144,24 +144,24 @@ This guide will walk you through each and everyone one of them and teach you how
 If you intend to scan big and complex sites it's best that you read through this guide and evaluate all available options. 
 
 # "General":#general
-## Verbosity (-v)
-### Example
-## Debug mode (--debug)
-## Only positives (--only-positives)
-## Thread count limit (--threads)
-## Cookie jar (--cookie-jar)
-## User agent (--user-agent)
-## Authorized by (--authed-by)
-### Example
-## Save profile (--save-profile)
-### Example
-## Load profile (--load-profile)
-### Example
+## "Verbosity (-v)":#verbosity
+##* "Example":#verbosity_example
+## "Debug mode (--debug)":debug
+## "Only positives (--only-positives)":#only-positives
+## "Thread count limit (--threads)":#threads
+## "Cookie jar (--cookie-jar)":#cookie-jar
+## "User agent (--user-agent)":#user-agent
+## "Authorized by (--authed-by)":#authed-by
+##* "Example":#authed-by_example
+## "Save profile (--save-profile)":#save-profile
+##* "Example":#save-profile_example
+## "Load profile (--load-profile)":#load-profile
+##* "Example":#load-profile_example
 
 
-h2(#general). General
+h2(#general). "General":#general
 
-h3. Verbosity (-v)
+h3(#verbosity). "Verbosity (-v)":#verbosity
 
 *Expects*: <n/a>
 *Default*: disabled
@@ -169,7 +169,7 @@ h3. Verbosity (-v)
 
 When verbosity is enabled Arachni will give you detailed information about what's going on during the whole process.
 
-h4. Example
+h4(#verbosity_example). "Example":#verbosity_example
 
 Let's give this a try:
 <pre>arachni_cli.rb -p --mods=xss http://localhost/zapotek/tests/forms/xss.php</pre>
@@ -286,7 +286,7 @@ Arachni v0.1 [0.1] initiated.
  [v] XSS: Matched regex: (?-mix:<ScRIPt\/SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
 </pre>
 
-h3. Debug mode (--debug)
+h3(#debug). "Debug mode (--debug)":debug
 
 *Expects*: <n/a>
 *Default*: disabled
@@ -297,7 +297,7 @@ When this flag is enabled the system will output a lot of messages detailing wha
 
 Only use it during debugging, unless you want to be flooded by annoying and obscure messages. 
 
-h3. Only positives (--only-positives)
+h3(#only-positives). "Only positives (--only-positives)":#only-positives
 
 *Expects*: <n/a>
 *Default*: disabled
@@ -305,7 +305,7 @@ h3. Only positives (--only-positives)
 
 This will supress all messages except for positive matches -- vulnerabilities.
 
-h3. Thread count limit (--threads)
+h3(#threads). "Thread count limit (--threads)":#threads
 
 *Expects*: integer
 *Default*: infinite
@@ -321,7 +321,7 @@ By default Arachni will run all loaded modules in parallel, so if you load three
 
 This can be very helpful when scanning a localhost web application since less threads will result in less web server stress.
 
-h3. Cookie jar (--cookie-jar)
+h3(#cookie-jar). "Cookie jar (--cookie-jar)":#cookie-jar
 
 *Expects*: cookiejar file
 *Default*: disabled
@@ -334,7 +334,7 @@ There's a number of ways to do that, I've found that Firebug's export cookie fea
  
 You should also take a look at the "--exclude-cookie" option discussed later.
 
-h3. User agent (--user-agent)
+h3(#user-agent). "User agent (--user-agent)":#user-agent
 
 *Expects*: string
 *Default*: "Arachni/<version>"
@@ -343,7 +343,7 @@ h3. User agent (--user-agent)
 You can pass your own user agent string which will be sent to the webserver under audit.
 Default is "Arachni/<version>".
 
-h3. Authorized by (--authed-by)
+h3(#authed-by). "Authorized by (--authed-by)":#authed-by
 
 *Expects*: string
 *Default*: disabled
@@ -354,11 +354,11 @@ The string passed to this option will be included in the user-agent string and b
  
 The "--authed-by" value should contain information about the person who authorized the scan, his name and e-mail.
 
-h4. Example
+h4(#authed-by_example). "Example":#authed-by_example
 
 <pre> --authed-by='John Doe <jdoe@test.com>'</pre>
 
-h3. Save profile (--save-profile)
+h3(#save-profile). "Save profile (--save-profile)":#save-profile
 
 *Expects*: filename
 *Default*: disabled
@@ -366,11 +366,11 @@ h3. Save profile (--save-profile)
 
 This option allows you to save your current running configuration, all the options passed to Arachni, to an Arachni Framework Profile (.afp) file.
 
-h4. Example
+h4(#save-profile_example). "Example":#save-profile_example
 
 <pre>./arachni_cli.rb -pv --mods=xss http://localhost/zapotek/tests/forms/xss.php --save-profile=myprofile</pre>
  
-h3. Load profile (--load-profile)
+h3(#load-profile). "Load profile (--load-profile)":#load-profile
 
 *Expects*: Arachni Framework Profile (.afp) file
 *Default*: disabled
@@ -379,7 +379,7 @@ h3. Load profile (--load-profile)
 This option allows you to load and run a saved profile.
 The load profile option does not restrict your ability to specify more options or even resave the profile.
 
-h4. Example
+h4(#load-profile_example). "Example":#load-profile_example
 
 <pre>./arachni_cli.rb --load-profile=myprofile.afp</pre>
 
