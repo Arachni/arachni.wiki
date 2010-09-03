@@ -569,7 +569,7 @@ The following modules demonstrate how to use the DataStore:
 
 You can see their code here:
 * "modules/recon/extract_objects.rb":http://github.com/Zapotek/arachni/blob/master/modules/recon/extract_objects.rb
-* "modules/audit/audit_objects.rb": http://github.com/Zapotek/arachni/blob/master/modules/audit/audit_objects.rb
+* "modules/audit/audit_objects.rb":http://github.com/Zapotek/arachni/blob/master/modules/audit/audit_objects.rb
 
 h3(#writing_modules_recon). "Writing Recon Modules":#writing_modules_recon
 
