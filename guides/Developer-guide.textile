@@ -392,7 +392,7 @@ Now that you have an idea of how things work it's time we dive a bit deeper.
 
 The following examples will show you how to register vulnerabilities and share your data with other modules using the DataStore system.
 
-h3(#writing_modules_examples_framework_vulnerabilities). "Registering vulnerabilities"":#writing_modules_examples_framework_vulnerabilities
+h3(#writing_modules_examples_framework_vulnerabilities). "Registering vulnerabilities":#writing_modules_examples_framework_vulnerabilities
 
 Before examining the following code take a look at the documentation of the "Vulnerability":http://zapotek.github.com/arachni/Arachni/Vulnerability.html class.
 
@@ -554,7 +554,7 @@ Report it: http://github.com/Zapotek/arachni/issues
 
 You should be looking at something similar.
 
-h3(#writing_modules_examples_framework_datastore). "Using the DataStore"":#writing_modules_examples_framework_datastore
+h3(#writing_modules_examples_framework_datastore). "Using the DataStore":#writing_modules_examples_framework_datastore
 
 
 _to be continued_
