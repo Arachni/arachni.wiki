@@ -8,6 +8,9 @@ This document will guide you through the stages of Module and Report development
 ## "Examples":#writing_modules_examples
 ### "Basic":#writing_modules_examples_basic
 ### "Properly structured":#writing_modules_examples_proper
+### Interacting with the Framework":#writing_modules_examples_framework
+#### "Registering vulnerabilities"":#writing_modules_examples_framework_vulnerabilities
+#### "Using the DataStore"":#writing_modules_examples_framework_datastore
 ## "Writing Recon Modules":writing_modules_recon
 ## "Writing Audit Modules":#writing_modules_audit
 ## "API References":#writing_modules_api
@@ -181,7 +184,7 @@ end
 h3(#writing_modules_example). "Example":#writing_modules_example
 
 We'll now go through several examples, each of them building in complexity.
-We'll stick to audit modules for the time being.
+We'll stick to audit modules for the time being but the same principles are applied to recon modules as well.
 
 h4(#writing_modules_examples_basic). "Basic":#writing_modules_examples_basic
 
@@ -382,5 +385,176 @@ end
 end
 
 ```
+
+h3(#writing_modules_examples_framework).  "Interacting with the Framework":#writing_modules_examples_framework
+
+Now that you have an idea of how things work it's time we dive a bit deeper.
+
+The following examples will show you how to register vulnerabilities and share your data with other modules using the DataStore system.
+
+h3(#writing_modules_examples_framework_vulnerabilities). "Registering vulnerabilities"":#writing_modules_examples_framework_vulnerabilities
+
+Before examining the following code take a look at the documentation of the "Vulnerability":http://zapotek.github.com/arachni/Arachni/Vulnerability.html class.
+
+```ruby
+module Arachni
+module Modules
+module Audit
+
+#
+# Hello world audit module.
+#
+# It outputs the string "Hello World!".
+#
+# @author: Anastasios "Zapotek" Laskos
+#                                      <tasos.laskos@gmail.com>
+#                                      <zapotek@segfault.gr>
+# @version: 0.3
+#
+# @see http://github.com/Zapotek/arachni/wiki/Developer-guide
+#
+class HelloWorld < Arachni::Module::Base
+
+    include Arachni::Module::Registrar
+    
+    #
+    # Initialize our module's attibutes
+    #
+    def initialize( page )
+        super( page )
+        
+        #
+        # This array will hold the detected vulnerabilities.
+        #
+        # It's good practise to append your attributes and methods with
+        # 2 underscores ( @__foo, __foo() )
+        #
+        @__results = []
+    end
+    
+    #
+    # Output the string in @__message
+    #
+    def run( )
+      
+        print_ok( 'Found a vulnerability.' )
+        __log( )
+        
+    end
+    
+    def clean_up
+        register_results( @__results )
+    end
+    
+    def __log
+        #
+        # Instantiate a new Vulnerability class and
+        # append it to the results array
+        @__results << Vulnerability.new( {
+            'var'          => 'n/a',
+            'url'          => @page.url,
+            'injected'     => 'n/a',
+            'id'           => 'n/a',
+            'regexp'       => 'n/a',
+            'regexp_match' => 'n/a',
+            'elem'         => Vulnerability::Element::LINK,
+            'response'     => @page.html,
+            'headers'      => {
+                'request'    => 'n/a',
+                'response'   => 'n/a',    
+            }
+        }.merge( self.class.info ) )
+      
+    end
+    
+    def self.info
+        {
+            'Name'           => 'HelloWorld',
+            'Description'    => %q{Hello world module.},
+            'Author'         => 'zapotek',
+            'Version'        => '0.3',
+            'References'     => {
+                'Arachni Wiki'  => 'http://github.com/Zapotek/arachni/wiki/Developer-guide'
+            },
+            'Targets'        => { 'PHP' => 'all' },
+            
+            'Vulnerability'   => {
+                'Name'        => %q{Example vulnerability},
+                'Description' => %q{Vulnerability description.},
+                'CWE'         => '0',
+                'Severity'    => Vulnerability::Severity::INFORMATIONAL,
+                'CVSSV2'       => '0',
+                'Remedy_Guidance'    => '',
+                'Remedy_Code' => '',
+            }
+            
+        }
+    end
+    
+end
+end
+end
+end
+
+```
+
+Now run it:
+<pre><code>
+$ ./arachni_cli.rb -g --mods=hello_world http://www.google.com
+Arachni v0.1 [0.1] initiated.
+       Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
+                                           <tasos.laskos@gmail.com>
+       Website: http://www.segfault.gr
+
+
+ [*] Initing...
+
+
+
+ [*] [HTTP: 302] http://www.google.com/
+ [*] Arachni::Modules::Audit::HelloWorld
+ [+] HelloWorld: Found a vulnerability.
+
+ [+] 1 vulnerabilities were detected.
+
+ [+] Example vulnerability
+ [~] **************
+ [~] Var: n/a
+ [~] Url: http://www.google.com/
+ [~] Elem: link
+ [~] Description: Vulnerability description.
+
+ [~] References:
+ [~]    Arachni Wiki:           http://github.com/Zapotek/arachni/wiki/Developer-guide
+
+ [~] CWE: 0 <http://cwe.mitre.org/data/definitions/0.html>
+ [~] Severity: Informational
+ [~] Cvssv2: 0
+ [~] Module name: HelloWorld
+
+ [~] Variations
+ [~] #1
+ [~]    url: http://www.google.com/
+ [~]    injected: n/a
+ [~]    id: n/a
+ [~]    regexp: n/a
+ [~]    regexp_match: n/a
+
+
+-----
+Found a false positive?
+Report it: http://github.com/Zapotek/arachni/issues
+-----
+
+
+
+ [*] Dumping audit results in 'www.google.com-2010-09-04 00:36:32 +0300.afr'.
+ [*] Done!
+</code></pre>
+
+You should be looking at something similar.
+
+h3(#writing_modules_examples_framework_datastore). "Using the DataStore"":#writing_modules_examples_framework_datastore
+
 
 _to be continued_
