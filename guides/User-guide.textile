@@ -909,7 +909,7 @@ $ ./arachni_cli.rb --report=html --repload=myrep.afr --repsave=myrep
 
 h3(#repopts). "Report options ==(--repopts)==":#repopts
 
-*Expects*: ==<option1>:<value>,<option2>:<value>,...==
+*Expects*: ==option1:value,option2:value,...==
 *Default*: disabled
 *Multiple invocations?*: no
 
