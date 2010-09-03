@@ -570,9 +570,53 @@ You can see their code here:
 
 h3(#writing_modules_recon). "Writing Recon Modules":#writing_modules_recon
 
+Since you made it so far there's no further need to chew your food for you any longer.
+Especially due to the fact that Recon modules are very simple in nature.
+
+So "go ahead and look through them":http://zapotek.github.com/arachni/Arachni/Modules/Recon.html yourself. ;)
+
 h3(#writing_modules_audit). "Writing Audit Modules":#writing_modules_audit
 
+As I said above, by now you should be able to underatand how things work.
+Thus, I suggest you look into the following, heavily documented, modules:
+* "SimpleRFI":http://zapotek.github.com/arachni/Arachni/Modules/Audit/SimpleRFI.html
+* "ResponseSplitting":http://zapotek.github.com/arachni/Arachni/Modules/Audit/ResponseSplitting.html
+* "SQLInjection":http://zapotek.github.com/arachni/Arachni/Modules/Audit/SQLInjection.html
+* "XSS":http://zapotek.github.com/arachni/Arachni/Modules/Audit/XSS.html
+
 h3(#writing_modules_api). "API References":#writing_modules_api
+
+The following references will help you during development:
+
+h4. "Base class":http://zapotek.github.com/arachni/Arachni/Module/Base.html
+
+Put simply, whatever the base class sees, your modules see. 
+
+h4. "Options class":http://zapotek.github.com/arachni/Arachni/Options.html
+
+Holds all runtime options.
+If you intend to override or bypass the module facilities you should always respect the options in this class.
+
+h4. "Vulnerability class":http://zapotek.github.com/arachni/Arachni/Vulnerability.html
+
+Represents a discovered vulnerability.
+
+h4. "Page class":http://zapotek.github.com/arachni/Arachni/Page.html
+
+Represents the page under audit.
+Each time your module is instantiated it will be passed a Page instance.
+
+h4. "HTTP class":http://zapotek.github.com/arachni/Arachni/Module/HTTP.html
+
+Provides the modules with a simple HTTP interface.
+You will be accessing it using the already initialized "@http" attribute.
+
+h4. "Output class":http://zapotek.github.com/arachni/Arachni/Module/Output.html
+
+*Always* use these methods to output messages.
+*Do not* use Ruby's output method.
+
+These are wrappers of the "UI::Output":http://zapotek.github.com/arachni/Arachni/UI/Output.html class specifically targeted to modules.
 
 h2(#writing_reports). "Writing Reports":#writing_reports
 
