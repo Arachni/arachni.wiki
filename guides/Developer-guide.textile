@@ -4,7 +4,9 @@ Welcome to the Developer's guide.
 This document will guide you through the stages of Module and Report development and teach you how to develop your own Modules and Reports in just a few minutes.
 
 # "Writing Modules":#writing_modules
+## "Structure":#writing_modules_structure
 ## "Examples":#writing_modules_examples
+### "Basic":#writing_modules_examples_basic
 ## "Writing Recon Modules":writing_modules_recon
 ## "Writing Audit Modules":#writing_modules_audit
 ## "API References":#writing_modules_api
@@ -37,8 +39,11 @@ For example:
 
 The difference between the two types is purely behavioral, technically they are the same and they share the same API. 
 
-Let's now look at the structure of a module:
+h3(#writing_modules_structure). "Structure":#writing_modules_structure
+
+Let's now look at the structure of a module.
 _Pay close attention to the comments_
+
 ```ruby
 module Arachni
 module Modules
@@ -49,7 +54,7 @@ module Audit
 # for a recon module
 #module Recon
 
-class ModName < Arachni::Module::Base # *always* extend Arachni::Module::Base
+class ExampleModule < Arachni::Module::Base # *always* extend Arachni::Module::Base
 
     #
     # REQUIRED
@@ -105,8 +110,8 @@ class ModName < Arachni::Module::Base # *always* extend Arachni::Module::Base
     #
     def self.info
         {
-            'Name'           => 'ModName',
-            'Description'    => %q{Tutorial module.},
+            'Name'           => 'ExampleModule',
+            'Description'    => %q{Example module.},
             #
             # Arachni needs to know what elements the module plans to audit
             # before invoking it. If a page doesn't have any of those elements
@@ -118,7 +123,8 @@ class ModName < Arachni::Module::Base # *always* extend Arachni::Module::Base
             'Elements'       => [
                 Vulnerability::Element::FORM,
                 Vulnerability::Element::LINK,
-                Vulnerability::Element::COOKIE
+                Vulnerability::Element::COOKIE,
+                Vulnerability::Element::HEADER,
             ],
             'Author'         => 'zapotek',
             'Version'        => '0.1',
@@ -128,7 +134,7 @@ class ModName < Arachni::Module::Base # *always* extend Arachni::Module::Base
             'Targets'        => { 'PHP' => 'all' },
             
             'Vulnerability'   => {
-                'Name'        => %q{Vulnerability name},
+                'Name'        => %q{Example vulnerability},
                 'Description' => %q{Vulnerability description.},
                 'CWE'         => '94',
                 #
