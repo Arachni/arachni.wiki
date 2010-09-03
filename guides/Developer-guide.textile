@@ -8,9 +8,9 @@ This document will guide you through the stages of Module and Report development
 ## "Examples":#writing_modules_examples
 ### "Basic":#writing_modules_examples_basic
 ### "Properly structured":#writing_modules_examples_proper
-### Interacting with the Framework":#writing_modules_examples_framework
-#### "Registering vulnerabilities"":#writing_modules_examples_framework_vulnerabilities
-#### "Using the DataStore"":#writing_modules_examples_framework_datastore
+### "Interacting with the Framework":#writing_modules_examples_framework
+#### "Registering vulnerabilities":#writing_modules_examples_framework_vulnerabilities
+#### "Using the DataStore":#writing_modules_examples_framework_datastore
 ## "Writing Recon Modules":writing_modules_recon
 ## "Writing Audit Modules":#writing_modules_audit
 ## "API References":#writing_modules_api
