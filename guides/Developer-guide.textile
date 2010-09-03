@@ -1,0 +1,15 @@
+
+Welcome to the Developer's guide.
+
+This document will guide you through the stages of Module and Report development and teach you how to develop your own Modules and Reports in just a few minutes.
+
+# "Writing Modules":#writing_modules
+## "Examples":#writing_modules_examples
+## "Writing Recon Modules":writing_modules_recon
+## "Writing Audit Modules":#writing_modules_audit
+## "API References":#writing_modules_api
+# "Writing Reports":#writing_reports
+## "Examples":#writing_reports_examples
+## "Writing a Report":#writing_a_report
+## "API References":writing_reports_api
+
