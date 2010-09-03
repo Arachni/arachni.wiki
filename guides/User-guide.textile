@@ -146,7 +146,7 @@ If you intend to scan big and complex sites it's best that you read through this
 # "General":#general
 ## "Verbosity ==(-v)==":#verbosity
 ##* "Example":#verbosity_example
-## "Debug mode ==(--debug)==":debug
+## "Debug mode ==(--debug)==":#debug
 ## "Only positives ==(--only-positives)==":#only-positives
 ## "Thread count limit ==(--threads)==":#threads
 ## "Cookie jar ==(--cookie-jar)==":#cookie-jar
@@ -161,7 +161,7 @@ If you intend to scan big and complex sites it's best that you read through this
 
 h2(#general). "General":#general
 
-h3(#verbosity). "Verbosity (-v)":#verbosity
+h3(#verbosity). "Verbosity ==(-v)==":#verbosity
 
 *Expects*: <n/a>
 *Default*: disabled
@@ -286,7 +286,7 @@ Arachni v0.1 [0.1] initiated.
  [v] XSS: Matched regex: (?-mix:<ScRIPt\/SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
 </pre>
 
-h3(#debug). "Debug mode (--debug)":debug
+h3(#debug). "Debug mode ==(--debug)==":debug
 
 *Expects*: <n/a>
 *Default*: disabled
@@ -297,7 +297,7 @@ When this flag is enabled the system will output a lot of messages detailing wha
 
 Only use it during debugging, unless you want to be flooded by annoying and obscure messages. 
 
-h3(#only-positives). "Only positives (--only-positives)":#only-positives
+h3(#only-positives). "Only positives ==(--only-positives)==":#only-positives
 
 *Expects*: <n/a>
 *Default*: disabled
@@ -305,7 +305,7 @@ h3(#only-positives). "Only positives (--only-positives)":#only-positives
 
 This will supress all messages except for positive matches -- vulnerabilities.
 
-h3(#threads). "Thread count limit (--threads)":#threads
+h3(#threads). "Thread count limit ==(--threads)==":#threads
 
 *Expects*: integer
 *Default*: infinite
@@ -321,7 +321,7 @@ By default Arachni will run all loaded modules in parallel, so if you load three
 
 This can be very helpful when scanning a localhost web application since less threads will result in less web server stress.
 
-h3(#cookie-jar). "Cookie jar (--cookie-jar)":#cookie-jar
+h3(#cookie-jar). "Cookie jar ==(--cookie-jar)==":#cookie-jar
 
 *Expects*: cookiejar file
 *Default*: disabled
@@ -334,7 +334,7 @@ There's a number of ways to do that, I've found that Firebug's export cookie fea
  
 You should also take a look at the "--exclude-cookie" option discussed later.
 
-h3(#user-agent). "User agent (--user-agent)":#user-agent
+h3(#user-agent). "User agent ==(--user-agent)==":#user-agent
 
 *Expects*: string
 *Default*: "Arachni/<version>"
@@ -343,7 +343,7 @@ h3(#user-agent). "User agent (--user-agent)":#user-agent
 You can pass your own user agent string which will be sent to the webserver under audit.
 Default is "Arachni/<version>".
 
-h3(#authed-by). "Authorized by (--authed-by)":#authed-by
+h3(#authed-by). "Authorized by ==(--authed-by)==":#authed-by
 
 *Expects*: string
 *Default*: disabled
@@ -358,7 +358,7 @@ h4(#authed-by_example). "Example":#authed-by_example
 
 <pre> --authed-by='John Doe <jdoe@test.com>'</pre>
 
-h3(#save-profile). "Save profile (--save-profile)":#save-profile
+h3(#save-profile). "Save profile ==(--save-profile)==":#save-profile
 
 *Expects*: filename
 *Default*: disabled
@@ -370,7 +370,7 @@ h4(#save-profile_example). "Example":#save-profile_example
 
 <pre>./arachni_cli.rb -pv --mods=xss http://localhost/zapotek/tests/forms/xss.php --save-profile=myprofile</pre>
  
-h3(#load-profile). "Load profile (--load-profile)":#load-profile
+h3(#load-profile). "Load profile ==(--load-profile)==":#load-profile
 
 *Expects*: Arachni Framework Profile (.afp) file
 *Default*: disabled
@@ -385,7 +385,7 @@ h4(#load-profile_example). "Example":#load-profile_example
 
 h2. Crawler
 
-h3. Exclude (--exclude/-e)
+h3. Exclude ==(--exclude/-e)==
 
 *Expects*: regexp
 *Default*: disabled
@@ -416,7 +416,7 @@ Arachni v0.1 [0.1] initiated.
  [*] Done!
 </pre>
 
-h3. Include (--include/-i)
+h3. Include ==(--include/-i)==
 
 *Expects*: regexp
 *Default*: '.*'
@@ -425,7 +425,7 @@ h3. Include (--include/-i)
 This is the exact oposite of the "exclude" option.
 When a regular expression is passed to the "include" option, *only* URLs matching that regular expression will be crawled.
 
-h3. Redundant (--redundant)
+h3. Redundant ==(--redundant)==
 
 *Expects*: regexp:integer
 *Default*: disabled
@@ -438,7 +438,7 @@ This will cause URLs that contain "calendar.php" to be crawled only 3 times.
 
 This option is useful when auditing a website that has a lot of redundant pages like a photo gallery or a dynamically generated calendar.
 
-h3. Follow subdomains (-f/--follow-subdomains)
+h3. Follow subdomains ==(-f/--follow-subdomains)==
 
 *Expects*: <n/a>
 *Default*: disabled
@@ -446,7 +446,7 @@ h3. Follow subdomains (-f/--follow-subdomains)
 
 This flag will cause Arachni to follow links to subdomains.
 
-h3. Obey robots.txt file (--obey-robots-txt)
+h3. Obey robots.txt file ==(--obey-robots-txt)==
 
 *Expects*: <n/a>
 *Default*: disabled
@@ -454,7 +454,7 @@ h3. Obey robots.txt file (--obey-robots-txt)
 
 This flag will cause the crawler to respect the "robots.txt" file of the website under audit.
 
-h3. Depth limit (--depth)
+h3. Depth limit ==(--depth)==
 
 *Expects*: integer
 *Default*: infinite
@@ -463,7 +463,7 @@ h3. Depth limit (--depth)
 The "depth" option expects an integer.
 It specifies how deep into the site structure the crawler should go.
 
-h3. Link count limit (--link-count)
+h3. Link count limit ==(--link-count)==
 
 *Expects*: integer
 *Default*: infinite
@@ -472,7 +472,7 @@ h3. Link count limit (--link-count)
 The "link-count" option expects an integer.
 It specifies how many links the crawler should follow.
 
-h3. Redirect limit ( --redirect-limit)
+h3. Redirect limit ==(--redirect-limit)==
 
 *Expects*: integer
 *Default*: infinite
@@ -483,7 +483,7 @@ It specifies how many redirects the crawler should follow.
 
 h2. Auditor
 
-h3. Audit links (--audit-links/-g)
+h3. Audit links ==(--audit-links/-g)==
 
 *Expects*: <n/a>
 *Default*: disabled
@@ -491,7 +491,7 @@ h3. Audit links (--audit-links/-g)
 
 Tells Arachni to audit the link elements of the page and their variables.
 
-h3. Audit forms (--audit-forms/-p)
+h3. Audit forms ==(--audit-forms/-p)==
 
 *Expects*: <n/a>
 *Default*: disabled
@@ -499,7 +499,7 @@ h3. Audit forms (--audit-forms/-p)
 
 Tells Arachni to audit the form elements of the page and their inputs.
 
-h3. Audit cookies (--audit-cookies/-c)
+h3. Audit cookies ==(--audit-cookies/-c)==
 
 *Expects*: <n/a>
 *Default*: disabled
@@ -507,7 +507,7 @@ h3. Audit cookies (--audit-cookies/-c)
 
 Tells Arachni to audit the cookies of the page.
 
-h3. Exclude cookie (--exclude-cookie)
+h3. Exclude cookie ==(--exclude-cookie)==
 
 *Expects*: cookie name
 *Default*: disabled
@@ -516,7 +516,7 @@ h3. Exclude cookie (--exclude-cookie)
 Tells Arachni to exclude -- not audit -- a cookie by name.
 Usually used to avoid auditing a session ID cookie from the cookie-jar.
 
-h3. Audit headers (--audit-headers)
+h3. Audit headers ==(--audit-headers)==
 
 *Expects*: <n/a>
 *Default*: disabled
@@ -526,7 +526,7 @@ Tells Arachni to audit the HTTP headers of the page.
 
 h2. Modules
 
-h3. List modules (--lsmod)
+h3. List modules ==(--lsmod)==
 
 *Expects*: <n/a>
 *Default*: disabled
@@ -763,7 +763,7 @@ Targets:
 Path:   /home/zapotek/workspace/arachni/modules/audit/audit_objects.rb
 </pre>
 
-h3. Modules (--mods/-m)
+h3. Modules ==(--mods/-m)==
 
 *Expects*: modname,modname,... OR '*'
 *Default*: disabled
@@ -784,7 +784,7 @@ All modules:
 $ ./arachni_cli.rb -g --mods=* http://localhost/
 </pre>
 
-h3. Modules run last (--mods-run-last)
+h3. Modules run last ==(--mods-run-last)==
 
 *Expects*: <n/a>
 *Default*: disabled
@@ -796,7 +796,7 @@ By default each page is audited as soon as it is discovered.
 
 h2. Reports
 
-h3. List reports (--lsrep)
+h3. List reports ==(--lsrep)==
 
 *Expects*: <n/a>
 *Default*: disabled
@@ -848,7 +848,7 @@ Version:        0.1
 Path:   /home/zapotek/workspace/arachni/reports/html.rb
 </pre>
 
-h3. Save a report (--repsave)
+h3. Save a report ==(--repsave)==
 
 *Expects*: filename
 *Default*: enabled
@@ -907,7 +907,7 @@ Arachni v0.1 [0.1] initiated.
 </pre>
 
 
-h3. Load a report (--repload)
+h3. Load a report ==(--repload)==
 
 *Expects*: Arachni Framework Report (.afr) file
 *Default*: disabled
@@ -1010,7 +1010,7 @@ $ ./arachni_cli.rb --report=html --repload=myrep.afr --repsave=myrep
  [*] Saved in 'myrep.afr.html'.
 </pre>
 
-h3. Report (--report)
+h3. Report ==(--report)==
 
 *Expects*: repname
 *Default*: stdout
@@ -1020,7 +1020,7 @@ Tells Arachni which report module to use, <repname> must be one of the available
 
 h2. Proxy
 
-h3. Proxy server (--proxy)
+h3. Proxy server ==(--proxy)==
 
 *Expects*: server:port
 *Default*: disabled
@@ -1028,7 +1028,7 @@ h3. Proxy server (--proxy)
 
 Tells Arachni to send all requests via a proxy server.
 
-h3. Proxy authentication (--proxy-auth)
+h3. Proxy authentication ==(--proxy-auth)==
 
 *Expects*: username:password
 *Default*: disabled
@@ -1036,7 +1036,7 @@ h3. Proxy authentication (--proxy-auth)
 
 Tells Arachni authenticate itself with the proxy server using the supplied username and password.
 
-h3. Proxy type (--proxy-type)
+h3. Proxy type ==(--proxy-type)==
 
 *Expects*: socks OR http
 *Default*: disabled OR http
