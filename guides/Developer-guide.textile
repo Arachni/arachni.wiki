@@ -590,7 +590,7 @@ The following references will help you during development:
 
 h4. "Base class":http://zapotek.github.com/arachni/Arachni/Module/Base.html
 
-Put simply, whatever the base class sees, your modules see. 
+Put simply, whatever the base class sees, your modules sees. 
 
 h4. "Options class":http://zapotek.github.com/arachni/Arachni/Options.html
 
@@ -609,14 +609,17 @@ Each time your module is instantiated it will be passed a Page instance.
 h4. "HTTP class":http://zapotek.github.com/arachni/Arachni/Module/HTTP.html
 
 Provides the modules with a simple HTTP interface.
-You will be accessing it using the already initialized "@http" attribute.
+You will be accessing it using the already initialized "@http":http://zapotek.github.com/arachni/Arachni/Module/Base.html#http-instance_method attribute.
+It’s an instance of the Arachni::Module::HTTP class configured with proxy, authentication, SSL settings etc.
+
+If you need direct access to the Net::HTTP session you can get it from "@http.session":http://zapotek.github.com/arachni/Arachni/Module/HTTP.html#session-instance_method 
 
 h4. "Output class":http://zapotek.github.com/arachni/Arachni/Module/Output.html
 
 *Always* use these methods to output messages.
-*Do not* use Ruby's output method.
+*Do not* use Ruby's output methods.
 
-These are wrappers of the "UI::Output":http://zapotek.github.com/arachni/Arachni/UI/Output.html class specifically targeted to modules.
+These are wrappers of the "UI::Output":http://zapotek.github.com/arachni/Arachni/UI/Output.html class specifically targeted towards modules.
 
 h2(#writing_reports). "Writing Reports":#writing_reports
 
