@@ -291,4 +291,118 @@ This can be very helpful when scanning a localhost web application since less th
 
 h3. Cookie jar (--cookie-jar)
 
+Arachni allows you to pass your own cookies in the form of a Netscape cookie-jar file.
+If you want to audit restricted parts of a website that are accessible only to logged in users you should pass the session cookies to Arachni.
+
+There's a number of ways to do that, I've found that Firebug's export cookie feature works best.
+ 
+You should also take a look at the "--exclude-cookie" option discussed later.
+
+h3. User agent (--user-agent)
+
+You can pass your own user agent string which will be sent to the webserver under audit.
+Default is "Arachni/<version>".
+
+h3. Authorized by (--authed-by)
+
+The string passed to this option will be included in the user-agent string and be the value of the "From"
+ HTTP header field.
+ 
+The "--authed-by" value should contain information about the person who authorized the scan, his name and e-mail.
+Preferably in the form of: <pre> --authed-by='John Doe <jdoe@test.com>'' 
+
+h3. Save profile (--save-profile)
+
+This option allows you to save your current running configuration, all the options passed to Arachni, to an Arachni Framework Profile (.afp) file.
+
+h4. Example
+
+<pre>./arachni_cli.rb -pv --mods=xss http://localhost/zapotek/tests/forms/xss.php --save-profile=myprofile</pre>
+ 
+h3. Load profile (--load-profile)
+
+This option allows you to load and run a saved profile.
+The load profile option does not restrict your ability to specify more options or even resave the profile.
+
+h4. Example
+
+<pre>./arachni_cli.rb --load-profile=myprofile.afp</pre>
+
+h2. Crawler
+
+h3. Exclude (--exclude/-e)
+
+The "exclude" option expects a regular expression and exclude URL matching that expression from the crawling process.
+ 
+h4. Example
+
+In this simple example we tell Arachni to exclude all URLs that contain the string "xss".
+Thus no further action was taken.
+<pre>
+$ ./arachni_cli.rb -pv --mods=xss http://localhost/zapotek/tests/forms/xss.php --exclude=xss
+Arachni v0.1 [0.1] initiated.
+       Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
+                                           <tasos.laskos@gmail.com>
+       Website: http://www.segfault.gr
+
+
+ [*] Initing...
+
+
+
+ [+] 0 vulnerabilities were detected.
+
+
+ [*] Dumping audit results in 'localhost-2010-09-03 03:44:07 +0300.afr'.
+ [*] Done!
+</pre>
+
+h3. Include (--include/-i)
+
+This is the exact oposite of the "exclude" option.
+When a regular expression is passed to the "include" option, *only* URLs matching that regular expression will be crawled.
+
+h3. Redundant (--redundant)
+
+The redundant option expects a regular expression and a counter, like so:
+<pre>--redundant='calendar.php':3</pre>
+
+This will cause URLs that contain "calendar.php" to be crawled only 3 times.
+
+This option is useful when auditing a website that has a lot of redundant pages like a photo gallery or a dynamically generated calendar.
+
+h3. Follow subdomains (-f/--follow-subdomains)
+
+This flag will cause Arachni to follow links to subdomains.
+
+h3. Obey robots.txt file (--obey-robots-txt)
+
+This flag will cause the crawler to respect the "robots.txt" file of the website under audit.
+
+h3. Depth limit (--depth)
+
+The "depth" option expects an integer.
+It specifies how deep into the site structure the crawler should go.
+Default: infinite
+
+h3. Link count limit (--link-count)
+
+The "link-count" option expects an integer.
+It specifies how many links the crawler should follow.
+
+Default: infinite
+
+h3. ( --redirect-limit)
+
+The "redirect-limit" option expects an integer.
+It specifies how many redirects the crawler should follow.
+
+Default: infinite
+
+h2. Auditor
+
 _to be continued_
+
+
+
+
