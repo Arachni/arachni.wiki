@@ -144,18 +144,18 @@ This guide will walk you through each and everyone one of them and teach you how
 If you intend to scan big and complex sites it's best that you read through this guide and evaluate all available options. 
 
 # "General":#general
-## "Verbosity ==*(-v)*==":#verbosity
+## "Verbosity ==(-v)==":#verbosity
 ##* "Example":#verbosity_example
-## "Debug mode (--debug)":debug
-## "Only positives (--only-positives)":#only-positives
-## "Thread count limit (--threads)":#threads
-## "Cookie jar (--cookie-jar)":#cookie-jar
-## "User agent (--user-agent)":#user-agent
-## "Authorized by (--authed-by)":#authed-by
+## "Debug mode ==(--debug)==":debug
+## "Only positives ==(--only-positives)==":#only-positives
+## "Thread count limit ==(--threads)==":#threads
+## "Cookie jar ==(--cookie-jar)==":#cookie-jar
+## "User agent ==(--user-agent)==":#user-agent
+## "Authorized by ==(--authed-by)==":#authed-by
 ##* "Example":#authed-by_example
-## "Save profile (--save-profile)":#save-profile
+## "Save profile ==(--save-profile)==":#save-profile
 ##* "Example":#save-profile_example
-## "Load profile (--load-profile)":#load-profile
+## "Load profile ==(--load-profile)==":#load-profile
 ##* "Example":#load-profile_example
 
 
