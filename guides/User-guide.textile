@@ -826,7 +826,7 @@ By default each page is audited as soon as it is discovered.
 
 h2(#reports). "Reports":#reports
 
-h3(#lsrep). List reports ==(--lsrep)==":#lsrep
+h3(#lsrep). "List reports ==(--lsrep)==":#lsrep
 
 *Expects*: <n/a>
 *Default*: disabled
