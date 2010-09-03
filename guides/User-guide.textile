@@ -1020,7 +1020,7 @@ h3. Proxy authentication (--proxy-auth)
 
 Tells Arachni authenticate itself with the proxy server using the supplied username and password.
 
-h3. (--proxy-type)
+h3. Proxy type (--proxy-type)
 
 *Expects*: socks OR http
 *Default*: disabled OR http
