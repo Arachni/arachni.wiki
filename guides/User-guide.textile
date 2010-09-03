@@ -149,6 +149,7 @@ h3. Verbosity (-v)
 
 *Expects*: <n/a>
 *Default*: disabled
+*Multiple invocations?*: no
 
 When verbosity is enabled Arachni will give you detailed information about what's going on during the whole process.
 
@@ -273,6 +274,7 @@ h3. Debug mode (--debug)
 
 *Expects*: <n/a>
 *Default*: disabled
+*Multiple invocations?*: no
 
 This is similar to the verbosity flag discussed above so I won't go into details.
 When this flag is enabled the system will output a lot of messages detailing what's happening internally.
@@ -283,6 +285,7 @@ h3. Only positives (--only-positives)
 
 *Expects*: <n/a>
 *Default*: disabled
+*Multiple invocations?*: no
 
 This will supress all messages except for positive matches -- vulnerabilities.
 
@@ -290,6 +293,7 @@ h3. Thread count limit (--threads)
 
 *Expects*: integer
 *Default*: infinite
+*Multiple invocations?*: no
 
 You can force Arachni to use a limited number of threads.
 
@@ -305,6 +309,7 @@ h3. Cookie jar (--cookie-jar)
 
 *Expects*: file
 *Default*: disabled
+*Multiple invocations?*: no
 
 Arachni allows you to pass your own cookies in the form of a Netscape cookie-jar file.
 If you want to audit restricted parts of a website that are accessible only to logged in users you should pass the session cookies to Arachni.
@@ -317,6 +322,7 @@ h3. User agent (--user-agent)
 
 *Expects*: string
 *Default*: "Arachni/<version>"
+*Multiple invocations?*: no
 
 You can pass your own user agent string which will be sent to the webserver under audit.
 Default is "Arachni/<version>".
@@ -325,6 +331,7 @@ h3. Authorized by (--authed-by)
 
 *Expects*: string
 *Default*: disabled
+*Multiple invocations?*: no
 
 The string passed to this option will be included in the user-agent string and be the value of the "From"
  HTTP header field.
@@ -339,6 +346,7 @@ h3. Save profile (--save-profile)
 
 *Expects*: filename
 *Default*: disabled
+*Multiple invocations?*: no
 
 This option allows you to save your current running configuration, all the options passed to Arachni, to an Arachni Framework Profile (.afp) file.
 
@@ -350,6 +358,7 @@ h3. Load profile (--load-profile)
 
 *Expects*: file
 *Default*: disabled
+*Multiple invocations?*: no
 
 This option allows you to load and run a saved profile.
 The load profile option does not restrict your ability to specify more options or even resave the profile.
@@ -364,6 +373,7 @@ h3. Exclude (--exclude/-e)
 
 *Expects*: regexp
 *Default*: disabled
+*Multiple invocations?*: yes
 
 The "exclude" option expects a regular expression and exclude URL matching that expression from the crawling process.
  
@@ -394,6 +404,7 @@ h3. Include (--include/-i)
 
 *Expects*: regexp
 *Default*: '.*'
+*Multiple invocations?*: yes
 
 This is the exact oposite of the "exclude" option.
 When a regular expression is passed to the "include" option, *only* URLs matching that regular expression will be crawled.
@@ -402,6 +413,7 @@ h3. Redundant (--redundant)
 
 *Expects*: regexp:integer
 *Default*: disabled
+*Multiple invocations?*: yes
 
 The redundant option expects a regular expression and a counter, like so:
 <pre>--redundant='calendar.php':3</pre>
@@ -414,6 +426,7 @@ h3. Follow subdomains (-f/--follow-subdomains)
 
 *Expects*: <n/a>
 *Default*: disabled
+*Multiple invocations?*: no
 
 This flag will cause Arachni to follow links to subdomains.
 
@@ -421,6 +434,7 @@ h3. Obey robots.txt file (--obey-robots-txt)
 
 *Expects*: <n/a>
 *Default*: disabled
+*Multiple invocations?*: no
 
 This flag will cause the crawler to respect the "robots.txt" file of the website under audit.
 
@@ -428,6 +442,7 @@ h3. Depth limit (--depth)
 
 *Expects*: integer
 *Default*: infinite
+*Multiple invocations?*: no
 
 The "depth" option expects an integer.
 It specifies how deep into the site structure the crawler should go.
@@ -436,6 +451,7 @@ h3. Link count limit (--link-count)
 
 *Expects*: integer
 *Default*: infinite
+*Multiple invocations?*: no
 
 The "link-count" option expects an integer.
 It specifies how many links the crawler should follow.
@@ -444,11 +460,45 @@ h3. Redirect limit ( --redirect-limit)
 
 *Expects*: integer
 *Default*: infinite
+*Multiple invocations?*: no
 
 The "redirect-limit" option expects an integer.
 It specifies how many redirects the crawler should follow.
 
 h2. Auditor
+
+h3. Audit links (--audit-links/-g)
+
+*Expects*: <n/a>
+*Default*: disabled
+*Multiple invocations?*: no
+
+Tells Arachni to audit the link elements of the page and their variables.
+
+h3. Audit forms (--audit-forms/-p)
+
+*Expects*: <n/a>
+*Default*: disabled
+*Multiple invocations?*: no
+
+Tells Arachni to audit the form elements of the page and their inputs.
+
+h3. Audit cookies (--audit-cookies/-c)
+
+*Expects*: <n/a>
+*Default*: disabled
+*Multiple invocations?*: no
+
+Tells Arachni to audit the cookies of the page.
+
+h3. Exclude cookie (--exclude-cookie)
+
+*Expects*: string
+*Default*: disabled
+*Multiple invocations?*: yes
+
+Tells Arachni to exclude -- not audit -- a cookie by name.
+Usually used to avoid auditing a session ID cookie from the cookie-jar.
 
 _to be continued_
 
