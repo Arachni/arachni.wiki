@@ -309,7 +309,7 @@ The string passed to this option will be included in the user-agent string and b
  HTTP header field.
  
 The "--authed-by" value should contain information about the person who authorized the scan, his name and e-mail.
-Preferably in the form of: <pre> --authed-by='John Doe <jdoe@test.com>'' 
+Preferably in the form of: <pre> --authed-by='John Doe <jdoe@test.com>''</pre>
 
 h3. Save profile (--save-profile)
 
