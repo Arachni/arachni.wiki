@@ -1,0 +1,17 @@
+
+In order to use the Arachni Framework you will need the following:
+
+* ruby1.9.1 or later
+* Nokogiri
+** <pre><code>sudo gem install nokogiri</code></pre>
+* Anemone
+** <pre><code>sudo gem install anemone</code></pre>
+* Sockify
+** <pre><code>sudo gem install socksify</code></pre>
+* Awesome print
+** <pre><code>sudo gem install awesome_print</code></pre>
+* Liquid (For HTML reporting)
+** <pre><code>sudo gem install liquid</code></pre>
+* YARD (if you want to generate the documentation)
+** <pre><code>sudo gem install yard</code></pre>
+
