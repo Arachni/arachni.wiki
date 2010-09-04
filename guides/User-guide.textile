@@ -423,11 +423,11 @@ h2(#modules). "Modules":#modules
 
 h3(#lsmod). "List modules ==(--lsmod)==":#lsmod
 
-*Expects*: <n/a>
-*Default*: disabled
-*Multiple invocations?*: no
+*Expects*: regular expression
+*Default*: disabled OR .*
+*Multiple invocations?*: yes
 
-Tells Arachni to list all available modules and exit.
+Tells Arachni to list all available modules based on the regular expressions provided and exit.
 
 h4(#lsmod_example). "Example":#lsmod_example
 
@@ -657,6 +657,35 @@ Targets:
  [~] Generic            all
 Path:   /home/zapotek/workspace/arachni/modules/audit/audit_objects.rb
 </code></pre>
+
+With multiple invocations, will only display modules that match both "xss" *and* "path":
+<pre><code>
+$ ./arachni_cli.rb --lsmod=xss --lsmod=path
+Arachni Web Application Security Scanner v0.1 [0.1] initiated.
+       Authors: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
+                                           <tasos.laskos@gmail.com>
+                (With the support of the Arachni Team)
+                
+       Website: http://github.com/Zapotek/arachni
+
+
+ [~] Available modules:
+
+ [*] xss_path:
+--------------------
+Name:           XSSPath
+Description:    Cross-Site Scripting module for path injection
+Dependencies:
+Author:         zapotek
+Version:        0.1
+References:
+ [~] ha.ckers           http://ha.ckers.org/xss.html
+ [~] Secunia            http://secunia.com/advisories/9716/
+Targets:
+ [~] Generic            all
+Path:   /home/zapotek/workspace/arachni/modules/audit/xss_path.rb
+</code></pre>
+
 
 h3(#mods). "Modules ==(--mods/-m)==":#mods
 
@@ -1047,7 +1076,9 @@ Arachni v0.1 [0.1] initiated.
                                   
     Modules ------------------------
                                                                       
-    --lsmod                     list available modules
+    --lsmod=<regexp>            list available modules based on the provided regular expression
+                                  If no regexp is provided all modules will be listed.
+                                  (Can be used multiple times.)
   
       
     -m <modname,modname..>
