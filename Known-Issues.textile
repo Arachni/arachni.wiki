@@ -17,7 +17,7 @@ h3. Blind SQL Injection
 
 Currently, Blind SQL Injection is based on SQL Timing attacks.
 Meaning that the Blind SQL Injection module tries to inject an SQL query that will cause the server to wait  a while before returning a response.
-However, there are situations where the server reponse would delay due to unrelated reasons and fool the module into thinking that there is a vulnerability.
+However, there are situations where the server reponse may delay due to unrelated reasons and fool the module into thinking that there is a vulnerability.
 
 In the future the module will be improved by employing other techniques as well to deduce whether a vulnerability exists.
 In the meatime keep an eye out.
@@ -26,7 +26,7 @@ In the meatime keep an eye out.
 h3. Pages with custom 404 (Not Found) pages / URL rewrite
 
 This mainly affects Recon modules that look for files and directories on the server.
-This is trivial with websites  that respond with a proper 404 HTTP code when a file or directory does not exist.
+Detection is trivial with websites  that respond with a proper 404 HTTP code when a file or directory does not exist.
 However, many websites nowadays use custom 404 pages and respond with a 200 (OK) HTTP code, making it hard to be sure whether an object really exists.
 
 Arachni uses an algorithm to detect custom 404 pages which, to this day, has not failed.
