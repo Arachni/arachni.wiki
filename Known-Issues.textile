@@ -1,0 +1,64 @@
+
+The following are issues that you should be aware of when working with Arachni.
+
+h2. Arachni v0.1
+
+Arachni v0.1 was developed and tested under Ruby v1.9.1 and does not work under Ruby v1.9.2.
+If you need support for the latter you can:
+* Grab a copy of the latest code from the "master" branch
+<pre><code>git clone git://github.com/Zapotek/arachni.git</code></pre>
+* Wait for the new version of Arachni.
+
+h2. Errors and Exceptions
+
+When using Arachni you may see errors such as:
+<pre><code>
+[!] HTTP session:
+#<Net::HTTP 127.0.0.1:80 open=true>
+ [-] Proceeding anyway... 
+ [-] Error: undefined method `body' for nil:NilClass in URL http://127.0.0.1/
+ [!] Exception: #<NoMethodError: undefined method `body' for nil:NilClass>
+ [!] Backtrace: 
+ [!] /mnt/sec/pentest/webscan/arachni/lib/module/trainer.rb:56:in `train'
+ [!] /mnt/sec/pentest/webscan/arachni/lib/module/base.rb:99:in `block in initialize'
+ [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:347:in `call'
+ [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:347:in `block in train'
+ [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:347:in `each'
+ [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:347:in `train'
+ [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:130:in `block in get'
+ [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:415:in `call'
+ [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:415:in `exception_jail'
+ [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:107:in `get'
+ [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:129:in `block in get'
+ [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:415:in `call'
+ [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:415:in `exception_jail'
+ [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:107:in `get'
+ [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:129:in `block in get'
+ [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:415:in `call'
+ [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:415:in `exception_jail'
+ [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:107:in `get'
+ [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:129:in `block in get'
+ [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:415:in `call'
+ [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:415:in `exception_jail'
+ [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:107:in `get'
+ [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:129:in `block in get'
+ [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:415:in `call'
+ [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:415:in `exception_jail'
+ [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:107:in `get'
+ [!] /mnt/sec/pentest/webscan/arachni/modules/recon/common_directories.rb:59:in `block in run'
+ [!] /mnt/sec/pentest/webscan/arachni/lib/module/base.rb:382:in `block in get_data_file'
+ [!] /mnt/sec/pentest/webscan/arachni/lib/module/base.rb:380:in `each'
+ [!] /mnt/sec/pentest/webscan/arachni/lib/module/base.rb:380:in `get_data_file'
+ [!] /mnt/sec/pentest/webscan/arachni/modules/recon/common_directories.rb:51:in `run'
+ [!] /mnt/sec/pentest/webscan/arachni/lib/framework.rb:649:in `run_mod'
+ [!] /mnt/sec/pentest/webscan/arachni/lib/framework.rb:608:in `block (2 levels) in run_mods'
+ [!] @ /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:457
+ </code></pre>
+ _Backtraces will only appear in debugging mode._
+ 
+You should not be alarmed, 99% of the time these are recoverable/recovered errors or are caused by mis-configured servers.
+These errors mainly appear for informational purposes and you can safely ignore them.
+
+However, if you believe that something is wrong you are encouraged to create a new "issue.":http://github.com/Zapotek/arachni/issues 
+
+ 

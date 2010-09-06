@@ -7,6 +7,10 @@ h2. [[Requirements | Requirements]]
 
 What you will need in order to use Arachni.
 
+h2. [[Known Issues | Known Issues]]
+
+Issues that you should be aware of when working with Arachni.
+
 h2. [[User guide | User guide]]
  
 Take a look in the user's guide to learn how to best utlize Arachni to scan your websites and create useful reports.
