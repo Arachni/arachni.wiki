@@ -9,7 +9,7 @@ If you downloaded Arachni v0.1 you should delete it and checkout the latest copy
 h2. False positives
 
 Arachni is pretty much false-positive-proof, however situations may emerge where a vulnerability may appear as a false positive.
-Thankfully, 99% of the  time it never is. 
+Thankfully, 99% of the  time it isn't. 
 
 There are 2 cases you should keep an eye on.
 
