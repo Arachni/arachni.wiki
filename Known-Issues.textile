@@ -1,19 +1,25 @@
 
 The following are issues that you should be aware of when working with Arachni.
 
-h2. Arachni v0.1
+# "Arachni v0.1":#arachni_v0.1
+# "False positives":#false_positives
+## "Blind SQL Injection":#blind_sqli
+## "Pages with custom 404 (Not Found) pages / URL rewrite":#custom_404
+# "Errors and Exceptions":#errors_exceptions
+
+h2(#arachni_v0.1). "Arachni v0.1":#arachni_v0.1
 
 There was an unforseen bug with Arachni v0.1 causing it to mis-configure its paths due to dashes ("-") in the folder name, as created by GitHub's "Download" page.
 If you downloaded Arachni v0.1 you should delete it and checkout the latest copy from the repository or download a newer version/tag. 
 
-h2. False positives
+h2(#false_positives). "False positives":#false_positives
 
 Arachni is pretty much false-positive-proof, however situations may emerge where a vulnerability may appear as a false positive.
 Thankfully, 99% of the  time it isn't. 
 
 There are 2 cases you should keep an eye on.
 
-h3. Blind SQL Injection
+h3(#blind_sqli). "Blind SQL Injection":#blind_sqli
 
 Currently, Blind SQL Injection is based on SQL Timing attacks.
 Meaning that the Blind SQL Injection module tries to inject an SQL query that will cause the server to wait  a while before returning a response.
@@ -23,7 +29,7 @@ In the future the module will be improved by employing other techniques as well 
 In the meatime keep an eye out.
 
 
-h3. Pages with custom 404 (Not Found) pages / URL rewrite
+h3(#custom_404). "Pages with custom 404 (Not Found) pages / URL rewrite":#custom_404
 
 This mainly affects Recon modules that look for files and directories on the server.
 Detection is trivial with websites  that respond with a proper 404 HTTP code when a file or directory does not exist.
@@ -43,7 +49,7 @@ This is usually not so, for example:
 So make sure that a false positive actually *is* a false positive before reporting it.
 
 
-h2. Errors and Exceptions
+h2(#errors_exceptions). "Errors and Exceptions":#errors_exceptions
 
 When using Arachni you may see errors such as:
 <pre><code>
