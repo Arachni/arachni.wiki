@@ -4,7 +4,44 @@ The following are issues that you should be aware of when working with Arachni.
 h2. Arachni v0.1
 
 There was an unforseen bug with Arachni v0.1 causing it to mis-configure its paths due to dashes ("-") in the folder name, as created by GitHub's "Download" page.
-If you downloaded Arachni v0.1 you should delete it and checkout the latest copy from the repository. 
+If you downloaded Arachni v0.1 you should delete it and checkout the latest copy from the repository or download a newer version/tag. 
+
+h2. False positives
+
+Arachni is pretty much false-positive-proof, however situations may emerge where a vulnerability may appear as a false positive.
+Thankfully, 99% of the  time it never is. 
+
+There are 2 cases you should keep an eye on.
+
+h3. Blind SQL Injection
+
+Currently, Blind SQL Injection is based on SQL Timing attacks.
+Meaning that the Blind SQL Injection module tries to inject an SQL query that will cause the server to wait  a while before returning a response.
+However, there are situations where the server reponse would delay due to unrelated reasons and fool the module into thinking that there is a vulnerability.
+
+In the future the module will be improved by employing other techniques as well to deduce whether a vulnerability exists.
+In the meatime keep an eye out.
+
+
+h3. Pages with custom 404 (Not Found) pages / URL rewrite
+
+This mainly affects Recon modules that look for files and directories on the server.
+This is trivial with websites  that respond with a proper 404 HTTP code when a file or directory does not exist.
+However, many websites nowadays use custom 404 pages and respond with a 200 (OK) HTTP code, making it hard to be sure whether an object really exists.
+
+Arachni uses an algorithm to detect custom 404 pages which, to this day, has not failed.
+Despite that fact, there may be rare occasions where the algorithm may fail so be aware.
+
+h4. Attention
+
+Arachni may report that an object exists but when you try to asses the situation manually you are presented with a custom 404, leading you to believe that it was a false positive.
+
+This is usually not so, for example:
+* http://drupal.org/cgi-bin
+* http://drupal.org/cgi-bin/
+
+So make sure that a false positive actually *is* a false positive before reporting it.
+
 
 h2. Errors and Exceptions
 
