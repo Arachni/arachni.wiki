@@ -1,13 +1,13 @@
 
 The following are issues that you should be aware of when working with Arachni.
 
-# "Arachni v0.1":#arachni_v0.1
+# "Arachni v0.1":#arachni_v0_1
 # "False positives":#false_positives
 ## "Blind SQL Injection":#blind_sqli
 ## "Pages with custom 404 (Not Found) pages / URL rewrite":#custom_404
 # "Errors and Exceptions":#errors_exceptions
 
-h2(#arachni_v0.1). "Arachni v0.1":#arachni_v0.1
+h2(#arachni_v0_1). "Arachni v0.1":#arachni_v0_1
 
 There was an unforseen bug with Arachni v0.1 causing it to mis-configure its paths due to dashes ("-") in the folder name, as created by GitHub's "Download" page.
 If you downloaded Arachni v0.1 you should delete it and checkout the latest copy from the repository or download a newer version/tag. 
