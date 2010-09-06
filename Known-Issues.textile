@@ -3,11 +3,8 @@ The following are issues that you should be aware of when working with Arachni.
 
 h2. Arachni v0.1
 
-Arachni v0.1 was developed and tested under Ruby v1.9.1 and does not work under Ruby v1.9.2.
-If you need support for the latter you can:
-* Grab a copy of the latest code from the "master" branch
-<pre><code>git clone git://github.com/Zapotek/arachni.git</code></pre>
-* Wait for the new version of Arachni.
+There was an unforseen bug with Arachni v0.1 causing it to mis-configure its paths due to dashes ("-") in the folder name, as created by GitHub's "Download" page.
+If you downloaded Arachni v0.1 you should delete it and checkout the latest copy from the repository. 
 
 h2. Errors and Exceptions
 
