@@ -3,6 +3,11 @@ Welcome to the Arachni wiki.
 Here you will find all the documentation you need.
 _However, if you think that something is missing contact me and I will update the wiki._
 
+
+h2. "News":http://trainofthought.segfault.gr/category/projects/arachni/
+
+Arachni news straight from the developer's (mine) blog.
+
 h2. [[Requirements | Requirements]]
 
 What you will need in order to use Arachni.
