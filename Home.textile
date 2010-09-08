@@ -6,7 +6,7 @@ _However, if you think that something is missing contact me and I will update th
 
 h2. "News":http://trainofthought.segfault.gr/category/projects/arachni/
 
-Arachni news straight from the developer's (mine) blog.
+Arachni news straight from the developer's (my) blog.
 
 h2. [[Requirements | Requirements]]
 
