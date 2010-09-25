@@ -1,13 +1,13 @@
 
 The following are issues that you should be aware of when working with Arachni.
 
-# "Inactivity during HTTP response harvest":#inactivity
+# "Inactivity during HTTP response harvests":#inactivity
 # "False positives":#false_positives
 ## "Blind SQL Injection":#blind_sqli
 ## "Pages with custom 404 (Not Found) pages / URL rewrite":#custom_404
 # "Arachni v0.1":#arachni_v0_1
 
-h2(#inactivity). "Inactivity during HTTP response harvest":#inactivity
+h2(#inactivity). "Inactivity during HTTP response harvests":#inactivity
 
 In rare occasions Arachni may stop responding during HTTP harvests.
 
