@@ -36,7 +36,7 @@ _If you intend to scan big and complex sites it's best that you read through thi
 ## "Audit links ==(--audit-links/-g)==":#audit-links
 ## "Audit forms ==(--audit-forms/-p)==":#audit-forms
 ## "Audit cookies ==(--audit-cookies/-c)==":#audit-cookies
-## "Exclude cookie ==(--exclude-cookie)==":#exclude-cookies
+## "Exclude cookie ==(--exclude-cookie)==":#exclude-cookie
 ## "Audit headers ==(--audit-headers)==":#audit-headers
 # "Modules":#modules
 ## "List modules ==(--lsmod)==":#lsmod
