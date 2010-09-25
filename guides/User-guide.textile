@@ -332,7 +332,7 @@ h3(#include). "Include ==(--include/-i)==":#include
 *Multiple invocations?*: yes
 
 This is the exact oposite of the _==--exclude==_ option.
-When a regular expression is passed to the "include" option, *only* URLs matching that regular expression will be crawled.
+When a regular expression is passed to the _==--include==_ option, *only* URLs matching that regular expression will be crawled.
 
 h3(#redundant). "Redundant ==(--redundant)==":#redundant
 
