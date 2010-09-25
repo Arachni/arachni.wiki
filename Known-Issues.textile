@@ -1,16 +1,23 @@
 
 The following are issues that you should be aware of when working with Arachni.
 
-# "Arachni v0.1":#arachni_v0_1
+# "Inactivity during HTTP response harvest":#inactivity
 # "False positives":#false_positives
 ## "Blind SQL Injection":#blind_sqli
 ## "Pages with custom 404 (Not Found) pages / URL rewrite":#custom_404
-# "Errors and Exceptions":#errors_exceptions
+# "Arachni v0.1":#arachni_v0_1
 
-h2(#arachni_v0_1). "Arachni v0.1":#arachni_v0_1
+h2(#inactivity). "Inactivity during HTTP response harvest":#inactivity
 
-There was an unforseen bug with Arachni v0.1 causing it to mis-configure its paths due to dashes ("-") in the folder name, as created by GitHub's "Download" page.
-If you downloaded Arachni v0.1 you should delete it and checkout the latest copy from the repository or download a newer version/tag. 
+In rare occasions Arachni may stop responding during HTTP harvests.
+
+If this happens it is probably due to the following reasons.
+You may have:
+* Stressed the framework beyond your system's/bandwidth's capabilities.
+* Killed the web server under audit.
+* Been caught by a DoS protection mechanism and the server stoped responding to protect itself.
+
+Either case, you should lower the "_--http-req-limit_":http://github.com/Zapotek/arachni/wiki/User-guide#http-req-limit or disable "_--http-harvest-last_":http://github.com/Zapotek/arachni/wiki/User-guide#http-harvest-last or both.
 
 h2(#false_positives). "False positives":#false_positives
 
@@ -46,59 +53,10 @@ This is usually not so, for example:
 * http://drupal.org/cgi-bin
 * http://drupal.org/cgi-bin/
 
-So make sure that a false positive actually *is* a false positive before reporting it.
+So make sure that a false positive actually *is* a false positive before "reporting":http://github.com/Zapotek/arachni/issues it.
 
 
-h2(#errors_exceptions). "Errors and Exceptions":#errors_exceptions
+h2(#arachni_v0_1). "Arachni v0.1":#arachni_v0_1
 
-When using Arachni you may see errors such as:
-<pre><code>
-[!] HTTP session:
-#<Net::HTTP 127.0.0.1:80 open=true>
- [-] Proceeding anyway... 
- [-] Error: undefined method `body' for nil:NilClass in URL http://127.0.0.1/
- [!] Exception: #<NoMethodError: undefined method `body' for nil:NilClass>
- [!] Backtrace: 
- [!] /mnt/sec/pentest/webscan/arachni/lib/module/trainer.rb:56:in `train'
- [!] /mnt/sec/pentest/webscan/arachni/lib/module/base.rb:99:in `block in initialize'
- [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:347:in `call'
- [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:347:in `block in train'
- [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:347:in `each'
- [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:347:in `train'
- [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:130:in `block in get'
- [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:415:in `call'
- [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:415:in `exception_jail'
- [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:107:in `get'
- [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:129:in `block in get'
- [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:415:in `call'
- [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:415:in `exception_jail'
- [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:107:in `get'
- [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:129:in `block in get'
- [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:415:in `call'
- [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:415:in `exception_jail'
- [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:107:in `get'
- [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:129:in `block in get'
- [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:415:in `call'
- [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:415:in `exception_jail'
- [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:107:in `get'
- [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:129:in `block in get'
- [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:415:in `call'
- [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:415:in `exception_jail'
- [!] /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:107:in `get'
- [!] /mnt/sec/pentest/webscan/arachni/modules/recon/common_directories.rb:59:in `block in run'
- [!] /mnt/sec/pentest/webscan/arachni/lib/module/base.rb:382:in `block in get_data_file'
- [!] /mnt/sec/pentest/webscan/arachni/lib/module/base.rb:380:in `each'
- [!] /mnt/sec/pentest/webscan/arachni/lib/module/base.rb:380:in `get_data_file'
- [!] /mnt/sec/pentest/webscan/arachni/modules/recon/common_directories.rb:51:in `run'
- [!] /mnt/sec/pentest/webscan/arachni/lib/framework.rb:649:in `run_mod'
- [!] /mnt/sec/pentest/webscan/arachni/lib/framework.rb:608:in `block (2 levels) in run_mods'
- [!] @ /mnt/sec/pentest/webscan/arachni/lib/module/http.rb:457
- </code></pre>
- _Backtraces will only appear in debugging mode._
- 
-You should not be alarmed, 99% of the time these are recoverable/recovered errors or are caused by mis-configured servers.
-These errors mainly appear for informational purposes and you can safely ignore them.
-
-However, if you believe that something is wrong you are encouraged to create a new "issue.":http://github.com/Zapotek/arachni/issues 
-
- 
+There was an unforseen bug with Arachni v0.1 causing it to mis-configure its paths due to dashes ("-") in the folder name, as created by GitHub's "Download" page.
+If you downloaded Arachni v0.1 you should delete it and checkout the latest copy from the repository or download a newer version/tag. 
