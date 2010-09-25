@@ -15,9 +15,9 @@ If this happens it is probably due to the following reasons.
 You may have:
 * Stressed the framework beyond your system's/bandwidth's capabilities.
 * Killed the web server under audit.
-* Been caught by a DoS protection mechanism and the server stoped responding to protect itself.
+* Been caught by a DoS protection mechanism thus the server stoped responding to protect itself.
 
-Either case, you should lower the "_--http-req-limit_":http://github.com/Zapotek/arachni/wiki/User-guide#http-req-limit or disable "_--http-harvest-last_":http://github.com/Zapotek/arachni/wiki/User-guide#http-harvest-last or both.
+Either case, you should lower the "_==--http-req-limit==_":http://github.com/Zapotek/arachni/wiki/User-guide#http-req-limit or disable "_==--http-harvest-last==_":http://github.com/Zapotek/arachni/wiki/User-guide#http-harvest-last or both.
 
 h2(#false_positives). "False positives":#false_positives
 
