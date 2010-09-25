@@ -19,6 +19,7 @@ If that's not enough to get you started there's no need to worry, the next chapt
 ### "Examples":#writing_modules_recon_examples
 #### "E-Mail Grabber":#writing_modules_recon_examples_email_grabber
 #### "Admin directory discovery":#writing_modules_recon_examples_admin_dir
+### "Summary":#writing_modules_recon_summary
 ## "Writing Audit Modules":#writing_modules_audit
 ## "API References":#writing_modules_api
 # "Writing Reports":#writing_reports
