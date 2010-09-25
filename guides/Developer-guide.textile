@@ -16,6 +16,9 @@ If that's not enough to get you started there's no need to worry, the next chapt
 #### "Registering vulnerabilities":#writing_modules_examples_framework_vulnerabilities
 #### "Using the DataStore":#writing_modules_examples_framework_datastore
 ## "Writing Recon Modules":#writing_modules_recon
+### "Examples":#writing_modules_recon_examples
+#### "E-Mail Grabber":#writing_modules_recon_examples_email_grabber
+#### "Admin directory discovery":#writing_modules_recon_examples_admin_dir
 ## "Writing Audit Modules":#writing_modules_audit
 ## "API References":#writing_modules_api
 # "Writing Reports":#writing_reports
@@ -614,11 +617,269 @@ You can see their code here:
 
 h3(#writing_modules_recon). "Writing Recon Modules":#writing_modules_recon
 
-Since you made it so far there's no further need for me to chew your food for you any longer.
-Especially due to the fact that Recon modules are very simple in nature.
+h4(#writing_modules_recon_examples). "Examples":#writing_modules_recon_examples
 
-So "go ahead and look through them":http://zapotek.github.com/arachni/Arachni/Modules/Recon.html yourself. ;)
-_Recon_ modules currently in the reporitory: "http://github.com/Zapotek/arachni/blob/master/modules/recon/":http://github.com/Zapotek/arachni/blob/master/modules/recon/
+h5(#writing_modules_recon_examples_email_grabber). "E-Mail Grabber":#writing_modules_recon_examples_email_grabber
+
+By now you have learned how to create a simple module and run it, but you haven't actually picked up on any cool stuff.
+This chapter will present some helpful and easy things you can do with modules. 
+
+Say you want to do some data mining, like gathering every e-mail address on a given site -- which sounds like a fairly simple task 
+However, when want to do something like that fro scratch you'd have to crawl and analyze and take care of HTTP connections and lots more.
+
+With Arachni that task can be achieved in...30 lines of code or so.
+Let's see if I'm right. ;)
+
+```ruby
+module Arachni
+module Modules
+module Recon
+
+class EmailGrabber < Arachni::Module::Base
+
+    include Arachni::Module::Registrar
+
+    def initialize( page )
+        @page = page
+    end
+
+    def run( )
+        emails = @page.html.scan( /\b[A-Z0-9._%-]+@[A-Z0-9.-]+\.[A-Z]{2,4}\b/ixm )
+    end
+    
+    def self.info
+        {
+            :name           => 'E-mail Grabber',
+            :description    => %q{Extracts all e-mail addresses from a website.},
+            :author         => 'zapotek',
+            :version        => '0.1',
+            :targets        => { 'Generic' => 'all' },
+        }
+    end
+    
+end
+end
+end
+end
+```
+
+What do you know...I was right, 30 lines exactly (no this wasn't planned).
+All you need to do in order to take advantage of the power of Arachni and rapidly achieve your goal is to write 30 lines.
+
+Well...one line actually, this one:
+```ruby
+emails = @page.html.scan( /\b[A-Z0-9._%-]+@[A-Z0-9.-]+\.[A-Z]{2,4}\b/ixm )
+```
+The rest is just copy/pasted common module structure.
+
+This module won't even interact with the server, it will passively analyze the html code of the crawled pages.
+
+Let's move on to something more complex...
+
+h5(#writing_modules_recon_examples_admin_dir). "Admin directory discovery":#writing_modules_recon_examples_admin_dir
+
+This module will try to find an 'admin' directory on the remote server while:
+# taking into account custom 404 pages
+# avoiding duplicate requests
+# looking for it under all visible directories
+
+It will also demonstrate how to make asynchronous concurent HTTP requests from inside a module.
+The technique which will be discussed here is used by a lot of existing recon modules, albeit under a more complex context.
+
+Let's get to it then.
+
+```ruby
+module Arachni
+module Modules
+module Recon
+  
+class AdminDirectories < Arachni::Module::Base
+
+    include Arachni::Module::Registrar
+    
+    def initialize( page )
+        super( page )
+
+        # to keep track of the requests and not repeat them
+        @@__audited ||= []
+        @results   = []
+    end
+
+    def run( )
+
+        print_status( "Scanning..." )
+        
+        # get the path of the url with full protocol info but without the filename
+        path = Module::Utilities.get_path( @page.url )
+        
+        dirname = 'admin'
+        url  = path + dirname + '/'
+        
+        # don't repeat requests
+        return if @@__audited.include?( url )
+        
+        print_status( "Checking for #{url}" )
+        
+        # create and queue a GET request looking for the 'admin' dir
+        req  = @http.get( url )
+        
+        # add the url to the list of audited urls
+        @@__audited << url
+  
+        # remember, requests are asynchronous
+        # we need to specify a block to be executed once the request has completed
+        req.on_complete {
+            |res| # the HTTP response
+            print_status( "Analyzing #{res.effective_url}" )
+            # check for the existence of the 'admin' dir and log accordingly
+            __log_results( res, dirname )
+        }
+    end
+
+    def self.info
+        {
+            :name           => 'AdminDirectories',
+            :description    => %q{Tries to find admin directories on the server.},
+            :elements       => [ ],
+            :author         => 'zapotek',
+            :version        => '0.1',
+            :references     => {},
+            :targets        => { 'Generic' => 'all' },
+            :vulnerability   => {
+                :name        => %q{An admin directory exists on the server.},
+                :description => %q{},
+                :cwe         => '538',
+                :severity    => Vulnerability::Severity::MEDIUM,
+                :cvssv2       => '',
+                :remedy_guidance    => '',
+                :remedy_code => '',
+            }
+
+        }
+    end
+    
+    #
+    # Adds a vulnerability to the @results array<br/>
+    # and outputs an "OK" message with the dirname and its url.
+    #
+    # @param  [Net::HTTPResponse]  res   the HTTP response
+    # @param  [String]  dirname   the discovered dirname 
+    # @param  [String]  url   the url of the discovered file
+    #
+    def __log_results( res, dirname )
+        
+        # if the response code isn't 200 (OK) OR it's a custom 404 page
+        # don't log it
+        return if( res.code != 200 || @http.custom_404?( res.body ) )
+        
+        url = res.effective_url
+        # append the result to the results array
+        @results << Vulnerability.new( {
+            'var'          => 'n/a',
+            'url'          => url,
+            'injected'     => dirname,
+            'id'           => dirname,
+            'regexp'       => 'n/a',
+            'regexp_match' => 'n/a',
+            'elem'         => Vulnerability::Element::LINK,
+            'response'     => res.body,
+            'headers'      => {
+                'request'    => res.request.headers,
+                'response'   => res.headers,    
+            }
+        }.merge( self.class.info ) )
+                
+        # inform the user that we have a match
+        print_ok( "Found #{dirname} at " + url )
+        
+        # register our results with the system
+        register_results( @results )
+
+    end
+
+end
+end
+end
+end
+```
+
+This is a bigger module of course but it gives a good idea of several aspects.
+
+And here's a test run:
+<pre>
+$ ./arachni_cli.rb -g --mods=admin_directory http://segfault.gr --link-count=1
+Arachni - Web Application Security Scanner Framework v0.2 [0.1.4] initiated.
+       Authors: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
+                                           <tasos.laskos@gmail.com>
+                With the support of the community and the Arachni Team
+                
+       Website:       http://github.com/Zapotek/arachni
+       Documentation: http://github.com/Zapotek/arachni/wiki
+
+
+ [*] Initing...
+
+
+
+ [*] [HTTP: 302] http://segfault.gr/
+ [*] Arachni::Modules::Recon::AdminDirectories
+ [*] AdminDirectories: Scanning...
+ [*] AdminDirectories: Checking for http://segfault.gr/admin/
+ [*] Harvesting HTTP responses...
+ [~] Depending on server responsiveness and network conditions this may take a while.
+ [*] AdminDirectories: Analyzing http://segfault.gr/admin/?__arachni__=
+ [+] AdminDirectories: Found admin at http://segfault.gr/admin/?__arachni__=
+
+ [~] Sent and analyzed 1 requests in 00:00:02 ( 2.91823998 seconds ).
+ [~] Average: 0 requests/second.
+
+
+ [+] 1 vulnerabilities were detected.
+
+ [+] An admin directory exists on the server.
+ [~] **************
+ [~] Var: n/a
+ [~] Url: http://segfault.gr/admin/
+ [~] Elem: link
+ [~] Description: 
+
+ [~] References:
+
+ [~] CWE: 538 <http://cwe.mitre.org/data/definitions/538.html>
+ [~] Severity: Medium
+ [~] Cvssv2: 
+ [~] Module name: AdminDirectories
+
+ [~] Variations
+ [~] #1
+ [~]    url: http://segfault.gr/admin/?__arachni__=
+ [~]    injected: admin
+ [~]    id: admin
+ [~]    regexp: n/a
+ [~]    regexp_match: n/a
+
+
+-----
+Found a false positive?
+Report it: http://github.com/Zapotek/arachni/issues
+-----
+
+
+
+ [*] Dumping audit results in 'segfault.gr-2010-09-25 19:37:55 +0100.afr'.
+ [*] Done!
+
+ [~] Sent and analyzed 1 requests in 00:00:02 ( 2.91823998 seconds ).
+ [~] Average: 0 requests/second.
+</pre>
+
+h4(#writing_modules_recon_summary). "Summary":#writing_modules_recon_summary
+
+The above should serve as a good starting point. :)
+
+If you want to digg deeper I suggest going through the existing _recon_ modules.
+So go ahead and look through "them":http://zapotek.github.com/arachni/Arachni/Modules/Recon.html in the Arachni Framework documentation.
+Also, look through the _recon_ modules currently in the "reporitory":http://github.com/Zapotek/arachni/blob/master/modules/recon/.
 
 h3(#writing_modules_audit). "Writing Audit Modules":#writing_modules_audit
 
