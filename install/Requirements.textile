@@ -17,8 +17,8 @@ In order to use the Arachni Framework you will need the following:
 * YARD (if you want to generate the documentation)
 ** <pre><code>sudo gem install yard</code></pre>
 
-Run the following to install all dependencies:
-<pre><code>gem install nokogiri anemone typhoeus socksify awesome_print liquid yard</code></pre>
+Run the following command to install all dependencies:
+<pre><code>sudo gem install nokogiri anemone typhoeus socksify awesome_print liquid yard</code></pre>
 
-In the unlikely case that you are unable to run Arachni, even after installing all dependencies,
+In the unlikely case that you are unable to run Arachni -- even after installing all dependencies --
 please submit a bug report: "http://github.com/Zapotek/arachni/issues":http://github.com/Zapotek/arachni/issues
