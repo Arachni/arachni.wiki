@@ -77,7 +77,7 @@ This will load the XSS module and audit all the forms (-p) in "http://localhost/
 
 *Verbose mode disabled*
 
-Observe that there's no "-v" flag in the following run. 
+Observe that there's no _-v_ flag in the following run. 
 _Don't worry about the rest of the parameters right now._
 
 *Quick note:*
@@ -225,7 +225,7 @@ h3(#http-harvest-last). "HTTP harvest last ==(--http-harvest-last)==":#http-harv
 Tells Arachni to build up the HTTP request queue with audit queries during the crawl for the *whole* site.
 Once the crawl finishes the HTTP requests will be sent and the responses will be harvested.
 
-*Note*: If you are scanning a high-end server and you are using a powerful machine with enough bandwidth *and* you feel dangerous, you can use this flag with an increased '--http-req-limit'
+*Note*: If you are scanning a high-end server and you are using a powerful machine with enough bandwidth *and* you feel dangerous, you can use this flag with an increased _==--http-req-limit==_
 to get maximum performance out of your scan.
 *Warning*: When scanning large websites with hundreads of pages this could eat up all your memory pretty quickly or even cause Atachni to choke up and stop responding.
 Experiment with these options to find what suits you best or -- to be on the safe side -- use the defaults.
@@ -241,7 +241,7 @@ If you want to audit restricted parts of a website that are accessible only to l
 
 There's a number of ways to do that, I've found that Firebug's export cookie feature works best.
  
-You should also take a look at the "--exclude-cookie" option discussed later.
+You should also take a look at the _==--exclude-cookie==_ option discussed later.
 
 h3(#user-agent). "User agent ==(--user-agent)==":#user-agent
 
@@ -250,7 +250,7 @@ h3(#user-agent). "User agent ==(--user-agent)==":#user-agent
 *Multiple invocations?*: no
 
 You can pass your own user agent string which will be sent to the webserver under audit.
-Default is "Arachni/<version>".
+Default is _==Arachni/<version>==_.
 
 h3(#authed-by). "Authorized by ==(--authed-by)==":#authed-by
 
@@ -261,7 +261,7 @@ h3(#authed-by). "Authorized by ==(--authed-by)==":#authed-by
 The string passed to this option will be included in the user-agent string and be the value of the "From"
  HTTP header field.
  
-The "--authed-by" value should contain information about the person who authorized the scan, his name and e-mail.
+The _==--authed-by==_ value should contain information about the person who authorized the scan, his name and e-mail.
 
 h4(#authed-by_example). "Example":#authed-by_example
 
@@ -300,7 +300,7 @@ h3(#exclude). "Exclude ==(--exclude/-e)=="#exclude
 *Default*: disabled
 *Multiple invocations?*: yes
 
-The "exclude" option expects a regular expression and excludes URLs matching that expression from the crawling process.
+The _==--exclude==_ option expects a regular expression and excludes URLs matching that expression from the crawling process.
  
 h4(#exclude_example). "Example":#exclude_example
 
@@ -331,7 +331,7 @@ h3(#include). "Include ==(--include/-i)==":#include
 *Default*: '.*'
 *Multiple invocations?*: yes
 
-This is the exact oposite of the "exclude" option.
+This is the exact oposite of the _==--exclude==_ option.
 When a regular expression is passed to the "include" option, *only* URLs matching that regular expression will be crawled.
 
 h3(#redundant). "Redundant ==(--redundant)==":#redundant
@@ -421,6 +421,11 @@ h3(#exclude-cookie). "Exclude cookie ==(--exclude-cookie)==":#exclude-cookie
 
 Tells Arachni to exclude -- not audit -- a cookie by name.
 Usually used to avoid auditing a session ID cookie from the cookie-jar.
+
+*Note*: Even if you audit a session cookie Arachni will restore it to its original
+value right after auditing it.
+However, some extra cautious websites may invalidate/block the session upon receiving an invalid token.
+This is very unlikely but it's better to err on the side of caution.
 
 h3(#audit-headers). "Audit headers ==(--audit-headers)==":#audit-headers
 
@@ -799,7 +804,7 @@ This is enabled by default.
 
 h4(#repsave_example). "Example":#repsave_example
 
-Without "--repsave".
+Without _==--repsave==_.
 _Notice the last 2 lines of output._
 
 <pre><code>
@@ -823,7 +828,7 @@ Arachni v0.1 [0.1] initiated.
  [*] Done!
 </code></pre>
 
-With "--repsave".
+With _==--repsave==_.
 _Notice the last 2 lines of output._
 <pre><code>
 $ ./arachni_cli.rb -pv --mods=xss http://localhost/zapotek/tests/forms/xss.php --repsave=myrep
@@ -966,7 +971,7 @@ h3(#report). "Report ==(--report)==":#report
 *Default*: stdout
 *Multiple invocations?*: yes
 
-Tells Arachni which report module to use, <repname> must be one of the available reports listed by "--lsrep".
+Tells Arachni which report module to use, <repname> must be one of the available reports listed by _==--lsrep==_.
 
 h2(#proxy). "Proxy":#proxy
 
@@ -999,10 +1004,13 @@ h2(#cli_help_output). "CLI Help Output":#cli_help_output
 
 <pre><code>
 $ ./arachni_cli.rb -h
-Arachni v0.1 [0.1] initiated.
-       Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
+Arachni - Web Application Security Scanner Framework v0.2 [0.1.4] initiated.
+       Authors: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
                                            <tasos.laskos@gmail.com>
-       Website: http://www.segfault.gr
+                With the support of the community and the Arachni Team
+                
+       Website:       http://github.com/Zapotek/arachni
+       Documentation: http://github.com/Zapotek/arachni/wiki
 
 
   Usage:  arachni [options] url
@@ -1017,13 +1025,27 @@ Arachni v0.1 [0.1] initiated.
     
     -v                          be verbose
 
-    --debug                     show debugging output
-    
+    --debug                     show what is happening internally
+                                  (You should give it a shot sometime ;) )
+                            
     --only-positives            echo positive results *only*
-  
-    --threads=<number>          how many threads to instantiate
-                                  If no thread limit has been specified
-                                    each module will run in its own thread.
+
+    --http-req-limit            concurent HTTP requests limit
+                                  (Be carefull not to kill your server.)
+                                  (Default: 200)
+                                  (*NOTE*: If your scan seems unresponsive try lowering the limit.)
+
+    --http-harvest-last         build up the HTTP request queue of the audit for the whole site
+                                 and harvest the HTTP responses at the end of the crawl.
+                                 (In some test cases this option has split the scan time in half.)
+                                 (Default: responses will be harvested for each page)
+                                 (*NOTE*: If you are scanning a high-end server and
+                                   you are using a powerful machine with enough bandwidth
+                                   *and* you feel dangerous you can use
+                                   this flag with an increased '--http-req-limit'
+                                   to get maximum performance out of your scan.)
+                                 (*WARNING*: When scanning large websites with hundreads
+                                  of pages this could eat up all your memory pretty quickly.)
                                   
     --cookie-jar=<cookiejar>    netscape HTTP cookie file, use curl to create it
                                                                  
@@ -1031,13 +1053,13 @@ Arachni v0.1 [0.1] initiated.
     --user-agent=<user agent>   specify user agent
     
     --authed-by=<who>           who authorized the scan, include name and e-mail address
-                                  It'll make it easier on the sys-admins.
+                                  (It'll make it easier on the sys-admins during log reviews.)
                                   (Will be appended to the user-agent string.)
     
-    --save-profile=<file>       saves the current run profile/options to <file>
+    --save-profile=<file>       save the current run profile/options to <file>
                                   (The file will be saved with an extention of: .afp)
                                   
-    --load-profile=<file>       loads a run profile from <file>
+    --load-profile=<file>       load a run profile from <file>
                                   (You can complement it with more options, except for:
                                       * --mods
                                       * --redundant)
@@ -1063,7 +1085,7 @@ Arachni v0.1 [0.1] initiated.
     --obey-robots-txt           obey robots.txt file (default: off)
     
     --depth=<number>            depth limit (default: inf)
-                                  How deep Arachni should go into the site structure.
+                                  (How deep Arachni should go into the site structure.)
                                   
     --link-count=<number>       how many links to follow (default: inf)                              
     
@@ -1083,16 +1105,21 @@ Arachni v0.1 [0.1] initiated.
     --audit-cookies             audit cookies (COOKIE)
   
     --exclude-cookie=<name>     cookies not to audit
-                                  You should exclude session cookies.
+                                  (You should exclude session cookies.)
                                   (Can be used multiple times.)
     
     --audit-headers             audit HTTP headers
+                                  (*NOTE*: Header audits use brute force.
+                                   Almost all valid HTTP request headers will be audited
+                                   even if there's no indication that the web app uses them.)
+                                  (*WARNING*: Enabling this option will result in increased requests,
+                                   maybe by an order of magnitude.)
                                   
                                   
     Modules ------------------------
                                                                       
     --lsmod=<regexp>            list available modules based on the provided regular expression
-                                  If no regexp is provided all modules will be listed.
+                                  (If no regexp is provided all modules will be listed.)
                                   (Can be used multiple times.)
   
       
@@ -1100,27 +1127,22 @@ Arachni v0.1 [0.1] initiated.
     --mods=<modname,modname..>  comma separated list of modules to deploy
                                   (use '*' to deploy all modules)
     
-    --mods-run-last             run modules after the website has been analyzed
-                                  (default: modules are run on every page
-                                    encountered to minimize network latency.) 
-
-
     Reports ------------------------
     
     --lsrep                       list available reports
     
-    --repsave=<file>              saves the audit results in <file>
+    --repsave=<file>              save the audit results in <file>
                                     (The file will be saved with an extention of: .afr)               
     
-    --repload=<file>              loads audit results from <file>
-                                  and lets you create a new report
+    --repload=<file>              load audit results from <file>
+                                  (Allows you to create a new reports from old/finished scans.)
     
     --repopts=<option1>:<value>,<option2>:<value>,...
                                   Set options for the selected reports.
                                   (One invocation only, options will be applied to all loaded reports.)
                                   
     --report=<repname>          <repname>: the name of the report as displayed by '--lsrep'
-                                  (default: stdout)
+                                  (Default: stdout)
                                   (Can be used multiple times.)
                                   
                                   
@@ -1131,5 +1153,5 @@ Arachni v0.1 [0.1] initiated.
     --proxy-auth=<user:passwd>  specify proxy auth credentials
     
     --proxy-type=<type>         proxy type can be either socks or http
-                                  (default: http)
+                                  (Default: http)
  </code></pre>
