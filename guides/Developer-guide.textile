@@ -536,7 +536,7 @@ end
 ```
 
 Now run it:
-<pre><code>
+<pre>
 Arachni - Web Application Security Scanner Framework v0.2 [0.1.4] initiated.
        Authors: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
                                            <tasos.laskos@gmail.com>
@@ -598,7 +598,7 @@ Report it: http://github.com/Zapotek/arachni/issues
 
  [~] Sent and analyzed 0 requests in 00:00:05 ( 5.112342021 seconds ).
  [~] Average: 0 requests/second.
-</code></pre>
+</pre>
 
 You should be looking at something similar.
 
