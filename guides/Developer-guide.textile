@@ -617,7 +617,7 @@ You can see their code here:
 
 h3(#writing_modules_recon). "Writing Recon Modules":#writing_modules_recon
 
-By now you have learned how to create a simple module and run it, but you haven't actually picked up on any cool stuff.
+By now you have learned how to create a simple module and run it, but you haven't actually picked up on any practical stuff.
 This chapter will present some helpful and easy things you can do with modules. 
 
 
@@ -627,8 +627,8 @@ The examples that will follow will show you how to do simple/passive data mining
 
 h5(#writing_modules_recon_examples_email_grabber). "E-Mail Grabber":#writing_modules_recon_examples_email_grabber
 
-Say you want to do some data mining, like gathering every e-mail address on a given site -- which sounds like a fairly simple task 
-However, when want to do something like that fro scratch you'd have to crawl and analyze and take care of HTTP connections and lots more.
+Say you want to do some data mining, like gathering every e-mail address on a given site -- which sounds like a fairly simple task.
+However, when doing something like that from scratch you'd have to crawl and analyze and take care of HTTP connections and lots more.
 
 With Arachni that task can be achieved in...30 lines of code or so.
 Let's see if I'm right. ;)
