@@ -920,11 +920,10 @@ Each time your module is instantiated it will be passed a Page instance.
 
 h4. "HTTP class":http://zapotek.github.com/arachni/Arachni/Module/HTTP.html
 
-Provides the modules with a simple HTTP interface.
+Provides the modules with a simple, high-performance and thread-safe HTTP interface.
+
 You will be accessing it using the already initialized "@http":http://zapotek.github.com/arachni/Arachni/Module/Base.html#http-instance_method attribute.
 It’s an instance of the Arachni::Module::HTTP class configured with proxy, authentication, SSL settings etc.
-
-If you need direct access to the Net::HTTP session you can get it from "@http.session":http://zapotek.github.com/arachni/Arachni/Module/HTTP.html#session-instance_method 
 
 h4. "Output class":http://zapotek.github.com/arachni/Arachni/Module/Output.html
 
