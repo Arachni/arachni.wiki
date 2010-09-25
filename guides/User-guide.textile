@@ -294,7 +294,7 @@ h4(#load-profile_example). "Example":#load-profile_example
 
 h2(#crawler). "Crawler":#crawler
 
-h3(#exclude). "Exclude ==(--exclude/-e)=="#exclude
+h3(#exclude). "Exclude ==(--exclude/-e)==":#exclude
 
 *Expects*: regexp
 *Default*: disabled
