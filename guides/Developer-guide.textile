@@ -617,8 +617,8 @@ You can see their code here:
 
 h3(#writing_modules_recon). "Writing Recon Modules":#writing_modules_recon
 
-By now you have learned how to create a simple module and run it, but you haven't actually picked up on any practical stuff.
-This chapter will present some helpful and easy things you can do with modules. 
+By now you have learned how to create a simple module and run it, but you haven't actually picked up on anything practical yet.
+This chapter will present some practical and easy things you can do with modules. 
 
 
 h4(#writing_modules_recon_examples). "Examples":#writing_modules_recon_examples
@@ -684,10 +684,10 @@ h5(#writing_modules_recon_examples_admin_dir). "Admin directory discovery":#writ
 This module will try to find an 'admin' directory on the remote server while:
 # taking into account custom 404 pages
 # avoiding duplicate requests
-# looking for it under all visible directories
+# looking for it under all visible subdirectories
 
 It will also demonstrate how to make asynchronous concurent HTTP requests from inside a module.
-The technique which will be discussed here is used by a lot of existing recon modules, albeit under a more complex context.
+The technique discussed here is used by a lot of existing recon modules, albeit under a more complex context.
 
 Let's get to it then.
 
@@ -703,7 +703,7 @@ class AdminDirectories < Arachni::Module::Base
     def initialize( page )
         super( page )
 
-        # to keep track of the requests and not repeat them
+        # to keep track of the requests and don't repeat them
         @@__audited ||= []
         @results   = []
     end
@@ -878,10 +878,11 @@ Report it: http://github.com/Zapotek/arachni/issues
 
 h4(#writing_modules_recon_summary). "Summary":#writing_modules_recon_summary
 
-The above should serve as a good starting point. :)
+The above examples should serve as a good starting point. :)
+However, you are encouraged to digg deeper thus I suggest going through the existing _recon_ modules.
 
-If you want to digg deeper I suggest going through the existing _recon_ modules.
 So go ahead and look through "them":http://zapotek.github.com/arachni/Arachni/Modules/Recon.html in the Arachni Framework documentation.
+
 Also, look through the _recon_ modules currently in the "reporitory":http://github.com/Zapotek/arachni/blob/master/modules/recon/.
 
 h3(#writing_modules_audit). "Writing Audit Modules":#writing_modules_audit
