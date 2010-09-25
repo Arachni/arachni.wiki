@@ -250,7 +250,7 @@ h3(#user-agent). "User agent ==(--user-agent)==":#user-agent
 *Multiple invocations?*: no
 
 You can pass your own user agent string which will be sent to the webserver under audit.
-Default is _==Arachni/<version>==_.
+Default is _==Arachni/&lt;version&gt;==_.
 
 h3(#authed-by). "Authorized by ==(--authed-by)==":#authed-by
 
