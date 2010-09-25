@@ -428,7 +428,7 @@ The following examples will show you how to register vulnerabilities and share y
 h4(#writing_modules_examples_framework_vulnerabilities). "Registering vulnerabilities":#writing_modules_examples_framework_vulnerabilities
 
 First of all, it is highly unlikely that you will ever need to manually register a vulnerability.
-Arachni is smart enough to register vulnerabilities based on the context of the running module.
+Arachni is smart enough to register vulnerabilities with correct information based on the context of the running module.
 With that being said, there's no harm in taking a look at how things work.
 
 Before examining the following code take a look at the documentation of the "Vulnerability":http://zapotek.github.com/arachni/Arachni/Vulnerability.html class.
