@@ -250,7 +250,7 @@ Confirm that Arachni can see it with:
 <pre><code>$ ./arachni_cli.rb --lsmod=hello</code></pre>
 
 You should see the following somewhere in the output:
-<pre><code>
+==<pre><code>
 Arachni - Web Application Security Scanner Framework v0.2 [0.1.4] initiated.
        Authors: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
                                            <tasos.laskos@gmail.com>
@@ -274,12 +274,12 @@ References:
 Targets:
  [~] PHP                all
 Path:   /home/zapotek/workspace/arachni/modules/audit/hello_world.rb
-</code></pre>
+</code></pre>==
 
 If you don't, make sure you followed the instructions correctly.
 
 Now let's run it:
-<pre><code>
+==<pre><code>
 $ ./arachni_cli.rb -g --mods=hello_world http://google.com
 Arachni - Web Application Security Scanner Framework v0.2 [0.1.4] initiated.
        Authors: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
@@ -314,7 +314,7 @@ Arachni - Web Application Security Scanner Framework v0.2 [0.1.4] initiated.
 
  [~] Sent and analyzed 0 requests in 00:00:00 ( 0.135024821 seconds ).
  [~] Average: 0 requests/second.
-</code></pre>
+</code></pre>==
 
 And there's our output.
 
