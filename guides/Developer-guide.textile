@@ -617,12 +617,15 @@ You can see their code here:
 
 h3(#writing_modules_recon). "Writing Recon Modules":#writing_modules_recon
 
-h4(#writing_modules_recon_examples). "Examples":#writing_modules_recon_examples
-
-h5(#writing_modules_recon_examples_email_grabber). "E-Mail Grabber":#writing_modules_recon_examples_email_grabber
-
 By now you have learned how to create a simple module and run it, but you haven't actually picked up on any cool stuff.
 This chapter will present some helpful and easy things you can do with modules. 
+
+
+h4(#writing_modules_recon_examples). "Examples":#writing_modules_recon_examples
+
+The examples that will follow will show you how to do simple/passive data mining followed by a more complex discovery module. 
+
+h5(#writing_modules_recon_examples_email_grabber). "E-Mail Grabber":#writing_modules_recon_examples_email_grabber
 
 Say you want to do some data mining, like gathering every e-mail address on a given site -- which sounds like a fairly simple task 
 However, when want to do something like that fro scratch you'd have to crawl and analyze and take care of HTTP connections and lots more.
