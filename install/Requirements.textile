@@ -1,11 +1,13 @@
 
 In order to use the Arachni Framework you will need the following:
 
-* ruby1.9.1 or later
+* ruby1.9.1 or later (preferably v1.9.2)
 * Nokogiri
 ** <pre><code>sudo gem install nokogiri</code></pre>
 * Anemone
 ** <pre><code>sudo gem install anemone</code></pre>
+** Typhoeus
+** <pre><code>gem install typhoeus</code></pre>
 * Sockify
 ** <pre><code>sudo gem install socksify</code></pre>
 * Awesome print
@@ -15,3 +17,8 @@ In order to use the Arachni Framework you will need the following:
 * YARD (if you want to generate the documentation)
 ** <pre><code>sudo gem install yard</code></pre>
 
+Run the following to install all dependencies:
+<pre><code>gem install nokogiri anemone typhoeus socksify awesome_print liquid yard</code></pre>
+
+In the unlikely case that you are unable to run Arachni, even after installing all dependencies,
+please submit a bug report: "http://github.com/Zapotek/arachni/issues":http://github.com/Zapotek/arachni/issues
