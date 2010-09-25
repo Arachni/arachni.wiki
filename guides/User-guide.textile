@@ -12,7 +12,8 @@ _If you intend to scan big and complex sites it's best that you read through thi
 ##* "Example":#verbosity_example
 ## "Debug mode ==(--debug)==":#debug
 ## "Only positives ==(--only-positives)==":#only-positives
-## "Thread count limit ==(--threads)==":#threads
+## "HTTP request limit ==(--http-req-limit)==":#http-req-limit
+## "HTTP harvest last ==(--http-harvest-last)==":#http-harvest-last
 ## "Cookie jar ==(--cookie-jar)==":#cookie-jar
 ## "User agent ==(--user-agent)==":#user-agent
 ## "Authorized by ==(--authed-by)==":#authed-by
@@ -203,21 +204,31 @@ h3(#only-positives). "Only positives ==(--only-positives)==":#only-positives
 
 This will supress all messages except for positive matches -- vulnerabilities.
 
-h3(#threads). "Thread count limit ==(--threads)==":#threads
+h3(#http-req-limit). "HTTP request limit ==(--http-req-limit)==":#http-req-limit
 
 *Expects*: integer
-*Default*: infinite
+*Default*: 200
 *Multiple invocations?*: no
 
-You can force Arachni to use a limited number of threads.
+Limit how many concurent HTTP request are sent.
 
-The "--threads" option expects an integer.
-Thus <pre><code>$ ./arachni_cli.rb -p --threads=1 --mods=xss http://localhost/zapotek/tests/forms/xss.php</code></pre>
-will force Arachni to only use only one thread.
+*Note*: If your scan seems unresponsive try lowering the limit.
+*Warning*: Given enough bandwidth and a high limit it could cause a DoS.
+           Be careful when setting this option too high, don't kill your server.
 
-By default Arachni will run all loaded modules in parallel, so if you load three modules Arachni will spawn three threads.
+h3(#http-harvest-last). "HTTP harvest last ==(--http-harvest-last)==":#http-harvest-last
 
-This can be very helpful when scanning a localhost web application since less threads will result in less web server stress.
+*Expects*: <n/a>
+*Default*: disabled (responses wil be harvested for each page)
+*Multiple invocations?*: no
+
+Tells Arachni to build up the HTTP request queue with audit queries during the crawl for the *whole* site.
+Once the crawl finishes the HTTP requests will be sent and the responses will be harvested.
+
+*Note*: If you are scanning a high-end server and you are using a powerful machine with enough bandwidth *and* you feel dangerous, you can use this flag with an increased '--http-req-limit'
+to get maximum performance out of your scan.
+*Warning*: When scanning large websites with hundreads of pages this could eat up all your memory pretty quickly or even cause Atachni to choke up and stop responding.
+Experiment with these options to find what suits you best or -- to be on the safe side -- use the defaults.
 
 h3(#cookie-jar). "Cookie jar ==(--cookie-jar)==":#cookie-jar
 
@@ -418,6 +429,10 @@ h3(#audit-headers). "Audit headers ==(--audit-headers)==":#audit-headers
 *Multiple invocations?*: no
 
 Tells Arachni to audit the HTTP headers of the page.
+
+*Note*: Header audits use brute force.
+Almost all valid HTTP request headers will be audited even if there's no indication that the web app uses them.
+*Warning*: Enabling this option will result in increased requests, maybe by an order of magnitude.
 
 h2(#modules). "Modules":#modules
 
