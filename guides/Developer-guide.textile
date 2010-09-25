@@ -9,7 +9,7 @@ If that's not enough to get you started there's no need to worry, the next chapt
 # "Coding guidelines":http://zapotek.github.com/arachni/file.HACKING.html
 # "Writing Modules":#writing_modules
 ## "Structure":#writing_modules_structure
-## "Examples":#writing_modules_examples
+## "Examples":#writing_modules_example
 ### "Basic":#writing_modules_examples_basic
 ### "Properly structured":#writing_modules_examples_proper
 ### "Interacting with the Framework":#writing_modules_examples_framework
