@@ -880,7 +880,7 @@ Report it: http://github.com/Zapotek/arachni/issues
 h4(#writing_modules_recon_summary). "Summary":#writing_modules_recon_summary
 
 The above examples should serve as a good starting point. :)
-However, you are encouraged to digg deeper thus I suggest going through the existing _recon_ modules.
+However, you are encouraged to dig deeper thus I suggest going through the existing _recon_ modules.
 
 So go ahead and look through "them":http://zapotek.github.com/arachni/Arachni/Modules/Recon.html in the Arachni Framework documentation.
 
