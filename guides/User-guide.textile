@@ -715,6 +715,8 @@ h3(#mods). "Modules ==(--mods/-m)==":#mods
 
 Tells Arachni which modules to load.
 You can specify the modules to load as comma separated values (without spaces) or '*' to load all modules.
+You can prevent modules from loading   by prefixing their name with a dash (-).
+
 
 h4(#mods_example). "Example":#mods_example
 
@@ -727,6 +729,12 @@ All modules:
 <pre><code>
 $ ./arachni_cli.rb -g --mods=* http://localhost/
 </code></pre>
+
+Excluding modules:
+<pre><code>
+$ ./arachni_cli.rb -gpcv --mods=*,-backup_files,-xss http://www.test.com
+</code></pre>
+The above will load all modules except for the 'backup_files' and 'xss' modules.
 
 h3(#mods-run-last). "Modules run last ==(--mods-run-last)==":#mods-run-last
 
