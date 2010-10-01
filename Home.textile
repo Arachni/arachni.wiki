@@ -3,7 +3,7 @@ Welcome to the Arachni wiki.
 Here you will find all the documentation you need.
 _However, if you think that something is missing contact me and I will update the wiki._
 
-/gfx/logo.png(Arachni banner)!
+!/gfx/logo.png(Arachni logo)!
 
 h2. "News":http://trainofthought.segfault.gr/category/projects/arachni/
 
