@@ -1036,8 +1036,8 @@ h2(#cli_help_output). "CLI Help Output":#cli_help_output
 
 <pre><code>
 $ ./arachni_cli.rb -h
-Arachni - Web Application Security Scanner Framework v0.2 [0.1.4] initiated.
-       Authors: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
+Arachni - Web Application Security Scanner Framework v0.2 [0.1.7] initiated.
+       Authors: Tasos "Zapotek" Laskos <zapotek@segfault.gr>
                                            <tasos.laskos@gmail.com>
                 With the support of the community and the Arachni Team
                 
@@ -1088,14 +1088,18 @@ Arachni - Web Application Security Scanner Framework v0.2 [0.1.4] initiated.
                                   (It'll make it easier on the sys-admins during log reviews.)
                                   (Will be appended to the user-agent string.)
     
+    Profiles -----------------------
+    
     --save-profile=<file>       save the current run profile/options to <file>
                                   (The file will be saved with an extention of: .afp)
                                   
     --load-profile=<file>       load a run profile from <file>
+                                  (Can be used multiple times.)
                                   (You can complement it with more options, except for:
                                       * --mods
                                       * --redundant)
-                                  
+
+    --show-profile              will output the running profile as CLI arguments
     
     Crawler -----------------------
     
@@ -1157,7 +1161,10 @@ Arachni - Web Application Security Scanner Framework v0.2 [0.1.4] initiated.
       
     -m <modname,modname..>
     --mods=<modname,modname..>  comma separated list of modules to deploy
-                                  (use '*' to deploy all modules)
+                                  (Use '*' to deploy all modules)
+                                  (You can exclude modules by prefixing their name with a dash:
+                                      --mods=*,-backup_files,-xss
+                                   The above will load all modules except for the 'backup_files' and 'xss' modules. )
     
     Reports ------------------------
     
@@ -1167,23 +1174,23 @@ Arachni - Web Application Security Scanner Framework v0.2 [0.1.4] initiated.
                                     (The file will be saved with an extention of: .afr)               
     
     --repload=<file>              load audit results from <file>
-                                  (Allows you to create a new reports from old/finished scans.)
+                                    (Allows you to create a new reports from old/finished scans.)
     
     --repopts=<option1>:<value>,<option2>:<value>,...
                                   Set options for the selected reports.
-                                  (One invocation only, options will be applied to all loaded reports.)
+                                    (One invocation only, options will be applied to all loaded reports.)
                                   
-    --report=<repname>          <repname>: the name of the report as displayed by '--lsrep'
-                                  (Default: stdout)
-                                  (Can be used multiple times.)
+    --report=<repname>            <repname>: the name of the report as displayed by '--lsrep'
+                                    (Default: stdout)
+                                    (Can be used multiple times.)
                                   
                                   
     Proxy --------------------------
     
-    --proxy=<server:port>       specify proxy
+    --proxy=<server:port>         specify proxy
     
-    --proxy-auth=<user:passwd>  specify proxy auth credentials
+    --proxy-auth=<user:passwd>    specify proxy auth credentials
     
-    --proxy-type=<type>         proxy type can be either socks or http
-                                  (Default: http)
+    --proxy-type=<type>           proxy type can be either socks or http
+                                    (Default: http)
  </code></pre>
