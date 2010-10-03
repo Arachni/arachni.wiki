@@ -251,7 +251,7 @@ end
 ```
 
 Confirm that Arachni can see it with:
-<pre><code>$ ./arachni_cli.rb --lsmod=hello</code></pre>
+<pre><code>$ ./arachni.rb --lsmod=hello</code></pre>
 
 You should see the following somewhere in the output:
 
@@ -287,7 +287,7 @@ If you don't, make sure you followed the instructions correctly.
 Now let's run it:
 
 <pre><code>
-$ ./arachni_cli.rb -g --mods=hello_world http://google.com
+$ ./arachni.rb -g --mods=hello_world http://google.com
 Arachni - Web Application Security Scanner Framework v0.2 [0.1.4] initiated.
        Authors: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
                                            <tasos.laskos@gmail.com>
@@ -811,7 +811,7 @@ This is a bigger module of course but it gives a good idea of several aspects.
 
 And here's a test run:
 <pre>
-$ ./arachni_cli.rb -g --mods=admin_directory http://segfault.gr --link-count=1
+$ ./arachni.rb -g --mods=admin_directory http://segfault.gr --link-count=1
 Arachni - Web Application Security Scanner Framework v0.2 [0.1.4] initiated.
        Authors: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
                                            <tasos.laskos@gmail.com>
