@@ -28,13 +28,12 @@ There are 2 cases you should keep an eye on.
 
 h3(#blind_sqli). "Blind SQL Injection":#blind_sqli
 
-Currently, Blind SQL Injection is based on SQL Timing attacks.
-Meaning that the Blind SQL Injection module tries to inject an SQL query that will cause the server to wait  a while before returning a response.
-However, there are situations where the server reponse may delay due to unrelated reasons and fool the module into thinking that there is a vulnerability.
+Currently, detection of Blind SQL Injection vulnerabilities uses text analysis to identify
+how a vulnerable page behaves when injected with several types of SQL statements.
+However, under some circumstances the Blind SQL Injection module can be confused and report a false positive.
 
 In the future the module will be improved by employing other techniques as well to deduce whether a vulnerability exists.
-In the meatime keep an eye out.
-
+In the meantime keep an eye out.
 
 h3(#custom_404). "Pages with custom 404 (Not Found) pages / URL rewrite":#custom_404
 
