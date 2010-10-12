@@ -28,8 +28,7 @@ There are 2 cases you should keep an eye on.
 
 h3(#blind_sqli). "Blind SQL Injection":#blind_sqli
 
-Currently, detection of Blind SQL Injection vulnerabilities uses text analysis to identify
-how a vulnerable page behaves when injected with several types of SQL statements.
+Currently, detection of Blind SQL Injection vulnerabilities uses text analysis to identify how a vulnerable page behaves when injected with several types of SQL statements.
 However, under some circumstances the Blind SQL Injection module can be confused and report a false positive.
 
 In the future the module will be improved by employing other techniques as well to deduce whether a vulnerability exists.
