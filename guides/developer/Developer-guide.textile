@@ -8,8 +8,8 @@ If that's not enough to get you started there's no need to worry, the next chapt
 
 h2. "Coding guidelines":http://zapotek.github.com/arachni/file.HACKING.html
 
-h2. [[Module | Module]]
+h2. [[Writing-Modules | Writing-Modules]]
 
-h2. [[Report | Report]]
+h2. [[Writing-Reports | Writing-Reports]]
 
 h2. [[XML-RPC | XML-RPC]]

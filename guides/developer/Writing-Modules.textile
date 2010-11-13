@@ -1,21 +1,3 @@
-# "Writing Modules":#writing_modules
-## "Structure":#writing_modules_structure
-## "Examples":#writing_modules_example
-### "Basic":#writing_modules_examples_basic
-### "Properly structured":#writing_modules_examples_proper
-### "Interacting with the Framework":#writing_modules_examples_framework
-#### "Registering vulnerabilities":#writing_modules_examples_framework_vulnerabilities
-#### "Using the DataStore":#writing_modules_examples_framework_datastore
-## "Writing Recon Modules":#writing_modules_recon
-### "Examples":#writing_modules_recon_examples
-#### "E-Mail Grabber":#writing_modules_recon_examples_email_grabber
-#### "Admin directory discovery":#writing_modules_recon_examples_admin_dir
-### "Summary":#writing_modules_recon_summary
-## "Writing Audit Modules":#writing_modules_audit
-## "API References":#writing_modules_api
-
-h2(#writing_modules). "Writing Modules":#writing_modules
-
 There is only one thing you need to do when developing a module:
 * Implement an abstract class
 
@@ -37,6 +19,21 @@ For example:
 * A module that looks for common directories, like "admin",  is a _recon_ module because it does not interact with the web application. The same applies for a module that scans the web application's pages for visible e-mail addresses.
 
 The difference between the two types is purely behavioral, technically they are the same and they share the same API.
+
+# "Structure":#writing_modules_structure
+# "Examples":#writing_modules_example
+## "Basic":#writing_modules_examples_basic
+## "Properly structured":#writing_modules_examples_proper
+## "Interacting with the Framework":#writing_modules_examples_framework
+### "Registering vulnerabilities":#writing_modules_examples_framework_vulnerabilities
+### "Using the DataStore":#writing_modules_examples_framework_datastore
+# "Writing Recon Modules":#writing_modules_recon
+## "Examples":#writing_modules_recon_examples
+### "E-Mail Grabber":#writing_modules_recon_examples_email_grabber
+### "Admin directory discovery":#writing_modules_recon_examples_admin_dir
+## "Summary":#writing_modules_recon_summary
+# "Writing Audit Modules":#writing_modules_audit
+# "API References":#writing_modules_api
 
 h3(#writing_modules_structure). "Structure":#writing_modules_structure
 

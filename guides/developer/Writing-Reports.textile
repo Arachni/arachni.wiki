@@ -1,16 +1,13 @@
-# "Writing Reports":#writing_reports
-## "Structure":#writing_reports_structure
-## "Examples":#writing_reports_examples
-### "Basic":#writing_reports_examples_basic
-### "With Options":#writing_reports_examples_options
-## "API References":#writing_reports_api
-
-h2(#writing_reports). "Writing Reports":#writing_reports
-
 Writting reports is a lot simpler than writing modules.
 They are pure Ruby inside an implemented abstract class without the need to use any API.
 
 Reports reside in the "reports/" directory.
+
+# "Structure":#writing_reports_structure
+# "Examples":#writing_reports_examples
+## "Basic":#writing_reports_examples_basic
+## "With Options":#writing_reports_examples_options
+# "API References":#writing_reports_api
 
 h3(#writing_reports_structure). "Structure":#writing_reports_structure
 
