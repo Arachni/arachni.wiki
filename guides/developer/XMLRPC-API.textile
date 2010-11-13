@@ -78,7 +78,7 @@ To audit form elements:
 server.call( "opts.audit_forms=", true )
 ```
 
-h3(#options_audit_cookies). "Audit cookies ==(opts.audit_cookies=)==":#options_audit_cookies
+h3(#options_audit_cookies). "Audit cookies (opts.audit_cookies=)":#options_audit_cookies
 
 *Expects*: boolean
 *Default*: false
@@ -88,7 +88,7 @@ To audit cookies:
 server.call( "opts.audit_cookies=", true )
 ```
 
-h3(#options_audit_headers). "Audit links ==(opts.audit_headers=)==":#options_audit_headers
+h3(#options_audit_headers). "Audit headers (opts.audit_headers=)":#options_audit_headers
 
 *Expects*: boolean
 *Default*: false
@@ -98,7 +98,7 @@ To audit headers:
 server.call( "opts.audit_headers=", true )
 ```
 
-h3(#options_exclude_cookies). "Exclude cookies ==(opts.exclude_cookies=)==":#options_exclude_cookies
+h3(#options_exclude_cookies). "Exclude cookies (opts.exclude_cookies=)":#options_exclude_cookies
 
 *Expects*: array of strings
 *Default*: []
@@ -108,7 +108,7 @@ To exclude cookies from the audit process:
 server.call( "opts.exclude_cookies=", [ 'sessionid', 'some_auth_cookie' ] )
 ```
 
-h3(#options_user_agent). "User agent ==(opts.user_agent=)==":#options_user_agent
+h3(#options_user_agent). "User agent (opts.user_agent=)":#options_user_agent
 
 *Expects*: string
 *Default*: ==Arachni/<version>==
@@ -118,7 +118,7 @@ To set the user agent:
 server.call( "opts.user_agent=", 'FooBar/0.1' )
 ```
 
-h3(#options_exclude). "Exclude rules ==(opts.exclude=)==":#options_exclude
+h3(#options_exclude). "Exclude rules (opts.exclude=)":#options_exclude
 
 *Expects*: array of strings
 *Default*: []
@@ -130,7 +130,7 @@ server.call( "opts.exclude=", ["do_not_follow"] )
 
 URLs that match any rule (which can contain regexp syntax) in the array will be ignored.
 
-h3(#options_include). "Include rules ==(opts.include=)==":#options_include
+h3(#options_include). "Include rules (opts.include=)":#options_include
 
 *Expects*: array of strings
 *Default*: []
@@ -142,7 +142,7 @@ server.call( "opts.include=", ["follow_me_only"] )
 
 Only URLs that match any rule (which can contain regexp syntax) in the array will be followed.
 
-h3(#options_cookie_jar). "Cookie jar ==(opts.cookie_jar=)==":#options_cookie_jar
+h3(#options_cookie_jar). "Cookie jar (opts.cookie_jar=)":#options_cookie_jar
 
 *Expects*: hash
 *Default*: {}
@@ -156,7 +156,7 @@ cookie_jar = {
 server.call( "opts.cookie_jar=", cookie_jar )
 ```
 
-h3(#options_http_req_limit). "HTTP request limit ==(opts.http_req_limit=)==":#options_http_req_limit
+h3(#options_http_req_limit). "HTTP request limit (opts.http_req_limit=)":#options_http_req_limit
 
 *Expects*: integer
 *Default*: 60
@@ -171,7 +171,7 @@ server.call( "opts.http_req_limit=", 200 )
            Be careful when setting this option too high, don't kill your server.
 
 
-h3(#options_http_harvest_last). "HTTP harvest last ==(opts.http_harvest_last=)==":#options_http_harvest_last
+h3(#options_http_harvest_last). "HTTP harvest last (opts.http_harvest_last=)":#options_http_harvest_last
 
 *Expects*: boolean
 *Default*: false
@@ -188,7 +188,7 @@ to get maximum performance out of your scan.
 Experiment with these options to find what suits you best or -- to be on the safe side -- use the defaults.
 
 
-h3(#options_redundant). "Redundancy rules ==(opts.redundant=)==":#options_redundant
+h3(#options_redundant). "Redundancy rules (opts.redundant=)":#options_redundant
 
 *Expects*: array of hashes
 *Default*: []
