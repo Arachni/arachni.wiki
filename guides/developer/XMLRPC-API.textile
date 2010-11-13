@@ -7,6 +7,20 @@ Since Ruby is my language of preference I will provide examples in it in order t
 To perform an audit the steps are very straight forward:
 # "Connect to the Arachni XMLRPC server":#connect
 # "Set the options you want":#options
+## "Setting the URL (opts.url=)":#options_url
+## "Audit links (opts.audit_links=)":#options_audit_links
+## "Audit forms (opts.audit_forms=)":#options_audit_forms
+## "Audit cookies (opts.audit_cookies=)":#options_audit_cookies
+## "Audit headers (opts.audit_headers=)":#options_audit_headers
+## "Link count limit (opts.link_count_limit=)":#options_link_count_limit
+## "Exclude cookies (opts.exclude_cookies=)":#options_exclude_cookies
+## "User agent (opts.user_agent=)":#options_user_agent
+## "Exclude rules (opts.exclude=)":#options_exclude
+## "Include rules (opts.include=)":#options_include
+## "Cookie jar (opts.cookie_jar=)":#options_cookie_jar
+## "HTTP request limit (opts.http_req_limit=)":#options_http_req_limit
+## "HTTP harvest last (opts.http_harvest_last=)":#options_http_harvest_last
+## "Redundancy rules (opts.redundant=)":#options_redundant
 # "Load the modules you want to run":#modules
 # "Run the framework":#run
 ## "Get the progress while busy":#run_busy
