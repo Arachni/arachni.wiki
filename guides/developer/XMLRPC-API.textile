@@ -48,7 +48,7 @@ server = XMLRPC::Client.new2( 'http://localhost:1337' )
 
 h2(#options). "Set the options you want":#options
 
-h3(#options_url). "Setting the URL ==(opts.url=)==":#options_url
+h3(#options_url). "Setting the URL (opts.url=)":#options_url
 
 *Expects*: string
 *Default*: <n/a>
@@ -58,7 +58,7 @@ To set the URL of the site you want to audit:
 server.call( "opts.url=", "http://demo.testfire.net/" )
 ```
 
-h3(#options_audit_links). "Audit links ==(opts.audit_links=)==":#options_audit_links
+h3(#options_audit_links). "Audit links (opts.audit_links=)":#options_audit_links
 
 *Expects*: boolean
 *Default*: false
@@ -68,7 +68,7 @@ To audit link elements:
 server.call( "opts.audit_links=", true )
 ```
 
-h3(#options_audit_forms). "Audit forms ==(opts.audit_forms=)==":#options_audit_forms
+h3(#options_audit_forms). "Audit forms (opts.audit_forms=)":#options_audit_forms
 
 *Expects*: boolean
 *Default*: false
