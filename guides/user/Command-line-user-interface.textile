@@ -230,7 +230,7 @@ Once the crawl finishes the HTTP requests will be sent and the responses will be
 
 *Note*: If you are scanning a high-end server and you are using a powerful machine with enough bandwidth *and* you feel dangerous, you can use this flag with an increased _==--http-req-limit==_
 to get maximum performance out of your scan.
-*Warning*: When scanning large websites with hundreads of pages this could eat up all your memory pretty quickly or even cause Atachni to choke up and stop responding.
+*Warning*: When scanning large websites with hundreds of pages this could eat up all your memory pretty quickly or even cause Arachni to choke up and stop responding.
 Experiment with these options to find what suits you best or -- to be on the safe side -- use the defaults.
 
 h3(#cookie-jar). "Cookie jar ==(--cookie-jar)==":#cookie-jar
