@@ -17,6 +17,6 @@ h2. [[Writing Reports | Writing Reports]]
 
 Detailed documentation on report development.
 
-h2. [[XML-RPC | XML-RPC]]
+h2. [[XMLRPC API | XMLRPC API]]
 
-Detailed documentation on using the XML-RPC server and writing your own client.
+Detailed documentation on using the XMLRPC API to write your own client.

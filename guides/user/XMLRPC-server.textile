@@ -1,0 +1,30 @@
+The help output of the XMLRPC server if fairly straightforward:
+<pre><code>
+Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
+       Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
+                                      <zapotek@segfault.gr>
+               (With the support of the community and the Arachni Team.)
+
+       Website:       http://github.com/Zapotek/arachni
+       Documentation: http://github.com/Zapotek/arachni/wiki
+
+
+  Usage:  arachni_xmlrpc.rb [options]
+
+  Supported options:
+
+    -h
+    --help                      output this
+
+    --port                      specify port to listen to
+
+    --ssl                       use SSL?
+    --ssl_pkey   <file>         location of the SSL private key (.key)
+    --ssl_cert   <file>         location of the SSL certificate (.cert)
+    --ssl_ca     <file>         location of the CA file (.cert)
+</code></pre>
+
+*Note*: You can use the _==--ssl==_ option without needing to set any of the related options.
+In which case a self signed certificate will be used.
+
+You can write your own client using the [[XMLRPC API | XMLRPC API]].
