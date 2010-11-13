@@ -14,7 +14,8 @@ To perform an audit the steps are very straight forward:
 # "Get the report":#report
 # "Reset the framework to be ready for safe re-use":#reset
 # "Optionally shutdown the server completely":#shutdown
-# "A minimalistic example":#example
+
+h3. "A minimalistic example":#example
 
 h2. Setting up the test environment
 
