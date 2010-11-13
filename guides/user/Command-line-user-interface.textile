@@ -1,0 +1,1196 @@
+There are a lot of options, customizations and tweaks you can use but fear not and don't let yourself be overwhelmed. 
+
+This guide will walk you through each and everyone one of them and teach you how to use them in order to make your scans as efficient as possible.
+
+_If you intend to scan big and complex sites it's best that you read through this guide and evaluate all available options._
+
+
+"Command Line Interface help output":#cli_help_output
+
+# "General":#general
+## "Verbosity ==(-v)==":#verbosity
+##* "Example":#verbosity_example
+## "Debug mode ==(--debug)==":#debug
+## "Only positives ==(--only-positives)==":#only-positives
+## "HTTP request limit ==(--http-req-limit)==":#http-req-limit
+## "HTTP harvest last ==(--http-harvest-last)==":#http-harvest-last
+## "Cookie jar ==(--cookie-jar)==":#cookie-jar
+## "User agent ==(--user-agent)==":#user-agent
+## "Authorized by ==(--authed-by)==":#authed-by
+##* "Example":#authed-by_example
+# "Profiles":#profiles
+## "Save profile ==(--save-profile)==":#save-profile
+##* "Example":#save-profile_example
+## "Load profile ==(--load-profile)==":#load-profile
+##* "Example":#load-profile_example
+## "Show profile ==(--show-profile)==":#show-profile
+##* "Example":#show-profile_example
+# "Crawler":#crawler
+## "Exclude ==(--exclude/-e)==":#exclude
+##* "Example":#exclude_example
+## "Include ==(--include/-i)==":#include
+## "Redundant ==(--redundant)==":#redundant
+## "Follow subdomains ==(-f/--follow-subdomains)==":#follow-subdomains
+## "Obey robots.txt file ==(--obey-robots-txt)==":#obey-robots-txt
+## "Depth limit ==(--depth)==":#depth
+## "Link count limit ==(--link-count)==":#link-count
+## "Redirect limit ==(--redirect-limit)==":#redirect-limit
+# "Auditor":#auditor
+## "Audit links ==(--audit-links/-g)==":#audit-links
+## "Audit forms ==(--audit-forms/-p)==":#audit-forms
+## "Audit cookies ==(--audit-cookies/-c)==":#audit-cookies
+## "Exclude cookie ==(--exclude-cookie)==":#exclude-cookie
+## "Audit headers ==(--audit-headers)==":#audit-headers
+# "Modules":#modules
+## "List modules ==(--lsmod)==":#lsmod
+##* "Example":#lsmod_example
+## "Modules ==(--mods/-m)==":#mods
+##* "Example":#mods_example
+## "Modules run last ==(--mods-run-last)==":#mods-run-last
+# "Reports":#reports
+## "List reports ==(--lsrep)==":#lsrep
+##* "Example":#lsrep_example
+## "Save a report ==(--repsave)==":#repsave
+##* "Example":#repsave_example
+## "Load a report ==(--repload)==":#repload
+##* "Example":#repload_example
+## "Report options ==(--repopts)==":#repopts
+## "Report ==(--report)==":#report
+# "Proxy":#proxy
+## "Proxy server ==(--proxy)==":#proxy_server
+## "Proxy authentication ==(--proxy-auth)==":#proxy-auth
+## "Proxy type ==(--proxy-type)==":#proxy-type
+
+h2(#general). "General":#general
+
+h3(#verbosity). "Verbosity ==(-v)==":#verbosity
+
+*Expects*: <n/a>
+*Default*: disabled
+*Multiple invocations?*: no
+
+When verbosity is enabled Arachni will give you detailed information about what's going on during the whole process.
+
+h4(#verbosity_example). "Example":#verbosity_example
+
+Let's give this a try:
+<pre><code>arachni.rb -p --mods=xss http://localhost/zapotek/tests/forms/xss.php</code></pre>
+
+This will load the XSS module and audit all the forms (-p) in "http://localhost/zapotek/tests/forms/xss.php".
+
+*Verbose mode disabled*
+
+Observe that there's no _-v_ flag in the following run. 
+_Don't worry about the rest of the parameters right now._
+
+*Quick note:*
+Arachni's output messages are classified into several categories, each of them prefixed with a different colored symbol.
+"[*]" messages are status messages.
+"[+]" messages are "ok" messages - positive matches.
+_I won't bother with the colorings during the examples._
+
+<pre><code>
+$ ./arachni.rb -p --mods=xss http://localhost/zapotek/tests/forms/xss.php
+Arachni v0.1 [0.1] initiated.
+       Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
+                                           <tasos.laskos@gmail.com>
+       Website: http://www.segfault.gr
+
+
+ [*] Initing...
+
+
+
+ [*] [HTTP: 200] http://localhost/zapotek/tests/forms/xss.php
+ [*] Arachni::Modules::Audit::XSS
+ [*] XSS: Auditing form input '__orig' with action http://localhost/zapotek/tests/forms/xss.php
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+</code></pre>
+
+*Verbose mode enabled*
+
+See the extra information in this example.
+"[v]" messages are verbose messages.
+In this case the verbose messages give information about the inputs that discovered the XSS vulnerability.
+
+<pre><code>
+$ ./arachni.rb -pv --mods=xss http://localhost/zapotek/tests/forms/xss.php
+Arachni v0.1 [0.1] initiated.
+       Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
+                                           <tasos.laskos@gmail.com>
+       Website: http://www.segfault.gr
+
+
+ [*] Initing...
+
+
+
+ [*] [HTTP: 200] http://localhost/zapotek/tests/forms/xss.php
+ [v] [Forms: 2  ]
+
+
+ [*] Arachni::Modules::Audit::XSS
+ [*] XSS: Auditing form input '__orig' with action http://localhost/zapotek/tests/forms/xss.php
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [v] XSS: Injected str: <ScRIPT>a=/RANDOMIZE/
+ [v] XSS: ID str:       <ScRIPT>a=/RANDOMIZE/
+ [v] XSS: Matched regex: (?-mix:<ScRIPT>a=\/RANDOMIZE\/)
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [v] XSS: Injected str: <ScRIPT>a=/RANDOMIZE/
+ [v] XSS: ID str:       <ScRIPT>a=/RANDOMIZE/
+ [v] XSS: Matched regex: (?-mix:<ScRIPT>a=\/RANDOMIZE\/)
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [v] XSS: Injected str: <ScRIPt SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [v] XSS: ID str:       <ScRIPt SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [v] XSS: Matched regex: (?-mix:<ScRIPt SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [v] XSS: Injected str: <ScRIPt SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [v] XSS: ID str:       <ScRIPt SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [v] XSS: Matched regex: (?-mix:<ScRIPt SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [v] XSS: Injected str: <ScRIPt/XSS SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [v] XSS: ID str:       <ScRIPt/XSS SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [v] XSS: Matched regex: (?-mix:<ScRIPt\/XSS SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [v] XSS: Injected str: <ScRIPt/XSS SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [v] XSS: ID str:       <ScRIPt/XSS SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [v] XSS: Matched regex: (?-mix:<ScRIPt\/XSS SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [v] XSS: Injected str: <ScRIPt/SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [v] XSS: ID str:       <ScRIPt/SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [v] XSS: Matched regex: (?-mix:<ScRIPt\/SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
+ [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
+ [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [v] XSS: Injected str: <ScRIPt/SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [v] XSS: ID str:       <ScRIPt/SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [v] XSS: Matched regex: (?-mix:<ScRIPt\/SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
+</code></pre>
+
+h3(#debug). "Debug mode ==(--debug)==":debug
+
+*Expects*: <n/a>
+*Default*: disabled
+*Multiple invocations?*: no
+
+This is similar to the verbosity flag discussed above so I won't go into details.
+When this flag is enabled the system will output a lot of messages detailing what's happening internally.
+
+Only use it during debugging, unless you want to be flooded by annoying and obscure messages. 
+
+h3(#only-positives). "Only positives ==(--only-positives)==":#only-positives
+
+*Expects*: <n/a>
+*Default*: disabled
+*Multiple invocations?*: no
+
+This will supress all messages except for positive matches -- vulnerabilities.
+
+h3(#http-req-limit). "HTTP request limit ==(--http-req-limit)==":#http-req-limit
+
+*Expects*: integer
+*Default*: 200
+*Multiple invocations?*: no
+
+Limit how many concurent HTTP request are sent.
+
+*Note*: If your scan seems unresponsive try lowering the limit.
+*Warning*: Given enough bandwidth and a high limit it could cause a DoS.
+           Be careful when setting this option too high, don't kill your server.
+
+h3(#http-harvest-last). "HTTP harvest last ==(--http-harvest-last)==":#http-harvest-last
+
+*Expects*: <n/a>
+*Default*: disabled (responses wil be harvested for each page)
+*Multiple invocations?*: no
+
+Tells Arachni to build up the HTTP request queue with audit queries during the crawl for the *whole* site.
+Once the crawl finishes the HTTP requests will be sent and the responses will be harvested.
+
+*Note*: If you are scanning a high-end server and you are using a powerful machine with enough bandwidth *and* you feel dangerous, you can use this flag with an increased _==--http-req-limit==_
+to get maximum performance out of your scan.
+*Warning*: When scanning large websites with hundreads of pages this could eat up all your memory pretty quickly or even cause Atachni to choke up and stop responding.
+Experiment with these options to find what suits you best or -- to be on the safe side -- use the defaults.
+
+h3(#cookie-jar). "Cookie jar ==(--cookie-jar)==":#cookie-jar
+
+*Expects*: cookiejar file
+*Default*: disabled
+*Multiple invocations?*: no
+
+Arachni allows you to pass your own cookies in the form of a Netscape cookie-jar file.
+If you want to audit restricted parts of a website that are accessible only to logged in users you should pass the session cookies to Arachni.
+
+There's a number of ways to do that, I've found that Firebug's export cookie feature works best.
+ 
+You should also take a look at the _==--exclude-cookie==_ option discussed later.
+
+h3(#user-agent). "User agent ==(--user-agent)==":#user-agent
+
+*Expects*: string
+*Default*: "Arachni/<version>"
+*Multiple invocations?*: no
+
+You can pass your own user agent string which will be sent to the webserver under audit.
+Default is _==Arachni/&lt;version&gt;==_.
+
+h3(#authed-by). "Authorized by ==(--authed-by)==":#authed-by
+
+*Expects*: string
+*Default*: disabled
+*Multiple invocations?*: no
+
+The string passed to this option will be included in the user-agent string and be the value of the "From"
+ HTTP header field.
+ 
+The _==--authed-by==_ value should contain information about the person who authorized the scan, his name and e-mail.
+
+h4(#authed-by_example). "Example":#authed-by_example
+
+<pre><code> --authed-by='John Doe <jdoe@test.com>'</code></pre>
+
+h2(#profiles). "Profiles":#profiles
+
+h3(#save-profile). "Save profile ==(--save-profile)==":#save-profile
+
+*Expects*: filename
+*Default*: disabled
+*Multiple invocations?*: no
+
+This option allows you to save your current running configuration, all the options passed to Arachni, to an Arachni Framework Profile (.afp) file.
+
+h4(#save-profile_example). "Example":#save-profile_example
+
+<pre><code>./arachni.rb -pv --mods=xss http://site.com/ --save-profile=myprofile</code></pre>
+
+<pre><code>./arachni.rb --load-profile=profiles/mods-audit.afp --load-profile=profiles/http-low-bandwidth.afp -gpcv http://site.com/ --save-profile=profiles/my-profile</code></pre>
+
+
+h3(#load-profile). "Load profile ==(--load-profile)==":#load-profile
+
+*Expects*: Arachni Framework Profile (.afp) file
+*Default*: disabled
+*Multiple invocations?*: yes
+
+This option allows you to load and run a saved profile.
+The load profile option does not restrict your ability to specify more options or even resave the profile.
+
+h4(#load-profile_example). "Example":#load-profile_example
+
+<pre><code>./arachni.rb --load-profile=myprofile.afp</code></pre>
+
+<pre><code>./arachni.rb --load-profile=profiles/mods-audit.afp --load-profile=profiles/http-low-bandwidth.afp -gpcv http://site.com/</code></pre>
+
+h3(#show-profile). "Show profile ==(--show-profile)==":#show-profile
+
+*Expects*: <n/a>
+*Default*: disabled
+*Multiple invocations?*: no
+
+This option will output the running configuration as a string of command line arguments.
+
+h4(#show-profile_example). "Example":#show-profile_example
+
+<pre><code>./arachni.rb --show-profile --load-profile=profiles/scan-comprehensive.afp</pre></code>
+
+<pre><code>./arachni.rb --show-profile --load-profile=profiles/scan-comprehensive.afp --load-profile=profiles/http-high-bandwidth.afp</code></pre>
+
+h2(#crawler). "Crawler":#crawler
+
+h3(#exclude). "Exclude ==(--exclude/-e)==":#exclude
+
+*Expects*: regexp
+*Default*: disabled
+*Multiple invocations?*: yes
+
+The _==--exclude==_ option expects a regular expression and excludes URLs matching that expression from the crawling process.
+ 
+h4(#exclude_example). "Example":#exclude_example
+
+In this simple example we tell Arachni to exclude all URLs that contain the string "xss".
+Thus no further action was taken.
+<pre><code>
+$ ./arachni.rb -pv --mods=xss http://localhost/zapotek/tests/forms/xss.php --exclude=xss
+Arachni v0.1 [0.1] initiated.
+       Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
+                                           <tasos.laskos@gmail.com>
+       Website: http://www.segfault.gr
+
+
+ [*] Initing...
+
+
+
+ [+] 0 vulnerabilities were detected.
+
+
+ [*] Dumping audit results in 'localhost-2010-09-03 03:44:07 +0300.afr'.
+ [*] Done!
+</code></pre>
+
+h3(#include). "Include ==(--include/-i)==":#include
+
+*Expects*: regexp
+*Default*: '.*'
+*Multiple invocations?*: yes
+
+This is the exact oposite of the _==--exclude==_ option.
+When a regular expression is passed to the _==--include==_ option, *only* URLs matching that regular expression will be crawled.
+
+h3(#redundant). "Redundant ==(--redundant)==":#redundant
+
+*Expects*: regexp:integer
+*Default*: disabled
+*Multiple invocations?*: yes
+
+The redundant option expects a regular expression and a counter, like so:
+<pre><code>--redundant='calendar.php':3</code></pre>
+
+This will cause URLs that contain "calendar.php" to be crawled only 3 times.
+
+This option is useful when auditing a website that has a lot of redundant pages like a photo gallery or a dynamically generated calendar.
+
+h3(#follow-subdomains). "Follow subdomains ==(-f/--follow-subdomains)==":#follow-subdomains
+
+*Expects*: <n/a>
+*Default*: disabled
+*Multiple invocations?*: no
+
+This flag will cause Arachni to follow links to subdomains.
+
+h3(#obey-robots-txt). "Obey robots.txt file ==(--obey-robots-txt)==":#obey-robots-txt
+
+*Expects*: <n/a>
+*Default*: disabled
+*Multiple invocations?*: no
+
+This flag will cause the crawler to respect the "robots.txt" file of the website under audit.
+
+h3(#depth). "Depth limit ==(--depth)==":#depth
+
+*Expects*: integer
+*Default*: infinite
+*Multiple invocations?*: no
+
+It specifies how deep into the site structure the crawler should go.
+
+h3(#link-count). "Link count limit ==(--link-count)==":#link-count
+
+*Expects*: integer
+*Default*: infinite
+*Multiple invocations?*: no
+
+It specifies how many links the crawler should follow.
+
+h3(#redirect-limit). "Redirect limit ==(--redirect-limit)==":#redirect-limit
+
+*Expects*: integer
+*Default*: infinite
+*Multiple invocations?*: no
+
+It specifies how many redirects the crawler should follow.
+
+h2(#auditor). "Auditor":#auditor
+
+h3(#audit-links). "Audit links ==(--audit-links/-g)==":#audit-links
+
+*Expects*: <n/a>
+*Default*: disabled
+*Multiple invocations?*: no
+
+Tells Arachni to audit the link elements of the page and their variables.
+
+h3(#audit-forms). "Audit forms ==(--audit-forms/-p)==":#audit-forms
+
+*Expects*: <n/a>
+*Default*: disabled
+*Multiple invocations?*: no
+
+Tells Arachni to audit the form elements of the page and their inputs.
+
+h3(#audit-cookies). "Audit cookies ==(--audit-cookies/-c)==":#audit-cookies
+
+*Expects*: <n/a>
+*Default*: disabled
+*Multiple invocations?*: no
+
+Tells Arachni to audit the cookies of the page.
+
+h3(#exclude-cookie). "Exclude cookie ==(--exclude-cookie)==":#exclude-cookie
+
+*Expects*: cookie name
+*Default*: disabled
+*Multiple invocations?*: yes
+
+Tells Arachni to exclude -- not audit -- a cookie by name.
+Usually used to avoid auditing a session ID cookie from the cookie-jar.
+
+*Note*: Even if you audit a session cookie Arachni will restore it to its original
+value right after auditing it.
+However, some extra cautious websites may invalidate/block the session upon receiving an invalid token.
+This is very unlikely but it's better to err on the side of caution.
+
+h3(#audit-headers). "Audit headers ==(--audit-headers)==":#audit-headers
+
+*Expects*: <n/a>
+*Default*: disabled
+*Multiple invocations?*: no
+
+Tells Arachni to audit the HTTP headers of the page.
+
+*Note*: Header audits use brute force.
+Almost all valid HTTP request headers will be audited even if there's no indication that the web app uses them.
+*Warning*: Enabling this option will result in increased requests, maybe by an order of magnitude.
+
+h2(#modules). "Modules":#modules
+
+h3(#lsmod). "List modules ==(--lsmod)==":#lsmod
+
+*Expects*: regular expression
+*Default*: disabled OR .*
+*Multiple invocations?*: yes
+
+Tells Arachni to list all available modules based on the regular expressions provided and exit.
+
+h4(#lsmod_example). "Example":#lsmod_example
+
+<pre><code>
+$ ./arachni.rb --lsmod
+Arachni v0.1 [0.1] initiated.
+       Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
+                                           <tasos.laskos@gmail.com>
+       Website: http://www.segfault.gr
+
+
+ [~] Available modules:
+
+ [*] backup_files:
+--------------------
+Name:           BackupFiles
+Description:    Tries to find sensitive backup files.
+Dependencies:
+Author:         zapotek
+Version:        0.1
+References:
+Targets:
+ [~] Generic            all
+Path:   /home/zapotek/workspace/arachni/modules/recon/backup_files.rb
+
+ [*] extract_objects:
+--------------------
+Name:           ExtractObjects
+Description:    Extracts all 'object' elements from a webpage.
+Dependencies:
+Author:         zapotek
+Version:        0.1
+References:
+Targets:
+ [~] Generic            all
+Path:   /home/zapotek/workspace/arachni/modules/recon/extract_objects.rb
+
+ [*] common_directories:
+--------------------
+Name:           CommonDirectories
+Description:    Tries to find common directories on the server.
+Dependencies:
+Author:         zapotek
+Version:        0.1
+References:
+Targets:
+ [~] Generic            all
+Path:   /home/zapotek/workspace/arachni/modules/recon/common_directories.rb
+
+ [*] common_files:
+--------------------
+Name:           CommonFiles
+Description:    Tries to find common sensitive files on the server.
+Dependencies:
+Author:         zapotek
+Version:        0.1
+References:
+Targets:
+ [~] Generic            all
+Path:   /home/zapotek/workspace/arachni/modules/recon/common_files.rb
+
+ [*] blind_sqli:
+--------------------
+Name:           BlindSQLInjection
+Description:    Blind SQL injection audit module
+HTML Elements:  form, link, cookie
+Dependencies:
+Author:         zapotek
+Version:        0.1
+References:
+ [~] OWASP              http://www.owasp.org/index.php/Blind_SQL_Injection
+ [~] MITRE - CAPEC              http://capec.mitre.org/data/definitions/7.html
+Targets:
+ [~] Generic            all
+Path:   /home/zapotek/workspace/arachni/modules/audit/blind_sqli.rb
+
+ [*] xss_uri:
+--------------------
+Name:           XSSURI
+Description:    Cross-Site Scripting module for path injection
+Dependencies:
+Author:         zapotek
+Version:        0.1
+References:
+ [~] ha.ckers           http://ha.ckers.org/xss.html
+ [~] Secunia            http://secunia.com/advisories/9716/
+Targets:
+ [~] Generic            all
+Path:   /home/zapotek/workspace/arachni/modules/audit/xss_uri.rb
+
+ [*] sqli:
+--------------------
+Name:           SQLInjection
+Description:    SQL injection recon module
+HTML Elements:  form, link, cookie
+Dependencies:
+Author:         zapotek
+Version:        0.1
+References:
+ [~] UnixWiz            http://unixwiz.net/techtips/sql-injection.html
+ [~] Wikipedia          http://en.wikipedia.org/wiki/SQL_injection
+ [~] SecuriTeam         http://www.securiteam.com/securityreviews/5DP0N1P76E.html
+ [~] OWASP              http://www.owasp.org/index.php/SQL_Injection
+Targets:
+ [~] Generic            all
+Path:   /home/zapotek/workspace/arachni/modules/audit/sqli.rb
+
+ [*] eval:
+--------------------
+Name:           Eval
+Description:    eval() recon module. Tries to inject code
+                into the web application.
+HTML Elements:  form, link, cookie
+Dependencies:
+Author:         zapotek
+Version:        0.1
+References:
+ [~] PHP                http://php.net/manual/en/function.eval.php
+ [~] Perl               http://perldoc.perl.org/functions/eval.html
+ [~] Python             http://docs.python.org/py3k/library/functions.html#eval
+ [~] ASP                http://www.aspdev.org/asp/asp-eval-execute/
+ [~] Ruby               http://en.wikipedia.org/wiki/Eval#Ruby
+Targets:
+ [~] Generic            all
+Path:   /home/zapotek/workspace/arachni/modules/audit/eval.rb
+
+ [*] simple_cmd_exec:
+--------------------
+Name:           SimpleCmdExec
+Description:    Simple shell command execution recon module
+HTML Elements:  form, link, cookie
+Dependencies:
+Author:         zapotek
+Version:        0.1
+References:
+ [~] OWASP              http://www.owasp.org/index.php/OS_Command_Injection
+Targets:
+ [~] PHP                all
+Path:   /home/zapotek/workspace/arachni/modules/audit/simple_cmd_exec.rb
+
+ [*] path_traversal:
+--------------------
+Name:           PathTraversal
+Description:    Path Traversal module.
+HTML Elements:  form, link, cookie
+Dependencies:
+Author:         zapotek
+Version:        0.1
+References:
+ [~] OWASP              http://www.owasp.org/index.php/Path_Traversal
+ [~] WASC               http://projects.webappsec.org/Path-Traversal
+Targets:
+ [~] Generic            all
+Path:   /home/zapotek/workspace/arachni/modules/audit/path_traversal.rb
+
+ [*] response_splitting:
+--------------------
+Name:           ResponseSplitting
+Description:    Response Splitting recon module.
+                Tries to inject some data into the webapp and figure out
+                if any of them end up in the response header.
+HTML Elements:  form, link, cookie
+Dependencies:
+Author:         zapotek
+Version:        0.1
+References:
+ [~] SecuriTeam         http://www.securiteam.com/securityreviews/5WP0E2KFGK.html
+ [~] OWASP              http://www.owasp.org/index.php/HTTP_Response_Splitting
+Targets:
+ [~] Generic            all
+Path:   /home/zapotek/workspace/arachni/modules/audit/response_splitting.rb
+
+ [*] xss_path:
+--------------------
+Name:           XSSPath
+Description:    Cross-Site Scripting module for path injection
+Dependencies:
+Author:         zapotek
+Version:        0.1
+References:
+ [~] ha.ckers           http://ha.ckers.org/xss.html
+ [~] Secunia            http://secunia.com/advisories/9716/
+Targets:
+ [~] Generic            all
+Path:   /home/zapotek/workspace/arachni/modules/audit/xss_path.rb
+
+ [*] xss:
+--------------------
+Name:           XSS
+Description:    Cross-Site Scripting recon module
+HTML Elements:  form, link, cookie, header
+Dependencies:
+Author:         zapotek
+Version:        0.1
+References:
+ [~] ha.ckers           http://ha.ckers.org/xss.html
+ [~] Secunia            http://secunia.com/advisories/9716/
+Targets:
+ [~] Generic            all
+Path:   /home/zapotek/workspace/arachni/modules/audit/xss.rb
+
+ [*] simple_rfi:
+--------------------
+Name:           SimpleRFI
+Description:    Simple Remote File Inclusion recon module
+HTML Elements:  form, link, cookie
+Dependencies:
+Author:         zapotek
+Version:        0.1
+References:
+ [~] WASC               http://projects.webappsec.org/Remote-File-Inclusion
+ [~] Wikipedia          http://en.wikipedia.org/wiki/Remote_File_Inclusion
+Targets:
+ [~] PHP                all
+Path:   /home/zapotek/workspace/arachni/modules/audit/simple_rfi.rb
+
+ [*] audit_objects:
+--------------------
+Name:           AuditObjects
+Description:    Audits all object elements discovered by
+                the ExtractObjects module.
+Dependencies:   extract_objects
+Author:         zapotek
+Version:        0.1
+References:
+Targets:
+ [~] Generic            all
+Path:   /home/zapotek/workspace/arachni/modules/audit/audit_objects.rb
+</code></pre>
+
+With multiple invocations, will only display modules that match both "xss" *and* "path":
+<pre><code>
+$ ./arachni.rb --lsmod=xss --lsmod=path
+Arachni Web Application Security Scanner v0.1 [0.1] initiated.
+       Authors: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
+                                           <tasos.laskos@gmail.com>
+                (With the support of the Arachni Team)
+                
+       Website: http://github.com/Zapotek/arachni
+
+
+ [~] Available modules:
+
+ [*] xss_path:
+--------------------
+Name:           XSSPath
+Description:    Cross-Site Scripting module for path injection
+Dependencies:
+Author:         zapotek
+Version:        0.1
+References:
+ [~] ha.ckers           http://ha.ckers.org/xss.html
+ [~] Secunia            http://secunia.com/advisories/9716/
+Targets:
+ [~] Generic            all
+Path:   /home/zapotek/workspace/arachni/modules/audit/xss_path.rb
+</code></pre>
+
+
+h3(#mods). "Modules ==(--mods/-m)==":#mods
+
+*Expects*: modname,modname,... OR '*'
+*Default*: disabled
+*Multiple invocations?*: no
+
+Tells Arachni which modules to load.
+You can specify the modules to load as comma separated values (without spaces) or '*' to load all modules.
+You can prevent modules from loading   by prefixing their name with a dash (-).
+
+
+h4(#mods_example). "Example":#mods_example
+
+As CSV:
+<pre><code>
+$ ./arachni.rb -g --mods=xss,sqli,path_traversal http://localhost/
+</code></pre>
+
+All modules:
+<pre><code>
+$ ./arachni.rb -g --mods=* http://localhost/
+</code></pre>
+
+Excluding modules:
+<pre><code>
+$ ./arachni.rb -gpcv --mods=*,-backup_files,-xss http://www.test.com
+</code></pre>
+The above will load all modules except for the 'backup_files' and 'xss' modules.
+
+h3(#mods-run-last). "Modules run last ==(--mods-run-last)==":#mods-run-last
+
+*Expects*: <n/a>
+*Default*: disabled
+*Multiple invocations?*: no
+
+This tells Arachni to run the modules *after* the crawling has finished.
+By default each page is audited as soon as it is discovered.
+
+
+h2(#reports). "Reports":#reports
+
+h3(#lsrep). "List reports ==(--lsrep)==":#lsrep
+
+*Expects*: <n/a>
+*Default*: disabled
+*Multiple invocations?*: no
+
+Lists all available reports.
+
+h4(#lsrep_example). "Example":#lsrep_example
+
+<pre><code>
+$ ./arachni.rb --lsrep
+Arachni v0.1 [0.1] initiated.
+       Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
+                                           <tasos.laskos@gmail.com>
+       Website: http://www.segfault.gr
+
+
+ [~] Available reports:
+
+ [*] ap:
+--------------------
+Name:           AP
+Description:    Awesome prints an AuditStore hash.
+Author:         zapotek
+Version:        0.1
+Path:   /home/zapotek/workspace/arachni/reports/ap.rb
+
+ [*] stdout:
+--------------------
+Name:           Stdout
+Description:    Prints the results to standard output.
+Author:         zapotek
+Version:        0.1
+Path:   /home/zapotek/workspace/arachni/reports/stdout.rb
+
+ [*] html:
+--------------------
+Name:           HTML Report
+Description:    Exports a report as an HTML document.
+Options:
+ [~]    headers - Include headers in the report?
+ [~]    Values: true/false (Default: true)
+
+ [~]    html_response - Include the HTML response in the report?
+ [~]    Values: true/false (Default: true)
+
+Author:         zapotek
+Version:        0.1
+Path:   /home/zapotek/workspace/arachni/reports/html.rb
+</code></pre>
+
+h3(#repsave). "Save a report ==(--repsave)==":#repsave
+
+*Expects*: filename
+*Default*: enabled
+*Multiple invocations?*: no
+
+Tells Arachni to save the results of the audit to an Arachni Framework Report (.afr) file.
+
+This is enabled by default.
+
+h4(#repsave_example). "Example":#repsave_example
+
+Without _==--repsave==_.
+_Notice the last 2 lines of output._
+
+<pre><code>
+$ ./arachni.rb -pv --mods=xss http://localhost/zapotek/tests/forms/xss.php
+Arachni v0.1 [0.1] initiated.
+       Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
+                                           <tasos.laskos@gmail.com>
+       Website: http://www.segfault.gr
+
+
+ [*] Initing...
+
+
+
+ [*] [HTTP: 200] http://localhost/zapotek/tests/forms/xss.php
+ [v] [Forms: 2  ]
+
+<output omitted>
+
+ [*] Dumping audit results in 'localhost-2010-09-03 06:03:17 +0300.afr'.
+ [*] Done!
+</code></pre>
+
+With _==--repsave==_.
+_Notice the last 2 lines of output._
+<pre><code>
+$ ./arachni.rb -pv --mods=xss http://localhost/zapotek/tests/forms/xss.php --repsave=myrep
+Arachni v0.1 [0.1] initiated.
+       Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
+                                           <tasos.laskos@gmail.com>
+       Website: http://www.segfault.gr
+
+
+ [*] Initing...
+
+
+
+ [*] [HTTP: 200] http://localhost/zapotek/tests/forms/xss.php
+ [v] [Forms: 2  ]
+
+<output omitted>
+
+ [*] Dumping audit results in 'myrep.afr'.
+ [*] Done!
+</code></pre>
+
+h3(#repload). "Load a report ==(--repload)==":#repload
+
+*Expects*: Arachni Framework Report (.afr) file
+*Default*: disabled
+*Multiple invocations?*: no
+
+Tells Arachni to load an Arachni Framework Report (.afr) file.
+You can use this option to load a report file and convert it to another format.
+
+h4(#repload_example). "Example":#repload_example
+
+Load a report and send it to the "stdout" report.
+<pre><code>
+$ ./arachni.rb --report=stdout --repload=myrep.afr
+
+<output omitted>
+
+ [+] 1 vulnerabilities were detected.
+
+ [+] Cross-Site Scripting (XSS)
+ [~] **************
+ [~] Var: xss
+ [~] Url: http://localhost/zapotek/tests/forms/xss.php
+ [~] Elem: form
+ [~] Description: Client-side code, like JavaScript, can
+                    be injected into the web application.
+
+ [~] References:
+ [~]    ha.ckers:               http://ha.ckers.org/xss.html
+ [~]    Secunia:                http://secunia.com/advisories/9716/
+
+ [~] CWE: 79 <http://cwe.mitre.org/data/definitions/79.html>
+ [~] Severity: High
+ [~] Cvssv2: 9.0
+ [~] Module name: XSS
+
+ [~] Variations
+ [~] #1
+ [~]    url: http://localhost/zapotek/tests/forms/xss.php
+ [~]    injected: <ScRIPT>a=/RANDOMIZE/
+ [~]    id: <ScRIPT>a=/RANDOMIZE/
+ [~]    regexp: (?-mix:<ScRIPT>a=\/RANDOMIZE\/)
+
+ [~] #2
+ [~]    url: http://localhost/zapotek/tests/forms/xss.php
+ [~]    injected: <ScRIPT>a=/RANDOMIZE/
+ [~]    id: <ScRIPT>a=/RANDOMIZE/
+ [~]    regexp: (?-mix:<ScRIPT>a=\/RANDOMIZE\/)
+
+ [~] #3
+ [~]    url: http://localhost/zapotek/tests/forms/xss.php
+ [~]    injected: <ScRIPt SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [~]    id: <ScRIPt SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [~]    regexp: (?-mix:<ScRIPt SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
+
+ [~] #4
+ [~]    url: http://localhost/zapotek/tests/forms/xss.php
+ [~]    injected: <ScRIPt SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [~]    id: <ScRIPt SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [~]    regexp: (?-mix:<ScRIPt SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
+
+ [~] #5
+ [~]    url: http://localhost/zapotek/tests/forms/xss.php
+ [~]    injected: <ScRIPt/XSS SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [~]    id: <ScRIPt/XSS SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [~]    regexp: (?-mix:<ScRIPt\/XSS SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
+
+ [~] #6
+ [~]    url: http://localhost/zapotek/tests/forms/xss.php
+ [~]    injected: <ScRIPt/XSS SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [~]    id: <ScRIPt/XSS SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [~]    regexp: (?-mix:<ScRIPt\/XSS SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
+
+ [~] #7
+ [~]    url: http://localhost/zapotek/tests/forms/xss.php
+ [~]    injected: <ScRIPt/SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [~]    id: <ScRIPt/SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [~]    regexp: (?-mix:<ScRIPt\/SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
+
+ [~] #8
+ [~]    url: http://localhost/zapotek/tests/forms/xss.php
+ [~]    injected: <ScRIPt/SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [~]    id: <ScRIPt/SrC=http://RANDOMIZE/x.js></ScRIPt>
+ [~]    regexp: (?-mix:<ScRIPt\/SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
+
+
+-----
+Found a false positive?
+Report it: http://github.com/Zapotek/arachni/issues
+-----
+
+</code></pre>
+==
+
+Load an AFR file and create an HTML report from it.
+==
+<pre><code>
+$ ./arachni.rb --report=html --repload=myrep.afr --repsave=myrep
+
+<output omitted>
+
+ [*] Creating HTML report...
+ [*] Saved in 'myrep.afr.html'.
+</code></pre>
+
+h3(#repopts). "Report options ==(--repopts)==":#repopts
+
+*Expects*: ==option1:value,option2:value,...==
+*Default*: disabled
+*Multiple invocations?*: no
+
+Provides the user with the ability to pass options to the loaded reports.
+These options will apply to all loaded reports.
+
+h3(#report). "Report ==(--report)==":#report
+
+*Expects*: repname
+*Default*: stdout
+*Multiple invocations?*: yes
+
+Tells Arachni which report module to use, <repname> must be one of the available reports listed by _==--lsrep==_.
+
+h2(#proxy). "Proxy":#proxy
+
+h3(#proxy_server). "Proxy server ==(--proxy)==":#proxy_server
+
+*Expects*: server:port
+*Default*: disabled
+*Multiple invocations?*: no
+
+Tells Arachni to send all requests via a proxy server.
+
+h3(#proxy-auth). "Proxy authentication ==(--proxy-auth)==":#proxy-auth
+
+*Expects*: username:password
+*Default*: disabled
+*Multiple invocations?*: no
+
+Tells Arachni authenticate itself with the proxy server using the supplied username and password.
+
+h3(#proxy-type). "Proxy type ==(--proxy-type)==":#proxy-type
+
+*Expects*: socks OR http
+*Default*: disabled OR http
+*Multiple invocations?*: no
+
+Tells Arachni what protocol to use to connect and comunicate with the proxy server.
+
+
+h2(#cli_help_output). "CLI Help Output":#cli_help_output
+
+<pre><code>
+$ ./arachni.rb -h
+Arachni - Web Application Security Scanner Framework v0.2 [0.1.7]
+       Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
+                                      <zapotek@segfault.gr>
+               (With the support of the community and the Arachni Team.)
+                
+       Website:       http://github.com/Zapotek/arachni
+       Documentation: http://github.com/Zapotek/arachni/wiki
+
+
+  Usage:  arachni [options] url
+  
+  Supported options:
+    
+  
+    General ----------------------
+  
+    -h
+    --help                      output this
+    
+    -v                          be verbose
+
+    --debug                     show what is happening internally
+                                  (You should give it a shot sometime ;) )
+                            
+    --only-positives            echo positive results *only*
+
+    --http-req-limit            concurent HTTP requests limit
+                                  (Be carefull not to kill your server.)
+                                  (Default: 200)
+                                  (*NOTE*: If your scan seems unresponsive try lowering the limit.)
+
+    --http-harvest-last         build up the HTTP request queue of the audit for the whole site
+                                 and harvest the HTTP responses at the end of the crawl.
+                                 (In some test cases this option has split the scan time in half.)
+                                 (Default: responses will be harvested for each page)
+                                 (*NOTE*: If you are scanning a high-end server and
+                                   you are using a powerful machine with enough bandwidth
+                                   *and* you feel dangerous you can use
+                                   this flag with an increased '--http-req-limit'
+                                   to get maximum performance out of your scan.)
+                                 (*WARNING*: When scanning large websites with hundreads
+                                  of pages this could eat up all your memory pretty quickly.)
+                                  
+    --cookie-jar=<cookiejar>    netscape HTTP cookie file, use curl to create it
+                                                                 
+    
+    --user-agent=<user agent>   specify user agent
+    
+    --authed-by=<who>           who authorized the scan, include name and e-mail address
+                                  (It'll make it easier on the sys-admins during log reviews.)
+                                  (Will be appended to the user-agent string.)
+    
+    Profiles -----------------------
+    
+    --save-profile=<file>       save the current run profile/options to <file>
+                                  (The file will be saved with an extention of: .afp)
+                                  
+    --load-profile=<file>       load a run profile from <file>
+                                  (Can be used multiple times.)
+                                  (You can complement it with more options, except for:
+                                      * --mods
+                                      * --redundant)
+
+    --show-profile              will output the running profile as CLI arguments
+    
+    Crawler -----------------------
+    
+    -e <regex>
+    --exclude=<regex>           exclude urls matching regex
+                                  (Can be used multiple times.)
+    
+    -i <regex>
+    --include=<regex>           include urls matching this regex only
+                                  (Can be used multiple times.)
+
+    --redundant=<regex>:<count> limit crawl on redundant pages like galleries or catalogs
+                                  (URLs matching <regex> will be crawled <count> links deep.)
+                                  (Can be used multiple times.)
+    
+    -f
+    --follow-subdomains         follow links to subdomains (default: off)
+    
+    --obey-robots-txt           obey robots.txt file (default: off)
+    
+    --depth=<number>            depth limit (default: inf)
+                                  (How deep Arachni should go into the site structure.)
+                                  
+    --link-count=<number>       how many links to follow (default: inf)                              
+    
+    --redirect-limit=<number>   how many redirects to follow (default: inf)
+  
+    
+    Auditor ------------------------                                
+                                  
+    -g
+    --audit-links               audit link variables (GET)
+    
+    -p
+    --audit-forms               audit form variables
+                                  (usually POST, can also be GET)
+    
+    -c
+    --audit-cookies             audit cookies (COOKIE)
+  
+    --exclude-cookie=<name>     cookies not to audit
+                                  (You should exclude session cookies.)
+                                  (Can be used multiple times.)
+    
+    --audit-headers             audit HTTP headers
+                                  (*NOTE*: Header audits use brute force.
+                                   Almost all valid HTTP request headers will be audited
+                                   even if there's no indication that the web app uses them.)
+                                  (*WARNING*: Enabling this option will result in increased requests,
+                                   maybe by an order of magnitude.)
+                                  
+                                  
+    Modules ------------------------
+                                                                      
+    --lsmod=<regexp>            list available modules based on the provided regular expression
+                                  (If no regexp is provided all modules will be listed.)
+                                  (Can be used multiple times.)
+  
+      
+    -m <modname,modname..>
+    --mods=<modname,modname..>  comma separated list of modules to deploy
+                                  (Use '*' to deploy all modules)
+                                  (You can exclude modules by prefixing their name with a dash:
+                                      --mods=*,-backup_files,-xss
+                                   The above will load all modules except for the 'backup_files' and 'xss' modules. )
+    
+    Reports ------------------------
+    
+    --lsrep                       list available reports
+    
+    --repsave=<file>              save the audit results in <file>
+                                    (The file will be saved with an extention of: .afr)               
+    
+    --repload=<file>              load audit results from <file>
+                                    (Allows you to create a new reports from old/finished scans.)
+    
+    --repopts=<option1>:<value>,<option2>:<value>,...
+                                  Set options for the selected reports.
+                                    (One invocation only, options will be applied to all loaded reports.)
+                                  
+    --report=<repname>            <repname>: the name of the report as displayed by '--lsrep'
+                                    (Default: stdout)
+                                    (Can be used multiple times.)
+                                  
+                                  
+    Proxy --------------------------
+    
+    --proxy=<server:port>         specify proxy
+    
+    --proxy-auth=<user:passwd>    specify proxy auth credentials
+    
+    --proxy-type=<type>           proxy type can be either socks or http
+                                    (Default: http)
+ </code></pre>
