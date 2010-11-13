@@ -3,13 +3,20 @@ Welcome to the Developer's guide.
 
 This document will guide you through the stages of Module and Report development and teach you how to develop your own Modules and Reports in just a few minutes.
 
-First of all, take a look at the first chapter ("Coding guidelines").
-If that's not enough to get you started there's no need to worry, the next chapters will explain the process in detail.
 
 h2. "Coding guidelines":http://zapotek.github.com/arachni/file.HACKING.html
 
+This should be your first stop for module development, it will give you the skinny on hacking aroung with the framework.
+If that's not enough to get you started there's no need to worry, the next chapters will explain the process in detail.
+
 h2. [[Writing Modules | Writing Modules]]
+
+Detailed documentation on module development.
 
 h2. [[Writing Reports | Writing Reports]]
 
+Detailed documentation on report development.
+
 h2. [[XML-RPC | XML-RPC]]
+
+Detailed documentation on using the XML-RPC server and writing your own client.
