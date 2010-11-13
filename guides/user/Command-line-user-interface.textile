@@ -1,4 +1,4 @@
-There are a lot of options, customizations and tweaks you can use but fear not and don't let yourself be overwhelmed. 
+There are a lot of options, customizations and tweaks you can use but fear not and don't let yourself be overwhelmed.
 
 This guide will walk you through each and everyone one of them and teach you how to use them in order to make your scans as efficient as possible.
 
@@ -80,7 +80,7 @@ This will load the XSS module and audit all the forms (-p) in "http://localhost/
 
 *Verbose mode disabled*
 
-Observe that there's no _-v_ flag in the following run. 
+Observe that there's no _-v_ flag in the following run.
 _Don't worry about the rest of the parameters right now._
 
 *Quick note:*
@@ -197,7 +197,7 @@ h3(#debug). "Debug mode ==(--debug)==":debug
 This is similar to the verbosity flag discussed above so I won't go into details.
 When this flag is enabled the system will output a lot of messages detailing what's happening internally.
 
-Only use it during debugging, unless you want to be flooded by annoying and obscure messages. 
+Only use it during debugging, unless you want to be flooded by annoying and obscure messages.
 
 h3(#only-positives). "Only positives ==(--only-positives)==":#only-positives
 
@@ -210,10 +210,10 @@ This will supress all messages except for positive matches -- vulnerabilities.
 h3(#http-req-limit). "HTTP request limit ==(--http-req-limit)==":#http-req-limit
 
 *Expects*: integer
-*Default*: 200
+*Default*: 60
 *Multiple invocations?*: no
 
-Limit how many concurent HTTP request are sent.
+Limit how many concurrent HTTP request are sent.
 
 *Note*: If your scan seems unresponsive try lowering the limit.
 *Warning*: Given enough bandwidth and a high limit it could cause a DoS.
@@ -243,7 +243,7 @@ Arachni allows you to pass your own cookies in the form of a Netscape cookie-jar
 If you want to audit restricted parts of a website that are accessible only to logged in users you should pass the session cookies to Arachni.
 
 There's a number of ways to do that, I've found that Firebug's export cookie feature works best.
- 
+
 You should also take a look at the _==--exclude-cookie==_ option discussed later.
 
 h3(#user-agent). "User agent ==(--user-agent)==":#user-agent
@@ -263,7 +263,7 @@ h3(#authed-by). "Authorized by ==(--authed-by)==":#authed-by
 
 The string passed to this option will be included in the user-agent string and be the value of the "From"
  HTTP header field.
- 
+
 The _==--authed-by==_ value should contain information about the person who authorized the scan, his name and e-mail.
 
 h4(#authed-by_example). "Example":#authed-by_example
@@ -325,7 +325,7 @@ h3(#exclude). "Exclude ==(--exclude/-e)==":#exclude
 *Multiple invocations?*: yes
 
 The _==--exclude==_ option expects a regular expression and excludes URLs matching that expression from the crawling process.
- 
+
 h4(#exclude_example). "Example":#exclude_example
 
 In this simple example we tell Arachni to exclude all URLs that contain the string "xss".
@@ -709,7 +709,7 @@ Arachni Web Application Security Scanner v0.1 [0.1] initiated.
        Authors: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
                                            <tasos.laskos@gmail.com>
                 (With the support of the Arachni Team)
-                
+
        Website: http://github.com/Zapotek/arachni
 
 
@@ -1040,26 +1040,26 @@ Arachni - Web Application Security Scanner Framework v0.2 [0.1.7]
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
                                       <zapotek@segfault.gr>
                (With the support of the community and the Arachni Team.)
-                
+
        Website:       http://github.com/Zapotek/arachni
        Documentation: http://github.com/Zapotek/arachni/wiki
 
 
   Usage:  arachni [options] url
-  
+
   Supported options:
-    
-  
+
+
     General ----------------------
-  
+
     -h
     --help                      output this
-    
+
     -v                          be verbose
 
     --debug                     show what is happening internally
                                   (You should give it a shot sometime ;) )
-                            
+
     --only-positives            echo positive results *only*
 
     --http-req-limit            concurent HTTP requests limit
@@ -1078,21 +1078,21 @@ Arachni - Web Application Security Scanner Framework v0.2 [0.1.7]
                                    to get maximum performance out of your scan.)
                                  (*WARNING*: When scanning large websites with hundreads
                                   of pages this could eat up all your memory pretty quickly.)
-                                  
+
     --cookie-jar=<cookiejar>    netscape HTTP cookie file, use curl to create it
-                                                                 
-    
+
+
     --user-agent=<user agent>   specify user agent
-    
+
     --authed-by=<who>           who authorized the scan, include name and e-mail address
                                   (It'll make it easier on the sys-admins during log reviews.)
                                   (Will be appended to the user-agent string.)
-    
+
     Profiles -----------------------
-    
+
     --save-profile=<file>       save the current run profile/options to <file>
                                   (The file will be saved with an extention of: .afp)
-                                  
+
     --load-profile=<file>       load a run profile from <file>
                                   (Can be used multiple times.)
                                   (You can complement it with more options, except for:
@@ -1100,13 +1100,13 @@ Arachni - Web Application Security Scanner Framework v0.2 [0.1.7]
                                       * --redundant)
 
     --show-profile              will output the running profile as CLI arguments
-    
+
     Crawler -----------------------
-    
+
     -e <regex>
     --exclude=<regex>           exclude urls matching regex
                                   (Can be used multiple times.)
-    
+
     -i <regex>
     --include=<regex>           include urls matching this regex only
                                   (Can be used multiple times.)
@@ -1114,83 +1114,83 @@ Arachni - Web Application Security Scanner Framework v0.2 [0.1.7]
     --redundant=<regex>:<count> limit crawl on redundant pages like galleries or catalogs
                                   (URLs matching <regex> will be crawled <count> links deep.)
                                   (Can be used multiple times.)
-    
+
     -f
     --follow-subdomains         follow links to subdomains (default: off)
-    
+
     --obey-robots-txt           obey robots.txt file (default: off)
-    
+
     --depth=<number>            depth limit (default: inf)
                                   (How deep Arachni should go into the site structure.)
-                                  
-    --link-count=<number>       how many links to follow (default: inf)                              
-    
+
+    --link-count=<number>       how many links to follow (default: inf)
+
     --redirect-limit=<number>   how many redirects to follow (default: inf)
-  
-    
-    Auditor ------------------------                                
-                                  
+
+
+    Auditor ------------------------
+
     -g
     --audit-links               audit link variables (GET)
-    
+
     -p
     --audit-forms               audit form variables
                                   (usually POST, can also be GET)
-    
+
     -c
     --audit-cookies             audit cookies (COOKIE)
-  
+
     --exclude-cookie=<name>     cookies not to audit
                                   (You should exclude session cookies.)
                                   (Can be used multiple times.)
-    
+
     --audit-headers             audit HTTP headers
                                   (*NOTE*: Header audits use brute force.
                                    Almost all valid HTTP request headers will be audited
                                    even if there's no indication that the web app uses them.)
                                   (*WARNING*: Enabling this option will result in increased requests,
                                    maybe by an order of magnitude.)
-                                  
-                                  
+
+
     Modules ------------------------
-                                                                      
+
     --lsmod=<regexp>            list available modules based on the provided regular expression
                                   (If no regexp is provided all modules will be listed.)
                                   (Can be used multiple times.)
-  
-      
+
+
     -m <modname,modname..>
     --mods=<modname,modname..>  comma separated list of modules to deploy
                                   (Use '*' to deploy all modules)
                                   (You can exclude modules by prefixing their name with a dash:
                                       --mods=*,-backup_files,-xss
                                    The above will load all modules except for the 'backup_files' and 'xss' modules. )
-    
+
     Reports ------------------------
-    
+
     --lsrep                       list available reports
-    
+
     --repsave=<file>              save the audit results in <file>
-                                    (The file will be saved with an extention of: .afr)               
-    
+                                    (The file will be saved with an extention of: .afr)
+
     --repload=<file>              load audit results from <file>
                                     (Allows you to create a new reports from old/finished scans.)
-    
+
     --repopts=<option1>:<value>,<option2>:<value>,...
                                   Set options for the selected reports.
                                     (One invocation only, options will be applied to all loaded reports.)
-                                  
+
     --report=<repname>            <repname>: the name of the report as displayed by '--lsrep'
                                     (Default: stdout)
                                     (Can be used multiple times.)
-                                  
-                                  
+
+
     Proxy --------------------------
-    
+
     --proxy=<server:port>         specify proxy
-    
+
     --proxy-auth=<user:passwd>    specify proxy auth credentials
-    
+
     --proxy-type=<type>           proxy type can be either socks or http
                                     (Default: http)
  </code></pre>
