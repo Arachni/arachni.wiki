@@ -9,8 +9,8 @@ To perform an audit the steps are very straight forward:
 # "Set the options you want":#options
 # "Load the modules you want to run":#modules
 # "Run the framework":#run
-## "Get the progress while busy":#run:busy?
-## "Pausing and Resuming":#run:pause_resume
+## "Get the progress while busy":#run_busy?
+## "Pausing and Resuming":#run_pause_resume
 # "Get the report":#report
 # "Reset the framework to be ready for safe re-use":#reset
 # "Optionally shutdown the server completely":#shutdown
@@ -228,7 +228,7 @@ To run the framework:
 server.call( "framework.run" )
 ```
 
-h3(#run:busy?). "Get the progress while busy":#run:busy?
+h3(#run_busy?). "Get the progress while busy":#run_busy?
 
 ```ruby
 while( server.call( "framework.busy?" ) )
@@ -247,7 +247,7 @@ while( server.call( "framework.busy?" ) )
 end
 ```
 
-h3(#run:pause_resume). "Pausing and Resuming":#run:pause_resume
+h3(#run_pause_resume). "Pausing and Resuming":#run_pause_resume
 
 ```ruby
 cnt = 0
