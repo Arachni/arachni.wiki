@@ -35,7 +35,7 @@ The difference between the two types is purely behavioral, technically they are 
 # "Writing Audit Modules":#writing_modules_audit
 # "API References":#writing_modules_api
 
-h3(#writing_modules_structure). "Structure":#writing_modules_structure
+h2(#writing_modules_structure). "Structure":#writing_modules_structure
 
 Let's now look at the structure of a module.
 Pay close attention to the comments.
@@ -173,12 +173,12 @@ end
 
 ```
 
-h3(#writing_modules_example). "Example":#writing_modules_example
+h2(#writing_modules_example). "Example":#writing_modules_example
 
 We'll now go through several examples, each of them building in complexity.
 We'll stick to _audit_ modules for the time being but the same principles apply to _recon_ modules as well.
 
-h4(#writing_modules_examples_basic). "Basic":#writing_modules_examples_basic
+h3(#writing_modules_examples_basic). "Basic":#writing_modules_examples_basic
 
 Save the following to "modules/audit/hello_world.rb".
 ```ruby
@@ -312,7 +312,7 @@ Congratulations, you just wrote your first module!
 
 See? It wasn't as hard as you thought. ;)
 
-h3(#writing_modules_examples_proper). "Properly structured":#writing_modules_examples_proper
+h2(#writing_modules_examples_proper). "Properly structured":#writing_modules_examples_proper
 
 This time we'll take advantage of the proper module structure and use the optional methods you saw in the structure example.
 
@@ -405,13 +405,13 @@ end
 
 ```
 
-h3(#writing_modules_examples_framework).  "Interacting with the Framework":#writing_modules_examples_framework
+h2(#writing_modules_examples_framework).  "Interacting with the Framework":#writing_modules_examples_framework
 
 Now that you have an idea of how things work it's time we dive a bit deeper.
 
 The following examples will show you how to register vulnerabilities and share your data with other modules using the DataStore system.
 
-h4(#writing_modules_examples_framework_vulnerabilities). "Registering vulnerabilities":#writing_modules_examples_framework_vulnerabilities
+h3(#writing_modules_examples_framework_vulnerabilities). "Registering vulnerabilities":#writing_modules_examples_framework_vulnerabilities
 
 First of all, it is highly unlikely that you will ever need to manually register a vulnerability.
 Arachni is smart enough to register vulnerabilities with correct information based on the context of the running module.
@@ -588,7 +588,7 @@ Report it: http://github.com/Zapotek/arachni/issues
 
 You should be looking at something similar.
 
-h4(#writing_modules_examples_framework_datastore). "Using the DataStore":#writing_modules_examples_framework_datastore
+h3(#writing_modules_examples_framework_datastore). "Using the DataStore":#writing_modules_examples_framework_datastore
 
 The following modules demonstrate how to use the DataStore:
 * "ExtractObjects":http://zapotek.github.com/arachni/Arachni/Modules/Recon/ExtractObjects.html
@@ -598,17 +598,17 @@ You can see their code here:
 * "modules/recon/extract_objects.rb":http://github.com/Zapotek/arachni/blob/master/modules/recon/extract_objects.rb
 * "modules/audit/audit_objects.rb":http://github.com/Zapotek/arachni/blob/master/modules/audit/audit_objects.rb
 
-h3(#writing_modules_recon). "Writing Recon Modules":#writing_modules_recon
+h2(#writing_modules_recon). "Writing Recon Modules":#writing_modules_recon
 
 By now you have learned how to create a simple module and run it, but you haven't actually picked up on anything practical yet.
 This chapter will present some practical and easy things you can do with modules.
 
 
-h4(#writing_modules_recon_examples). "Examples":#writing_modules_recon_examples
+h3(#writing_modules_recon_examples). "Examples":#writing_modules_recon_examples
 
 The examples that will follow will show you how to do simple/passive data mining followed by a more complex discovery module.
 
-h5(#writing_modules_recon_examples_email_grabber). "E-Mail Grabber":#writing_modules_recon_examples_email_grabber
+h4(#writing_modules_recon_examples_email_grabber). "E-Mail Grabber":#writing_modules_recon_examples_email_grabber
 
 Say you want to do some data mining, like gathering every e-mail address on a given site -- which sounds like a fairly simple task.
 However, when doing something like that from scratch you'd have to crawl and analyze and take care of HTTP connections and lots more.
@@ -662,7 +662,7 @@ This module won't even interact with the server, it will passively analyze the h
 
 Let's move on to something more complex...
 
-h5(#writing_modules_recon_examples_admin_dir). "Admin directory discovery":#writing_modules_recon_examples_admin_dir
+h4(#writing_modules_recon_examples_admin_dir). "Admin directory discovery":#writing_modules_recon_examples_admin_dir
 
 This module will try to find an 'admin' directory on the remote server while:
 # taking into account custom 404 pages
@@ -859,7 +859,7 @@ Report it: http://github.com/Zapotek/arachni/issues
  [~] Average: 0 requests/second.
 </pre>
 
-h4(#writing_modules_recon_summary). "Summary":#writing_modules_recon_summary
+h3(#writing_modules_recon_summary). "Summary":#writing_modules_recon_summary
 
 The above examples should serve as a good starting point. :)
 However, you are encouraged to dig deeper thus I suggest going through the existing _recon_ modules.
@@ -868,7 +868,7 @@ So go ahead and look through "them":http://zapotek.github.com/arachni/Arachni/Mo
 
 Also, look through the _recon_ modules currently in the "reporitory":http://github.com/Zapotek/arachni/blob/master/modules/recon/.
 
-h3(#writing_modules_audit). "Writing Audit Modules":#writing_modules_audit
+h2(#writing_modules_audit). "Writing Audit Modules":#writing_modules_audit
 
 As I said above, by now you should be able to underatand how things work.
 Thus, I suggest you look into the following, heavily documented, modules:
@@ -879,42 +879,42 @@ Thus, I suggest you look into the following, heavily documented, modules:
 
 _Audit_ modules currently in the reporitory: "http://github.com/Zapotek/arachni/blob/master/modules/audit/":http://github.com/Zapotek/arachni/blob/master/modules/audit/
 
-h3(#writing_modules_api). "API References":#writing_modules_api
+h2(#writing_modules_api). "API References":#writing_modules_api
 
 The following references will help you during development:
 
-h4. "Base class":http://zapotek.github.com/arachni/Arachni/Module/Base.html
+h3. "Base class":http://zapotek.github.com/arachni/Arachni/Module/Base.html
 
 Put simply, whatever the base class sees, your modules sees.
 
-h4. "Options class":http://zapotek.github.com/arachni/Arachni/Options.html
+h3. "Options class":http://zapotek.github.com/arachni/Arachni/Options.html
 
 Holds all runtime options.
 If you intend to override or bypass the module facilities you should always respect the options in this class.
 
-h4. "Vulnerability class":http://zapotek.github.com/arachni/Arachni/Vulnerability.html
+h3. "Vulnerability class":http://zapotek.github.com/arachni/Arachni/Vulnerability.html
 
 Represents a discovered vulnerability.
 
-h4. "Page class":http://zapotek.github.com/arachni/Arachni/Page.html
+h3. "Page class":http://zapotek.github.com/arachni/Arachni/Page.html
 
 Represents the page under audit.
 Each time your module is instantiated it will be passed a Page instance.
 
-h4. "HTTP class":http://zapotek.github.com/arachni/Arachni/Module/HTTP.html
+h3. "HTTP class":http://zapotek.github.com/arachni/Arachni/Module/HTTP.html
 
 Provides the modules with a simple, high-performance and thread-safe HTTP interface.
 
 You will be accessing it using the already initialized "@http":http://zapotek.github.com/arachni/Arachni/Module/Base.html#http-instance_method attribute.
 It’s an instance of the Arachni::Module::HTTP class configured with proxy, authentication, SSL settings etc.
 
-h4. "Output class":http://zapotek.github.com/arachni/Arachni/Module/Output.html
+h3. "Output class":http://zapotek.github.com/arachni/Arachni/Module/Output.html
 
 *Always* use these methods to output messages.
 *Do not* use Ruby's output methods.
 
 These are wrappers of the "UI::Output":http://zapotek.github.com/arachni/Arachni/UI/Output.html class specifically targeted towards modules.
 
-h4. "Utilities module":http://zapotek.github.com/arachni/Arachni/Module/Utilities.html
+h3. "Utilities module":http://zapotek.github.com/arachni/Arachni/Module/Utilities.html
 
 This module is a collection of useful methods you can use during development.
