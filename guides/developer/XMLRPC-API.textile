@@ -14,6 +14,7 @@ To perform an audit the steps are very straight forward:
 # "Get the report":#report
 # "Reset the framework to be ready for safe re-use":#reset
 # "Optionally shutdown the server completely":#shutdown
+# "A minimalistic example":#example
 
 h2. Setting up the test environment
 
@@ -96,6 +97,16 @@ h3(#options_audit_headers). "Audit headers (opts.audit_headers=)":#options_audit
 To audit headers:
 ```ruby
 server.call( "opts.audit_headers=", true )
+```
+
+h3(#options_link_count_limit). "Link count limit (opts.link_count_limit=)":#options_link_count_limit
+
+*Expects*: integer
+*Default*: inf
+
+To limit how many pages will be crawled and audited:
+```ruby
+server.call( "opts.link_count_limit=", 1 )
 ```
 
 h3(#options_exclude_cookies). "Exclude cookies (opts.exclude_cookies=)":#options_exclude_cookies
@@ -296,5 +307,95 @@ h2(#shutdown). "Optionally shutdown the server completely":#shutdown
 To completely shutdown the server:
 ```ruby
 server.call( "service.shutdown" )
+```
+
+h2(#example). "A minimalistic example":#example
+
+```ruby
+require 'xmlrpc/client'
+require 'pp'
+
+# connect to the server
+server = XMLRPC::Client.new2( 'http://localhost:1337' )
+
+# set the url of the targe
+server.call( "opts.url=", "http://demo.testfire.net/" )
+
+# stupid example stuff
+server.call( "opts.exclude=", ["do_not_follow"] )
+
+# stupid example stuff again
+cookie_jar = {
+    'userid'    => 1,
+    'sessionid' => 'fdfdfDDfsdfszdf'
+}
+server.call( "opts.cookie_jar=", cookie_jar )
+
+# stupid example stuff again
+redundant = [
+    {
+        'regexp' => 'follow_me_3_times',
+        'count'  => 3
+    },
+    {
+        'regexp' => 'follow_me_5_times',
+        'count'  => 5
+    },
+]
+server.call( "opts.redundant=", redundant )
+
+# audit only the first page
+server.call( "opts.link_count_limit=", 1 )
+
+server.call( "opts.http_harvest_last=", true )
+server.call( "opts.audit_links=", true )
+server.call( "opts.exclude_cookies=", [ 'sessionid', 'some_auth_cookie' ] )
+server.call( "opts.user_agent=", 'FooBar/0.1' )
+server.call( "modules.load", [ '*' ] )
+
+server.call( "framework.run" )
+
+pause = false
+# if the user hits Ctrl+C trap it
+trap( 'INT' ){ pause = true }
+
+# grab some output while the scan is running
+while( server.call( "framework.busy?" ) )
+
+    server.call( "service.output" ).each {
+        |out|
+        type = out.keys[0]
+        msg  = out.values[0]
+
+        next if msg.empty?
+
+        puts( "#{type}:  #{msg}" )
+    }
+
+    # this means that the user tried to interrupt the scan
+    if( pause )
+
+        puts( 'Pausing...' )
+        server.call( "framework.pause" )
+
+        puts( "Hit enter to continue..." )
+
+        # wait for user input
+        gets
+
+        puts( 'Resuming...' )
+        server.call( "framework.resume" )
+
+        pause = false
+    end
+
+end
+
+# grab the report
+pp server.call( "framework.report" )
+
+# reset to prepare for re-use
+server.call( "service.reset" )
+
 ```
 
