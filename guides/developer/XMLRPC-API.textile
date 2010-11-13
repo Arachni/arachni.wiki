@@ -1,0 +1,300 @@
+
+I assume that you have already looked at the [[XMLRPC server | XMLRPC server]] documentation.
+If you plan on developing in Ruby (or can read Ruby) then you'll find the already implemented XMLRPC client very enlightening.
+
+Since Ruby is my language of preference I will provide examples in it in order to help you better understand the process and give you something that works to experiment with.
+
+To perform an audit the steps are very straight forward:
+# "Connect to the Arachni XMLRPC server":#connect
+# "Set the options you want":#options
+# "Load the modules you want to run":#modules
+# "Run the framework":#run
+## "Get the progress while busy":#run:busy?
+## "Pausing and Resuming":#run:pause_resume
+# "Get the report":#report
+# "Reset the framework to be ready for safe re-use":#reset
+# "Optionally shutdown the server completely":#shutdown
+
+h2. Setting up the test environment
+
+First of all, we'll need to run an Arachni XMLRPC server instance to have something to work and play with.
+<pre>
+zapotek@zonster:~/workspace/arachni$ ruby arachni_xmlrpcd.rb
+Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
+       Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
+                                      <zapotek@segfault.gr>
+               (With the support of the community and the Arachni Team.)
+
+       Website:       http://github.com/Zapotek/arachni
+       Documentation: http://github.com/Zapotek/arachni/wiki
+
+
+[2010-11-13 05:08:15] INFO  WEBrick 1.3.1
+[2010-11-13 05:08:15] INFO  ruby 1.9.2 (2010-08-18) [x86_64-linux]
+[2010-11-13 05:08:15] INFO  WEBrick::HTTPServer#start: pid=30197 port=1337
+</pre>
+
+This is what happens when no options have been set; the default port is set to _1337_.
+
+h2(#connect). "Connect to the Arachni XMLRPC server":#connect
+
+Simple as:
+
+```ruby
+require 'xmlrpc/client'
+
+server = XMLRPC::Client.new2( 'http://localhost:1337' )
+```
+
+h2(#options). "Set the options you want":#options
+
+h3(#options:url). "Setting the URL (opts.url=)":#options:url
+
+*Expects*: string
+*Default*: <n/a>
+
+To set the URL of the site you want to audit:
+```ruby
+server.call( "opts.url=", "http://demo.testfire.net/" )
+```
+
+h3(#options:audit_links). "Audit links (opts.audit_links=)":#options:audit_links
+
+*Expects*: boolean
+*Default*: false
+
+To audit link elements:
+```ruby
+server.call( "opts.audit_links=", true )
+```
+
+h3(#options:audit_forms). "Audit links (opts.audit_forms=)":#options:audit_forms
+
+*Expects*: boolean
+*Default*: false
+
+To audit form elements:
+```ruby
+server.call( "opts.audit_forms=", true )
+```
+
+h3(#options:audit_cookies). "Audit links (opts.audit_cookies=)":#options:audit_cookies
+
+*Expects*: boolean
+*Default*: false
+
+To audit cookies:
+```ruby
+server.call( "opts.audit_cookies=", true )
+```
+
+h3(#options:audit_headers). "Audit links (opts.audit_headers=)":#options:audit_headers
+
+*Expects*: boolean
+*Default*: false
+
+To audit headers:
+```ruby
+server.call( "opts.audit_headers=", true )
+```
+
+h3(#options:exclude_cookies). "Exclude cookies (opts.exclude_cookies=)":#options:exclude_cookies
+
+*Expects*: array of strings
+*Default*: []
+
+To exclude cookies from the audit process:
+```ruby
+server.call( "opts.exclude_cookies=", [ 'sessionid', 'some_auth_cookie' ] )
+```
+
+h3(#options:user_agent). "User agent (opts.user_agent=)":#options:user_agent
+
+*Expects*: string
+*Default*: ==Arachni/<version>==
+
+To set the user agent:
+```ruby
+server.call( "opts.user_agent=", 'FooBar/0.1' )
+```
+
+h3(#options:exclude). "Exclude rules (opts.exclude=)":#options:exclude
+
+*Expects*: array of strings
+*Default*: []
+
+To set an exclude rule:
+```ruby
+server.call( "opts.exclude=", ["do_not_follow"] )
+```
+
+URLs that match any rule (which can contain regexp syntax) in the array will be ignored.
+
+h3(#options:include). "Include rules (opts.include=)":#options:include
+
+*Expects*: array of strings
+*Default*: []
+
+To set an include rule:
+```ruby
+server.call( "opts.include=", ["follow_me_only"] )
+```
+
+Only URLs that match any rule (which can contain regexp syntax) in the array will be followed.
+
+h3(#options:cookie_jar). "Cookie jar (opts.cookie_jar=)":#options:cookie_jar
+
+*Expects*: hash
+*Default*: {}
+
+To set the cookie jar:
+```ruby
+cookie_jar = {
+    'userid'    => 1,
+    'sessionid' => 'fdfdfDDfsdfszdf'
+}
+server.call( "opts.cookie_jar=", cookie_jar )
+```
+
+h3(#options:http_req_limit). "HTTP request limit (opts.http_req_limit=)":#options:http_req_limit
+
+*Expects*: integer
+*Default*: 60
+
+To limit how many concurrent HTTP request are sent:
+```ruby
+server.call( "opts.http_req_limit=", 200 )
+```
+
+*Note*: If your scan seems unresponsive try lowering the limit.
+*Warning*: Given enough bandwidth and a high limit it could cause a DoS.
+           Be careful when setting this option too high, don't kill your server.
+
+
+h3(#options:http_harvest_last). "HTTP harvest last (opts.http_harvest_last=)":#options:http_harvest_last
+
+*Expects*: boolean
+*Default*: false
+
+Tells Arachni to build up the HTTP request queue with audit queries during the crawl for the *whole* site.
+Once the crawl finishes the HTTP requests will be sent and the responses will be harvested.
+```ruby
+server.call( "opts.http_harvest_last=", true )
+```
+
+*Note*: If you are scanning a high-end server and you are using a powerful machine with enough bandwidth *and* you feel dangerous, you can use this flag with an increased _http_req_limit_
+to get maximum performance out of your scan.
+*Warning*: When scanning large websites with hundreds of pages this could eat up all your memory pretty quickly or even cause Arachni to choke up and stop responding.
+Experiment with these options to find what suits you best or -- to be on the safe side -- use the defaults.
+
+
+h3(#options:redundant). "Redundancy rules (opts.redundant=)":#options:redundant
+
+*Expects*: array of hashes
+*Default*: []
+
+```ruby
+redundant = [
+    {
+        'regexp' => 'follow_me_3_times',
+        'count'  => 3
+    },
+    {
+        'regexp' => 'follow_me_5_times',
+        'count'  => 5
+    },
+]
+server.call( "opts.redundant=", redundant )
+```
+
+h2(#modules). "Load the modules you want to run":#modules
+
+*Expects*: array of strings
+*Default*: []
+
+```ruby
+# to load all modules
+# mods = [ '*' ]
+
+mods = [ 'xss', 'path_traversal' ]
+
+server.call( "modules.load", mods )
+```
+
+h2(#run). "Run the framework":#run
+
+To run the framework:
+```ruby
+server.call( "framework.run" )
+```
+
+h3(#run:busy?). "Get the progress while busy":#run:busy?
+
+```ruby
+while( server.call( "framework.busy?" ) )
+
+    server.call( "service.output" ).each {
+        |out|
+        type = out.keys[0]
+        msg  = out.values[0]
+
+        next if msg.empty?
+
+        puts( "#{type}:  #{msg}" )
+    }
+
+    sleep( 0.5 )
+end
+```
+
+h3(#run:pause_resume). "Pausing and Resuming":#run:pause_resume
+
+```ruby
+cnt = 0
+while( server.call( "framework.busy?" ) )
+
+    server.call( "service.output" ).each {
+        |out|
+        type = out.keys[0]
+        msg  = out.values[0]
+
+        next if msg.empty?
+
+        puts( "#{type}:  #{msg}" )
+    }
+
+    if( cnt % 2 == 0 )
+        puts( 'Pausing...' )
+        server.call( "framework.pause" )
+    else
+        puts( 'Resuming...' )
+        server.call( "framework.resume" )
+    end
+
+    sleep( 0.5 )
+    cnt += 1
+end
+```
+
+h2(#report). "Get the report":#report
+
+To grab the results of the audit as a hash:
+```ruby
+server.call( "framework.report" )
+```
+
+h2(#reset). "Reset the framework to be ready for safe re-use":#reset
+
+To prepare the service for reuse:
+```ruby
+server.call( "service.reset" )
+```
+
+
+h2(#shutdown). "Optionally shutdown the server completely":#shutdown
+
+To completely shutdown the server:
+```ruby
+server.call( "service.shutdown" )
+```
+
