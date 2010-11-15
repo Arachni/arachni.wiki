@@ -391,7 +391,7 @@ while( server.call( "framework.busy?" ) )
     if( pause )
 
         puts( 'Pausing...' )
-        server.call( "framework.pause" )
+        server.call( "framework.pause!" )
 
         puts( "Hit enter to continue..." )
 
@@ -399,7 +399,7 @@ while( server.call( "framework.busy?" ) )
         gets
 
         puts( 'Resuming...' )
-        server.call( "framework.resume" )
+        server.call( "framework.resume!" )
 
         pause = false
     end
