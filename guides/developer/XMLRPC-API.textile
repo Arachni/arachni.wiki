@@ -291,10 +291,10 @@ while( server.call( "framework.busy?" ) )
 
     if( cnt % 2 == 0 )
         puts( 'Pausing...' )
-        server.call( "framework.pause" )
+        server.call( "framework.pause!" )
     else
         puts( 'Resuming...' )
-        server.call( "framework.resume" )
+        server.call( "framework.resume!" )
     end
 
     sleep( 0.5 )
