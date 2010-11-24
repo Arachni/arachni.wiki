@@ -1,7 +1,7 @@
 Writing reports is a lot simpler than writing modules.
 They are pure Ruby inside an implemented abstract class without the need to use any API.
 
-Reports reside in the "reports/" directory.
+Reports reside in the "_reports/_":https://github.com/Zapotek/arachni/tree/master/reports/ directory.
 
 # "Structure":#writing_reports_structure
 # "Examples":#writing_reports_examples
