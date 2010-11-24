@@ -18,15 +18,11 @@ module Reports
 
 class MyReport < Arachni::Report::Base
 
-    # register us with the system
-    include Arachni::Report::Registrar
-
     #
-    # @param [AuditStore]  audit_store
-    # @param [Hash]   options    options passed to the report
-    # @param [String]    outfile    where to save the report
+    # @param [AuditStore]  audit_store  the object containing the results of the scan
+    # @param [Hash]        options      options passed to the report
     #
-    def initialize( audit_store, options = nil, outfile = nil )
+    def initialize( audit_store, options )
     end
 
     #
@@ -45,28 +41,24 @@ class MyReport < Arachni::Report::Base
     def self.info
         {
             :name           => 'MyReport',
+            :description    => %q{Example report.},
+            :author         => 'zapotek',
+            :version        => '0.1',
             #
             # you can provide the user with options to allow him to
             # customize the report to his needs.
             #
-            # Arachni doesn't do any checking whatsoever.
-            #
-            :options        => {
-                'headers' =>
-                    ['true/false (Default: true)', 'Include headers in the report?' ],
-                'html_response' =>
-                    [ 'true/false (Default: true)', 'Include the HTML response in the report?' ]
-            },
-            :description    => %q{Example report.},
-            :author         => 'zapotek',
-            :version        => '0.1',
+            :options        => [
+                Arachni::OptString.new( 'outfile', [ false, 'Where to save the report.',
+                    Time.now.to_s + '.extension' ] )
+            ]
         }
     end
 
 end
-end
-end
 
+end
+end
 ```
 
 h2(#writing_reports_examples). "Examples":#writing_reports_examples
@@ -94,6 +86,10 @@ Take a look at the following references to get an idea of what's available to yo
 h3. "Base class":http://zapotek.github.com/arachni/Arachni/Report/Base.html
 
 Every report inherits from this class.
+
+h3. "User options class":http://zapotek.github.com/arachni/Arachni/OptBase.html
+
+Available option objects you can use.
 
 h3. "AuditStore class":http://zapotek.github.com/arachni/Arachni/AuditStore.html
 
