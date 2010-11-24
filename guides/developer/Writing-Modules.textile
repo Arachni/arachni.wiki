@@ -1062,12 +1062,12 @@ h3. "Vulnerability class":http://zapotek.github.com/arachni/Arachni/Vulnerabilit
 
 Represents a discovered vulnerability.
 
-h3. "Page class":http://zapotek.github.com/arachni/Arachni/Page.html
+h3. "Page class":http://zapotek.github.com/arachni/Arachni/Parser/Page.html
 
 Represents the page under audit.
 Each time your module is instantiated it will be passed a Page instance.
 
-h3. "HTTP class":http://zapotek.github.com/arachni/Arachni/Module/HTTP.html
+h3. "HTTP class":http://zapotek.github.com/arachni/Arachni/HTTP.html
 
 Provides the modules with a simple, high-performance and thread-safe HTTP interface.
 
