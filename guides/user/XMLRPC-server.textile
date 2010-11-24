@@ -1,3 +1,5 @@
+h2. Version 0.2.1
+
 The help output of the XMLRPC server if fairly straightforward:
 <pre><code>
 Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]

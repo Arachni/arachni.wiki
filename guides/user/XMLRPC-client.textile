@@ -1,3 +1,5 @@
+h2. Version 0.2.1
+
 The XMLRPC client command line interface is similar to the [[Command line user interface | Command line user interface]].
 
 The differences between the two are:

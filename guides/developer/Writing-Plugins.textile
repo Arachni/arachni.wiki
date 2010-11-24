@@ -1,3 +1,5 @@
+h2. Version 0.2.1
+
 Writing plugins is very straight forward and very similar in structure to writing reports.
 
 Plugins reside in the "_plugins/_":https://github.com/Zapotek/arachni/tree/master/plugins/ directory.

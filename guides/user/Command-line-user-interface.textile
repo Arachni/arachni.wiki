@@ -1,11 +1,10 @@
+h2. Version 0.2.1
 
 There are a lot of options, customizations and tweaks you can use but fear not and don't let yourself be overwhelmed.
 
 This guide will walk you through each and everyone one of them and teach you how to use them in order to make your scans as efficient as possible.
 
 _If you intend to scan big and complex sites it's best that you read through this guide and evaluate all available options._
-
-h2. Version 0.2.1
 
 "Command Line Interface help output":#cli_help_output
 

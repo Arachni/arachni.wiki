@@ -1,3 +1,4 @@
+h2. Version 0.2.1
 
 There is only one thing you need to do when developing a module:
 * Implement an abstract class
