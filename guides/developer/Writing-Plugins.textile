@@ -1,6 +1,6 @@
 Writing plugins is very straight forward and very similar in structure to writing reports.
 
-Reports reside in the "reports/" directory.
+Plugins reside in the "plugins/" directory.
 
 # "Structure":#structure
 # "Examples":#examples
