@@ -9,8 +9,6 @@ In order to use the Arachni Framework you will need the following:
 ** <pre><code>sudo gem install robots</code></pre>
 * Typhoeus
 ** <pre><code>gem install typhoeus</code></pre>
-* Sockify
-** <pre><code>sudo gem install socksify</code></pre>
 * Awesome print
 ** <pre><code>sudo gem install awesome_print</code></pre>
 * Liquid (For HTML reporting)
@@ -19,6 +17,6 @@ In order to use the Arachni Framework you will need the following:
 ** <pre><code>sudo gem install yard</code></pre>
 
 Run the following command to install all dependencies:
-<pre><code>sudo gem install nokogiri robots typhoeus socksify awesome_print liquid yard</code></pre>
+<pre><code>sudo gem install nokogiri robots typhoeus awesome_print liquid yard</code></pre>
 
 In the unlikely case that you are unable to run Arachni, even after installing all dependencies, please submit a bug report: "http://github.com/Zapotek/arachni/issues":http://github.com/Zapotek/arachni/issues
