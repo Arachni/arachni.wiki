@@ -5,7 +5,7 @@ This guide will walk you through each and everyone one of them and teach you how
 
 _If you intend to scan big and complex sites it's best that you read through this guide and evaluate all available options._
 
-h2. "Version 0.2.1"
+h2. Version 0.2.1
 
 "Command Line Interface help output":#cli_help_output
 
@@ -157,12 +157,9 @@ h3(#debug). "Debug mode ==(--debug)==":debug
 *Default*: disabled
 *Multiple invocations?*: no
 
-This is similar to the verbosity flag discussed above so I won't go into details.
 When this flag is enabled the system will output a lot of messages detailing what's happening internally.
 
-Only use it during debugging, unless you want to be flooded by annoying and obscure messages.
-
-You can pipe debugging output to a separate file when running Arachni using:
+If you don't want to be flooded by annoying and obscure messages you can pipe debugging output to a separate file when running Arachni using:
 <pre><code>
 $ ./arachni.rb -pv --mods=xss http://localhost/~zapotek/tests/forms/xss.php --debug 2> debug.log
 </code></pre>
@@ -384,7 +381,7 @@ h3(#exclude). "Exclude ==(--exclude/-e)==":#exclude
 *Default*: disabled
 *Multiple invocations?*: yes
 
-The _==--exclude==_ option expects a regular expression or regular string and excludes URLs matching that expression from the crawling process.
+The _==--exclude==_ option expects a regular expression or plain string and excludes URLs matching that expression from the crawling process.
 
 h4(#exclude_example). "Example":#exclude_example
 
@@ -640,6 +637,7 @@ Exiting...
 
 You can filter module listing like so:
 <pre><code>
+
 $ ./arachni.rb --lsmod=xss --lsmod=path
 Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
@@ -664,6 +662,7 @@ References:
 Targets:
  [~] Generic            all
 Path:   /home/zapotek/workspace/arachni/modules/audit/xss_path.rb
+
 </code></pre>
 
 
@@ -895,10 +894,8 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
  [~] Regular expression: (?-mix:<arachni_xss_955420f4722f1116416100259a0ff352f269f15ba0db23cca38c1428ef2ab42d)
  [~] Matched string:     <arachni_xss_955420f4722f1116416100259a0ff352f269f15ba0db23cca38c1428ef2ab42d
 </code></pre>
-==
 
 Load an AFR file and create an HTML report from it.
-==
 <pre><code>
 $ ./arachni.rb --repload=2010-11-24\ 14\:52\:59\ +0000.afr --report=html
 Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
