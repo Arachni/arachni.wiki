@@ -1053,6 +1053,10 @@ h3. "Base class":http://zapotek.github.com/arachni/Arachni/Module/Base.html
 
 Put simply, whatever the base class sees, your modules sees.
 
+h3. "Auditor class":http://zapotek.github.com/arachni/Arachni/Module/Auditor.html
+
+Provides the modules with auditing and logging methods.
+
 h3. "Options class":http://zapotek.github.com/arachni/Arachni/Options.html
 
 Holds all runtime options.
