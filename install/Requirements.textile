@@ -7,7 +7,7 @@ In order to use the Arachni Framework you will need the following:
 ** <pre><code>sudo gem install nokogiri</code></pre>
 * Robots
 ** <pre><code>sudo gem install robots</code></pre>
-** Typhoeus
+* Typhoeus
 ** <pre><code>gem install typhoeus</code></pre>
 * Sockify
 ** <pre><code>sudo gem install socksify</code></pre>
