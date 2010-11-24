@@ -11,7 +11,7 @@ If that's not enough to get you started there's no need to worry, the next chapt
 
 h2. Component development
 
-Every modular aspect of Arachni is abstracted in the form of _components_.
+Every modular aspect of Arachni is abstracted in the form of _components_ .
 As long as components lie within their root directories (_/modules_ for modules, _/reports_ for reports and _/plugins_ for plugins)
 there is no limitation as to how they can be grouped together.
 
