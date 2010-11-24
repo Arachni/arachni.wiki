@@ -23,19 +23,19 @@ For example, the _Proxy_ plugin which has a filename of _proxy.rb_ holds its hel
 
 Ruby files identified as helpers will not be loaded by the framework.
 
-h3. [[Writing Modules | Writing Modules]]
+h3. [[Modules | Writing Modules]]
 
 Modules are the most important type of component in the framework.
 They assess and log vulnerabilities or other entities of interest during the scanning process.
 
-h3. [[Writing Reports | Writing Reports]]
+h3. [[Reports | Writing Reports]]
 
 Reports are used to export the results of the audit in a desired format or fashion.
 Report components are currently used to generate files (html, txt, xml, etc) however
 there are no restrictions as to their exact behavior; meaning that anyone can develop a report component that
 saves the scan results to a database, transmits them over the wire, etc.
 
-h3. [[Writing Plugins | Writing Reports]]
+h3. [[Plugins | Writing Plugins]]
 
 Unlike the two previous types of components plug-ins are demi-gods.
 Each plug-in is passed the instance of the running framework to do with it what it pleases.
