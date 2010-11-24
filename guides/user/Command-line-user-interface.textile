@@ -726,8 +726,9 @@ Name:           Text report
 Description:    Exports a report as a plain text file.
 Options:
  [~]    outfile - Where to save the report.
- [~]    Type:    string
- [~]    Default: 2010-11-24 14:50:58 +0000.txt
+ [~]    Type:        string
+ [~]    Default:     2010-11-24 15:30:38 +0000.txt
+ [~]    Required?:   false
 
 Author:         zapotek
 Version:        0.1
@@ -739,8 +740,9 @@ Name:           XML report
 Description:    Exports a report as an XML file.
 Options:
  [~]    outfile - Where to save the report.
- [~]    Type:    string
- [~]    Default: 2010-11-24 14:50:58 +0000.xml
+ [~]    Type:        string
+ [~]    Default:     2010-11-24 15:30:38 +0000.xml
+ [~]    Required?:   false
 
 Author:         zapotek
 Version:        0.1
@@ -768,8 +770,9 @@ Name:           Metareport
 Description:    Creates a file to be used with the Arachni MSF plug-in.
 Options:
  [~]    outfile - Where to save the report.
- [~]    Type:    string
- [~]    Default: 2010-11-24 14:50:58 +0000.msf
+ [~]    Type:        string
+ [~]    Default:     2010-11-24 15:30:38 +0000.msf
+ [~]    Required?:   false
 
 Author:         zapotek
 Version:        0.1
@@ -781,12 +784,14 @@ Name:           HTML Report
 Description:    Exports a report as an HTML document.
 Options:
  [~]    tpl - Template to use.
- [~]    Type:    path
- [~]    Default: /home/zapotek/workspace/arachni/reports/html/default.tpl
+ [~]    Type:        path
+ [~]    Default:     /home/zapotek/workspace/arachni/reports/html/default.tpl
+ [~]    Required?:   false
 
  [~]    outfile - Where to save the report.
- [~]    Type:    string
- [~]    Default: 2010-11-24 14:50:58 +0000.html
+ [~]    Type:        string
+ [~]    Default:     2010-11-24 15:30:38 +0000.html
+ [~]    Required?:   false
 
 Author:         zapotek
 Version:        0.1
@@ -798,8 +803,9 @@ Name:           Arachni Framework Report
 Description:    Saves the file in the default Arachni Framework Report (.afr) format.
 Options:
  [~]    outfile - Where to save the report.
- [~]    Type:    string
- [~]    Default: 2010-11-24 14:50:58 +0000.afr
+ [~]    Type:        string
+ [~]    Default:     2010-11-24 15:30:38 +0000.afr
+ [~]    Required?:   false
 
 Author:         zapotek
 Version:        0.1
@@ -995,12 +1001,14 @@ Description:    Gathers data based on user actions and exchanged HTTP
                 responses, thus it can also be used to login to a web application.
 Options:
  [~]    port - Port to bind to.
- [~]    Type:    port
- [~]    Default: 8282
+ [~]    Type:        port
+ [~]    Default:     8282
+ [~]    Required?:   false
 
  [~]    bind_address - IP address to bind to.
- [~]    Type:    address
- [~]    Default: 0.0.0.0
+ [~]    Type:        address
+ [~]    Default:     0.0.0.0
+ [~]    Required?:   false
 
 Author:         Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
 Version:        0.1
@@ -1015,16 +1023,19 @@ Description:    It looks for the login form in the user provided URL,
 
 Options:
  [~]    url - The URL that contains the login form.
- [~]    Type:    url
+ [~]    Type:        url
  [~]    Default:
+ [~]    Required?:   true
 
  [~]    params - Form parameters to submit. ( username=user&password=pass )
- [~]    Type:    string
+ [~]    Type:        string
  [~]    Default:
+ [~]    Required?:   true
 
 Author:         Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
 Version:        0.1
 Path:   /home/zapotek/workspace/arachni/plugins/autologin.rb
+
 </code></pre>
 
 h3(#plugin). "Plugin ==(--plugin)==":#plugin
