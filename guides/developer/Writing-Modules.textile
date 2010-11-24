@@ -1,3 +1,4 @@
+
 There is only one thing you need to do when developing a module:
 * Implement an abstract class
 
@@ -9,7 +10,7 @@ For now we'll go through the basics, keep it very simple and take it one step at
 First of all, I assume that you have a local copy of Arachni, if not checkout the latest copy:
 <pre><code>git clone git://github.com/Zapotek/arachni.git</code></pre>
 
-Modules reside in the _"modules/":http://github.com/Zapotek/arachni/blob/master/modules/_ directory and are split into 2 categories: _"audit":http://github.com/Zapotek/arachni/blob/master/modules/audit/_ and _"recon":http://github.com/Zapotek/arachni/blob/master/modules/recon_ modules.
+Modules reside in the _"modules/":http://github.com/Zapotek/arachni/blob/master/modules/_ directory and are generally split into 2 categories: _"audit":http://github.com/Zapotek/arachni/blob/master/modules/audit/_ and _"recon":http://github.com/Zapotek/arachni/blob/master/modules/recon_ modules.
 
 The difference between the two is that _audit_ modules probe the website via vectors like forms, links, cookies and headers.
 While _recon_ modules look for things without the need to actively interact with the web application.
@@ -19,6 +20,7 @@ For example:
 * A module that looks for common directories, like "admin",  is a _recon_ module because it does not interact with the web application. The same applies for a module that scans the web application's pages for visible e-mail addresses.
 
 The difference between the two types is purely behavioral, technically they are the same and they share the same API.
+Subtypes of these 2 main types can be grouped together in sub-directories.
 
 # "Structure":#writing_modules_structure
 # "Examples":#writing_modules_example
@@ -26,40 +28,22 @@ The difference between the two types is purely behavioral, technically they are 
 ## "Properly structured":#writing_modules_examples_proper
 ## "Interacting with the Framework":#writing_modules_examples_framework
 ### "Registering vulnerabilities":#writing_modules_examples_framework_vulnerabilities
-### "Using the DataStore":#writing_modules_examples_framework_datastore
-# "Writing Recon Modules":#writing_modules_recon
-## "Examples":#writing_modules_recon_examples
-### "E-Mail Grabber":#writing_modules_recon_examples_email_grabber
-### "Admin directory discovery":#writing_modules_recon_examples_admin_dir
-## "Summary":#writing_modules_recon_summary
-# "Writing Audit Modules":#writing_modules_audit
+### "E-Mail Grabber":#writing_modules_examples_email_grabber
+### "Admin directory discovery":#writing_modules_examples_admin_dir
+### "SQL Injection":#writing_modules_examples_sqli
+## "Summary":#writing_modules_summary
 # "API References":#writing_modules_api
 
 h2(#writing_modules_structure). "Structure":#writing_modules_structure
 
 Let's now look at the structure of a module.
-Pay close attention to the comments.
-Especially the comments indicating which methods are required and which are optional.
+Pay close attention to the comments, especially the ones indicating which methods are required and which are optional.
 
 ```ruby
 module Arachni
 module Modules
 
-# for an audit module
-module Audit
-
-# for a recon module
-#module Recon
-
 class ExampleModule < Arachni::Module::Base # *always* extend Arachni::Module::Base
-
-    #
-    # REQUIRED
-    #
-    # Register us with the system.
-    # If you ommit this the system won't be able to see you.
-    #
-    include Arachni::Module::Registrar
 
     #
     # REQUIRED
@@ -112,7 +96,7 @@ class ExampleModule < Arachni::Module::Base # *always* extend Arachni::Module::B
             #
             # Arachni needs to know what elements the module plans to audit
             # before invoking it. If a page doesn't have any of those elements
-            # there's no point putting the module in the thread queue.
+            # there's no point putting in initializing the module.
             #
             # If you want the module to run no-matter what leave the array
             # empty or don't define it at all.
@@ -151,23 +135,8 @@ class ExampleModule < Arachni::Module::Base # *always* extend Arachni::Module::B
         }
     end
 
-    #
-    # OPTIONAL
-    #
-    # In case you depend on other modules you can return an array
-    # of their names (not their class names, the module names as they
-    # appear by the "-l" CLI argument) and they will be loaded for you.
-    #
-    # This is also great for creating audit/discovery/whatever profiles.
-    #
-    def self.deps
-        # example:
-        # ['eval', 'sqli']
-        []
-    end
+end
 
-end
-end
 end
 end
 
@@ -176,20 +145,15 @@ end
 h2(#writing_modules_example). "Example":#writing_modules_example
 
 We'll now go through several examples, each of them building in complexity.
-We'll stick to _audit_ modules for the time being but the same principles apply to _recon_ modules as well.
 
 h3(#writing_modules_examples_basic). "Basic":#writing_modules_examples_basic
 
-Save the following to "modules/audit/hello_world.rb".
+Save the following to "modules/hello_world.rb".
 ```ruby
 module Arachni
 module Modules
-module Audit
-
 
 class HelloWorld < Arachni::Module::Base
-
-    include Arachni::Module::Registrar
 
     def initialize( page )
     end
@@ -227,7 +191,7 @@ class HelloWorld < Arachni::Module::Base
     end
 
 end
-end
+
 end
 end
 ```
@@ -238,13 +202,19 @@ Confirm that Arachni can see it with:
 You should see the following somewhere in the output:
 
 <pre>
-Arachni - Web Application Security Scanner Framework v0.2 [0.1.4] initiated.
-       Authors: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
-                                           <tasos.laskos@gmail.com>
-                With the support of the community and the Arachni Team
+Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
+       Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
+                                      <zapotek@segfault.gr>
+               (With the support of the community and the Arachni Team.)
 
        Website:       http://github.com/Zapotek/arachni
        Documentation: http://github.com/Zapotek/arachni/wiki
+
+
+ [~] No modules were specified.
+ [~]  -> Will run all mods.
+ [~] No audit options were specified.
+ [~]  -> Will audit links, forms and cookies.
 
 
  [~] Available modules:
@@ -253,14 +223,13 @@ Arachni - Web Application Security Scanner Framework v0.2 [0.1.4] initiated.
 --------------------
 Name:           HelloWorld
 Description:    Hello world module.
-Dependencies:
 Author:         zapotek
 Version:        0.1
 References:
  [~] My reference               http://test.com
 Targets:
  [~] PHP                all
-Path:   /home/zapotek/workspace/arachni/modules/audit/hello_world.rb
+Path:   /home/zapotek/workspace/arachni/modules/hello_world.rb
 </pre>
 
 
@@ -269,40 +238,74 @@ If you don't, make sure you followed the instructions correctly.
 Now let's run it:
 
 <pre><code>
-$ ./arachni.rb -g --mods=hello_world http://google.com
-Arachni - Web Application Security Scanner Framework v0.2 [0.1.4] initiated.
-       Authors: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
-                                           <tasos.laskos@gmail.com>
-                With the support of the community and the Arachni Team
+$ ./arachni.rb -m hello_world http://localhost
+Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
+       Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
+                                      <zapotek@segfault.gr>
+               (With the support of the community and the Arachni Team.)
 
        Website:       http://github.com/Zapotek/arachni
        Documentation: http://github.com/Zapotek/arachni/wiki
 
 
+ [~] No audit options were specified.
+ [~]  -> Will audit links, forms and cookies.
  [*] Initing...
 
-
-
- [*] [HTTP: 301] http://google.com/
- [*] Arachni::Modules::Audit::HelloWorld
+ [*] [HTTP: 200] http://localhost/
  [*] HelloWorld: -----
  [*] HelloWorld: Hello World!
  [*] HelloWorld: -----
  [*] Harvesting HTTP responses...
  [~] Depending on server responsiveness and network conditions this may take a while.
 
- [~] Sent and analyzed 0 requests in 00:00:00 ( 0.135024821 seconds ).
- [~] Average: 0 requests/second.
+================================================================================
 
+ [+] Web Application Security Report - Arachni Framework
+
+ [~] Report generated on: 2010-11-24 20:11:19 +0000
+ [~] Report false positives: http://github.com/Zapotek/arachni/issues
+
+ [+] System settings:
+ [~] ---------------
+ [~] Version:  0.2.1
+ [~] Revision: 0.2
+ [~] Audit started on:  Wed Nov 24 20:11:19 2010
+ [~] Audit finished on: Wed Nov 24 20:11:19 2010
+ [~] Runtime: 00:00:00
+
+ [~] URL: http://localhost/
+ [~] User agent: Arachni/0.2.1
+
+ [*] Audited elements:
+ [~] * Links
+ [~] * Forms
+ [~] * Cookies
+
+ [*] Modules: hello_world
+
+ [*] Filters:
+ [~]   Exclude:
+ [~]   Include:
+ [~]     (?-mix:.*)
+ [~]   Redundant:
+
+ [*] Cookies:
+
+ [~] ===========================
 
  [+] 0 vulnerabilities were detected.
 
 
- [*] Dumping audit results in 'google.com-2010-09-25 14:03:53 +0100.afr'.
+
+ [*] Dumping audit results in '2010-11-24 20:11:19 +0000.afr'.
  [*] Done!
 
- [~] Sent and analyzed 0 requests in 00:00:00 ( 0.135024821 seconds ).
+ [~] Sent 0 requests.
+ [~] Received and analyzed 0 responses.
+ [~] In 00:00:00
  [~] Average: 0 requests/second.
+
 </code></pre>
 
 
@@ -317,29 +320,26 @@ h2(#writing_modules_examples_proper). "Properly structured":#writing_modules_exa
 This time we'll take advantage of the proper module structure and use the optional methods you saw in the structure example.
 
 Of course for a module as simple as this following the proper structure is overkill but it'll give you a good example.
-If you are going to be writting complex modules in the future you *should* get into the habit of doing it properly.
+If you are going to be writing complex modules in the future you *should* get into the habit of doing it properly.
 (And ideally use Yardoc comments to document them.)
 
 ```ruby
 module Arachni
 module Modules
-module Audit
 
 #
 # Hello world audit module.
 #
 # It outputs the string "Hello World!".
 #
-# @author: Anastasios "Zapotek" Laskos
+# @author: Tasos "Zapotek" Laskos
 #                                      <tasos.laskos@gmail.com>
 #                                      <zapotek@segfault.gr>
 # @version: 0.2
 #
-# @see http://github.com/Zapotek/arachni/wiki/Developer-guide
+# @see https://github.com/Zapotek/arachni/wiki/Writing-Modules
 #
 class HelloWorld < Arachni::Module::Base
-
-    include Arachni::Module::Registrar
 
     #
     # Initialize our module's attibutes
@@ -399,10 +399,9 @@ class HelloWorld < Arachni::Module::Base
     end
 
 end
-end
-end
-end
 
+end
+end
 ```
 
 h2(#writing_modules_examples_framework).  "Interacting with the Framework":#writing_modules_examples_framework
@@ -417,28 +416,28 @@ First of all, it is highly unlikely that you will ever need to manually register
 Arachni is smart enough to register vulnerabilities with correct information based on the context of the running module.
 With that being said, there's no harm in taking a look at how things work.
 
+However, it is impossible to anticipate every possible situation where a module would need to log a vulnerability/result.
+Thus, it is a good idea to gain some familiarity with the process of manual logging.
+
 Before examining the following code take a look at the documentation of the "Vulnerability":http://zapotek.github.com/arachni/Arachni/Vulnerability.html class.
 
 ```ruby
 module Arachni
 module Modules
-module Audit
 
 #
 # Hello world audit module.
 #
-# It outputs the string "Hello World!".
+# It logs the string "Hello World!".
 #
-# @author: Anastasios "Zapotek" Laskos
+# @author: Tasos "Zapotek" Laskos
 #                                      <tasos.laskos@gmail.com>
 #                                      <zapotek@segfault.gr>
 # @version: 0.3
 #
-# @see http://github.com/Zapotek/arachni/wiki/Developer-guide
+# @see https://github.com/Zapotek/arachni/wiki/Writing-Modules
 #
 class HelloWorld < Arachni::Module::Base
-
-    include Arachni::Module::Registrar
 
     #
     # Initialize our module's attibutes
@@ -474,17 +473,17 @@ class HelloWorld < Arachni::Module::Base
         # Instantiate a new Vulnerability class and
         # append it to the results array
         @__results << Vulnerability.new( {
-            'var'          => 'n/a',
-            'url'          => @page.url,
-            'injected'     => 'n/a',
-            'id'           => 'n/a',
-            'regexp'       => 'n/a',
-            'regexp_match' => 'n/a',
-            'elem'         => Vulnerability::Element::LINK,
-            'response'     => @page.html,
-            'headers'      => {
-                'request'    => 'n/a',
-                'response'   => 'n/a',
+            :var          => 'n/a',
+            :url          => @page.url,
+            :injected     => 'n/a',
+            :id           => 'n/a',
+            :regexp       => 'n/a',
+            :regexp_match => 'Hello World!',
+            :elem         => Vulnerability::Element::LINK,
+            :response     => @page.html,
+            :headers      => {
+                :request    => 'n/a',
+                :response   => 'n/a',
             }
         }.merge( self.class.info ) )
 
@@ -515,100 +514,107 @@ class HelloWorld < Arachni::Module::Base
     end
 
 end
-end
-end
-end
 
+end
+end
 ```
 
 Now run it:
 <pre>
-Arachni - Web Application Security Scanner Framework v0.2 [0.1.4] initiated.
-       Authors: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
-                                           <tasos.laskos@gmail.com>
-                With the support of the community and the Arachni Team
+$ ./arachni.rb -m hello_world http://localhost
+Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
+       Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
+                                      <zapotek@segfault.gr>
+               (With the support of the community and the Arachni Team.)
 
        Website:       http://github.com/Zapotek/arachni
        Documentation: http://github.com/Zapotek/arachni/wiki
 
 
+ [~] No audit options were specified.
+ [~]  -> Will audit links, forms and cookies.
  [*] Initing...
 
-
-
- [*] [HTTP: 301] http://google.com/
- [*] Arachni::Modules::Audit::HelloWorld
+ [*] [HTTP: 200] http://localhost/
  [+] HelloWorld: Found a vulnerability.
  [*] Harvesting HTTP responses...
  [~] Depending on server responsiveness and network conditions this may take a while.
 
- [~] Sent and analyzed 0 requests in 00:00:05 ( 5.112342021 seconds ).
- [~] Average: 0 requests/second.
+================================================================================
 
+ [+] Web Application Security Report - Arachni Framework
+
+ [~] Report generated on: 2010-11-24 20:26:59 +0000
+ [~] Report false positives: http://github.com/Zapotek/arachni/issues
+
+ [+] System settings:
+ [~] ---------------
+ [~] Version:  0.2.1
+ [~] Revision: 0.2
+ [~] Audit started on:  Wed Nov 24 20:26:59 2010
+ [~] Audit finished on: Wed Nov 24 20:26:59 2010
+ [~] Runtime: 00:00:00
+
+ [~] URL: http://localhost/
+ [~] User agent: Arachni/0.2.1
+
+ [*] Audited elements:
+ [~] * Links
+ [~] * Forms
+ [~] * Cookies
+
+ [*] Modules: hello_world
+
+ [*] Filters:
+ [~]   Exclude:
+ [~]   Include:
+ [~]     (?-mix:.*)
+ [~]   Redundant:
+
+ [*] Cookies:
+
+ [~] ===========================
 
  [+] 1 vulnerabilities were detected.
 
  [+] Example vulnerability
- [~] **************
- [~] Var: n/a
- [~] Url: http://google.com/
- [~] Elem: link
- [~] Description: Vulnerability description.
+ [~] ~~~~~~~~~~~~~~~~~~~~
+ [~] Severity: Informational
+ [~] URL:      http://localhost/
+ [~] Elements: link
+ [~] Variable: n/a
+ [~] Description:
+ [~] Vulnerability description.
+
+ [~] CWE: http://cwe.mitre.org/data/definitions/0.html
+
+ [~] Requires manual verification?: false
 
  [~] References:
- [~]    Arachni Wiki:           http://github.com/Zapotek/arachni/wiki/Developer-guide
+ [~]   Arachni Wiki - http://github.com/Zapotek/arachni/wiki/Developer-guide
 
- [~] CWE: 0 <http://cwe.mitre.org/data/definitions/0.html>
- [~] Severity: Informational
- [~] Cvssv2: 0
- [~] Module name: HelloWorld
-
- [~] Variations
- [~] #1
- [~]    url: http://google.com/
- [~]    injected: n/a
- [~]    id: n/a
- [~]    regexp: n/a
- [~]    regexp_match: n/a
+ [*] Variations
+ [~] ----------
+ [~] Variation 1:
+ [~] URL: http://localhost/
+ [~] ID:  n/a
+ [~] Injected value:     n/a
+ [~] Regular expression: n/a
+ [~] Matched string:     Hello World!
 
 
------
-Found a false positive?
-Report it: http://github.com/Zapotek/arachni/issues
------
-
-
-
- [*] Dumping audit results in 'google.com-2010-09-25 14:07:50 +0100.afr'.
+ [*] Dumping audit results in '2010-11-24 20:26:59 +0000.afr'.
  [*] Done!
 
- [~] Sent and analyzed 0 requests in 00:00:05 ( 5.112342021 seconds ).
+ [~] Sent 0 requests.
+ [~] Received and analyzed 0 responses.
+ [~] In 00:00:00
  [~] Average: 0 requests/second.
 </pre>
 
 You should be looking at something similar.
 
-h3(#writing_modules_examples_framework_datastore). "Using the DataStore":#writing_modules_examples_framework_datastore
-
-The following modules demonstrate how to use the DataStore:
-* "ExtractObjects":http://zapotek.github.com/arachni/Arachni/Modules/Recon/ExtractObjects.html
-* "AuditObjects":http://zapotek.github.com/arachni/Arachni/Modules/Audit/AuditObjects.html
-
-You can see their code here:
-* "modules/recon/extract_objects.rb":http://github.com/Zapotek/arachni/blob/master/modules/recon/extract_objects.rb
-* "modules/audit/audit_objects.rb":http://github.com/Zapotek/arachni/blob/master/modules/audit/audit_objects.rb
-
-h2(#writing_modules_recon). "Writing Recon Modules":#writing_modules_recon
-
-By now you have learned how to create a simple module and run it, but you haven't actually picked up on anything practical yet.
-This chapter will present some practical and easy things you can do with modules.
-
-
-h3(#writing_modules_recon_examples). "Examples":#writing_modules_recon_examples
-
-The examples that will follow will show you how to do simple/passive data mining followed by a more complex discovery module.
-
-h4(#writing_modules_recon_examples_email_grabber). "E-Mail Grabber":#writing_modules_recon_examples_email_grabber
+h3(#writing_modules_examples_email_grabber). "E-Mail Grabber":#writing_modules_examples_email_grabber
 
 Say you want to do some data mining, like gathering every e-mail address on a given site -- which sounds like a fairly simple task.
 However, when doing something like that from scratch you'd have to crawl and analyze and take care of HTTP connections and lots more.
@@ -619,50 +625,59 @@ Let's see if I'm right. ;)
 ```ruby
 module Arachni
 module Modules
-module Recon
 
 class EmailGrabber < Arachni::Module::Base
-
-    include Arachni::Module::Registrar
 
     def initialize( page )
         @page = page
     end
 
     def run( )
-        emails = @page.html.scan( /\b[A-Z0-9._%-]+@[A-Z0-9.-]+\.[A-Z]{2,4}\b/ixm )
+        match_and_log( /\b[A-Z0-9._%-]+@[A-Z0-9.-]+\.[A-Z]{2,4}\b/ixm )
     end
 
     def self.info
         {
             :name           => 'E-mail Grabber',
-            :description    => %q{Extracts all e-mail addresses from a website.},
+            :description    => %q{Extracts all e-mail addresses from webpages.},
             :author         => 'zapotek',
             :version        => '0.1',
             :targets        => { 'Generic' => 'all' },
+            :vulnerability   => {
+                :name        => %q{E-mail address disclosure.},
+                :description => %q{An e-mail address is disclosured in the body of the web page},
+                :cwe         => '200',
+                :severity    => Vulnerability::Severity::INFORMATIONAL,
+                :cvssv2      => '0',
+                :remedy_guidance    => %q{Remove e-mail addresses from the body of the web pages.},
+                :remedy_code => '',
+            }
+
         }
     end
 
 end
-end
+
 end
 end
 ```
 
-What do you know...I was right, 30 lines exactly (no this wasn't planned).
-All you need to do in order to take advantage of the power of Arachni and rapidly achieve your goal is to write 30 lines.
+I was a bit off..it took 37 lines.
+All you need to do in order to take advantage of the power of Arachni and rapidly achieve your goal is to write 37 lines.
 
 Well...one line actually, this one:
 ```ruby
-emails = @page.html.scan( /\b[A-Z0-9._%-]+@[A-Z0-9.-]+\.[A-Z]{2,4}\b/ixm )
+match_and_log( /\b[A-Z0-9._%-]+@[A-Z0-9.-]+\.[A-Z]{2,4}\b/ixm )
 ```
 The rest is just copy/pasted common module structure.
 
 This module won't even interact with the server, it will passively analyze the html code of the crawled pages.
 
+For similar examples take a look in the _grep recon_ modules under "_/modules/recon/grep/_":https://github.com/Zapotek/arachni/tree/master/modules/recon/grep/.
+
 Let's move on to something more complex...
 
-h4(#writing_modules_recon_examples_admin_dir). "Admin directory discovery":#writing_modules_recon_examples_admin_dir
+h3(#writing_modules_examples_admin_dir). "Admin directory discovery":#writing_modules_examples_admin_dir
 
 This module will try to find an 'admin' directory on the remote server while:
 # taking into account custom 404 pages
@@ -677,11 +692,11 @@ Let's get to it then.
 ```ruby
 module Arachni
 module Modules
-module Recon
 
 class AdminDirectories < Arachni::Module::Base
 
-    include Arachni::Module::Registrar
+    # we need the get_path() method
+    include Arachni::Module::Utilities
 
     def initialize( page )
         super( page )
@@ -696,7 +711,7 @@ class AdminDirectories < Arachni::Module::Base
         print_status( "Scanning..." )
 
         # get the path of the url with full protocol info but without the filename
-        path = Module::Utilities.get_path( @page.url )
+        path = get_path( @page.url )
 
         dirname = 'admin'
         url  = path + dirname + '/'
@@ -748,9 +763,8 @@ class AdminDirectories < Arachni::Module::Base
     # Adds a vulnerability to the @results array<br/>
     # and outputs an "OK" message with the dirname and its url.
     #
-    # @param  [Net::HTTPResponse]  res   the HTTP response
-    # @param  [String]  dirname   the discovered dirname
-    # @param  [String]  url   the url of the discovered file
+    # @param  [Net::HTTPResponse]  res       the HTTP response
+    # @param  [String]             dirname   the discovered dirname
     #
     def __log_results( res, dirname )
 
@@ -761,17 +775,17 @@ class AdminDirectories < Arachni::Module::Base
         url = res.effective_url
         # append the result to the results array
         @results << Vulnerability.new( {
-            'var'          => 'n/a',
-            'url'          => url,
-            'injected'     => dirname,
-            'id'           => dirname,
-            'regexp'       => 'n/a',
-            'regexp_match' => 'n/a',
-            'elem'         => Vulnerability::Element::LINK,
-            'response'     => res.body,
-            'headers'      => {
-                'request'    => res.request.headers,
-                'response'   => res.headers,
+            :var          => 'n/a',
+            :url          => url,
+            :injected     => dirname,
+            :id           => dirname,
+            :regexp       => 'n/a',
+            :regexp_match => 'n/a',
+            :elem         => Vulnerability::Element::LINK,
+            :response     => res.body,
+            :headers      => {
+                :request    => res.request.headers,
+                :response   => res.headers,
             }
         }.merge( self.class.info ) )
 
@@ -784,7 +798,7 @@ class AdminDirectories < Arachni::Module::Base
     end
 
 end
-end
+
 end
 end
 ```
@@ -793,91 +807,243 @@ This is a bigger module of course but it gives a good idea of several aspects.
 
 And here's a test run:
 <pre>
-$ ./arachni.rb -g --mods=admin_directory http://segfault.gr --link-count=1
-Arachni - Web Application Security Scanner Framework v0.2 [0.1.4] initiated.
-       Authors: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
-                                           <tasos.laskos@gmail.com>
-                With the support of the community and the Arachni Team
+$ ./arachni.rb -m admin_directories http://segfault.gr --link-count=1
+Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
+       Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
+                                      <zapotek@segfault.gr>
+               (With the support of the community and the Arachni Team.)
 
        Website:       http://github.com/Zapotek/arachni
        Documentation: http://github.com/Zapotek/arachni/wiki
 
 
+ [~] No audit options were specified.
+ [~]  -> Will audit links, forms and cookies.
  [*] Initing...
 
-
-
- [*] [HTTP: 302] http://segfault.gr/
- [*] Arachni::Modules::Recon::AdminDirectories
+ [*] [HTTP: 200] http://segfault.gr/
  [*] AdminDirectories: Scanning...
  [*] AdminDirectories: Checking for http://segfault.gr/admin/
  [*] Harvesting HTTP responses...
  [~] Depending on server responsiveness and network conditions this may take a while.
- [*] AdminDirectories: Analyzing http://segfault.gr/admin/?__arachni__=
- [+] AdminDirectories: Found admin at http://segfault.gr/admin/?__arachni__=
+ [*] AdminDirectories: Analyzing http://segfault.gr/admin/?12d95cdb60f52f8fa4945ba7d7efa85621cbf9aa8f09bb01dc01f922206d2a5b=
+ [+] AdminDirectories: Found admin at http://segfault.gr/admin/?12d95cdb60f52f8fa4945ba7d7efa85621cbf9aa8f09bb01dc01f922206d2a5b=
 
- [~] Sent and analyzed 1 requests in 00:00:02 ( 2.91823998 seconds ).
- [~] Average: 0 requests/second.
+================================================================================
 
+ [+] Web Application Security Report - Arachni Framework
+
+ [~] Report generated on: 2010-11-24 20:47:27 +0000
+ [~] Report false positives: http://github.com/Zapotek/arachni/issues
+
+ [+] System settings:
+ [~] ---------------
+ [~] Version:  0.2.1
+ [~] Revision: 0.2
+ [~] Audit started on:  Wed Nov 24 20:47:23 2010
+ [~] Audit finished on: Wed Nov 24 20:47:27 2010
+ [~] Runtime: 00:00:04
+
+ [~] URL: http://segfault.gr/
+ [~] User agent: Arachni/0.2.1
+
+ [*] Audited elements:
+ [~] * Links
+ [~] * Forms
+ [~] * Cookies
+
+ [*] Modules: admin_directories
+
+ [*] Filters:
+ [~]   Exclude:
+ [~]   Include:
+ [~]     (?-mix:.*)
+ [~]   Redundant:
+
+ [*] Cookies:
+
+ [~] ===========================
 
  [+] 1 vulnerabilities were detected.
 
  [+] An admin directory exists on the server.
- [~] **************
- [~] Var: n/a
- [~] Url: http://segfault.gr/admin/
- [~] Elem: link
+ [~] ~~~~~~~~~~~~~~~~~~~~
+ [~] Severity: Medium
+ [~] URL:      http://segfault.gr/admin/
+ [~] Elements: link
+ [~] Variable: n/a
  [~] Description:
+ [~]
+
+ [~] CWE: http://cwe.mitre.org/data/definitions/538.html
+
+ [~] Requires manual verification?: false
 
  [~] References:
 
- [~] CWE: 538 <http://cwe.mitre.org/data/definitions/538.html>
- [~] Severity: Medium
- [~] Cvssv2:
- [~] Module name: AdminDirectories
-
- [~] Variations
- [~] #1
- [~]    url: http://segfault.gr/admin/?__arachni__=
- [~]    injected: admin
- [~]    id: admin
- [~]    regexp: n/a
- [~]    regexp_match: n/a
-
-
------
-Found a false positive?
-Report it: http://github.com/Zapotek/arachni/issues
------
+ [*] Variations
+ [~] ----------
+ [~] Variation 1:
+ [~] URL: http://segfault.gr/admin/?12d95cdb60f52f8fa4945ba7d7efa85621cbf9aa8f09bb01dc01f922206d2a5b=
+ [~] ID:  admin
+ [~] Injected value:     admin
+ [~] Regular expression: n/a
+ [~] Matched string:     n/a
 
 
 
- [*] Dumping audit results in 'segfault.gr-2010-09-25 19:37:55 +0100.afr'.
+
+ [*] Dumping audit results in '2010-11-24 20:47:27 +0000.afr'.
  [*] Done!
 
- [~] Sent and analyzed 1 requests in 00:00:02 ( 2.91823998 seconds ).
+ [~] Sent 1 requests.
+ [~] Received and analyzed 1 responses.
+ [~] In 00:00:04
  [~] Average: 0 requests/second.
+
 </pre>
 
-h3(#writing_modules_recon_summary). "Summary":#writing_modules_recon_summary
+h3(#writing_modules_examples_sqli). "SQL Injection":#writing_modules_examples_sqli
 
-The above examples should serve as a good starting point. :)
-However, you are encouraged to dig deeper thus I suggest going through the existing _recon_ modules.
+We'll now take a look at an SQL injection module.
 
-So go ahead and look through "them":http://zapotek.github.com/arachni/Arachni/Modules/Recon.html in the Arachni Framework documentation.
+This one will cover many aspects of the module API including auditing links, forms, cookies and headers,
+loading a list of regular expressions from a helper file and matching these regexps against the server responses.
 
-Also, look through the _recon_ modules currently in the "reporitory":http://github.com/Zapotek/arachni/blob/master/modules/recon/.
+All of the above will happen, pretty much, automagically.
 
-h2(#writing_modules_audit). "Writing Audit Modules":#writing_modules_audit
+```ruby
+=begin
+                  Arachni
+  Copyright (c) 2010 Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
 
-As I said above, by now you should be able to underatand how things work.
-Thus, I suggest you look into the following, heavily documented, modules:
-* "SimpleRFI":http://zapotek.github.com/arachni/Arachni/Modules/Audit/SimpleRFI.html
-* "ResponseSplitting":http://zapotek.github.com/arachni/Arachni/Modules/Audit/ResponseSplitting.html
-* "SQLInjection":http://zapotek.github.com/arachni/Arachni/Modules/Audit/SQLInjection.html
-* "XSS":http://zapotek.github.com/arachni/Arachni/Modules/Audit/XSS.html
+  This is free software; you can copy and distribute and modify
+  this program under the term of the GPL v2.0 License
+  (See LICENSE file for details)
 
-_Audit_ modules currently in the reporitory: "http://github.com/Zapotek/arachni/blob/master/modules/audit/":http://github.com/Zapotek/arachni/blob/master/modules/audit/
+=end
+
+module Arachni
+
+module Modules
+
+#
+# SQL Injection audit module.<br/>
+# It audits links, forms and cookies.
+#
+#
+# @author: Tasos "Zapotek" Laskos
+#                                      <tasos.laskos@gmail.com>
+#                                      <zapotek@segfault.gr>
+# @version: 0.1.4
+#
+# @see http://cwe.mitre.org/data/definitions/89.html
+# @see http://unixwiz.net/techtips/sql-injection.html
+# @see http://en.wikipedia.org/wiki/SQL_injection
+# @see http://www.securiteam.com/securityreviews/5DP0N1P76E.html
+# @see http://www.owasp.org/index.php/SQL_Injection
+#
+class SQLInjection < Arachni::Module::Base
+
+    include Arachni::Module::Utilities
+
+    def initialize( page )
+        super( page )
+    end
+
+    def prepare( )
+
+        #
+        # it's better to save big arrays to a file
+        # a big array is ugly, messy and can't be updated as easily
+        #
+        # but don't open the file yourself, use get_data_file( filename )
+        # with a block and read each line
+        #
+        # keep your files under modules/<modtype>/<modname>/
+        #
+
+        #
+        # we make this a class variable and populate it only once
+        # per framework run to reduce file IO
+        #
+        @@__regexps ||= []
+
+        if @@__regexps.empty?
+            read_file( 'regexp_ids.txt' ) { |regexp| @@__regexps << regexp }
+        end
+
+        # prepare the string that will hopefully cause the webapp
+        # to output SQL error messages
+        @__injection_str = '\'--;`'
+
+        #
+        # the options to pass to audit()
+        #
+        @__opts = {
+            # append the injection strings to a default value
+            :format => [ Format::APPEND ],
+            # array of regexps to match
+            :regexp => @@__regexps
+        }
+
+    end
+
+    def run( )
+        # send the bad characters in @__injection_str to the web application
+        # via the elements in self.info()'s ':elements' hash,
+        # automatically match the regexps and log the results
+        audit( @__injection_str, @__opts )
+    end
+
+
+    def self.info
+        {
+            :name           => 'SQLInjection',
+            :description    => %q{SQL injection recon module},
+            :elements       => [
+                Vulnerability::Element::FORM,
+                Vulnerability::Element::LINK,
+                Vulnerability::Element::COOKIE,
+                Vulnerability::Element::HEADER
+            ],
+            :author         => 'zapotek',
+            :version        => '0.1.4',
+            :references     => {
+                'UnixWiz'    => 'http://unixwiz.net/techtips/sql-injection.html',
+                'Wikipedia'  => 'http://en.wikipedia.org/wiki/SQL_injection',
+                'SecuriTeam' => 'http://www.securiteam.com/securityreviews/5DP0N1P76E.html',
+                'OWASP'      => 'http://www.owasp.org/index.php/SQL_Injection'
+            },
+            :targets        => { 'Generic' => 'all' },
+            :vulnerability   => {
+                :name        => %q{SQL Injection},
+                :description => %q{SQL code can be injected into the web application.},
+                :cwe         => '89',
+                :severity    => Vulnerability::Severity::HIGH,
+                :cvssv2       => '9.0',
+                :remedy_guidance    => '',
+                :remedy_code => '',
+                :metasploitable => 'unix/webapp/arachni_sqlmap'
+            }
+
+        }
+    end
+
+end
+end
+end
+```
+
+h3(#writing_modules_summary). "Summary":#writing_modules_summary
+
+The above_ examples should serve as a good starting point. :)
+However, you are encouraged to dig deeper thus I suggest going through the existing modules and API documentation.
+
+So go ahead and look through "them":http://zapotek.github.com/arachni/Arachni/Modules.html in the Arachni Framework documentation.
+
+Also, look through the modules currently in the "repository":http://github.com/Zapotek/arachni/blob/master/modules/.
+
 
 h2(#writing_modules_api). "API References":#writing_modules_api
 
