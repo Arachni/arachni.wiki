@@ -1,9 +1,11 @@
+
 There are a lot of options, customizations and tweaks you can use but fear not and don't let yourself be overwhelmed.
 
 This guide will walk you through each and everyone one of them and teach you how to use them in order to make your scans as efficient as possible.
 
 _If you intend to scan big and complex sites it's best that you read through this guide and evaluate all available options._
 
+h2. "Version 0.2.1"
 
 "Command Line Interface help output":#cli_help_output
 
@@ -46,16 +48,18 @@ _If you intend to scan big and complex sites it's best that you read through thi
 ##* "Example":#lsmod_example
 ## "Modules ==(--mods/-m)==":#mods
 ##* "Example":#mods_example
-## "Modules run last ==(--mods-run-last)==":#mods-run-last
 # "Reports":#reports
 ## "List reports ==(--lsrep)==":#lsrep
 ##* "Example":#lsrep_example
-## "Save a report ==(--repsave)==":#repsave
-##* "Example":#repsave_example
 ## "Load a report ==(--repload)==":#repload
 ##* "Example":#repload_example
-## "Report options ==(--repopts)==":#repopts
 ## "Report ==(--report)==":#report
+##* "Example":#report_example
+# "Plugins":#plugins
+## "List plugins ==(--lsplug)==":#lsplug
+##* "Example":#lsplug_example
+## "Load a plugin ==(--plugin)==":#plugin
+##* "Example":#plugin_example
 # "Proxy":#proxy
 ## "Proxy server ==(--proxy)==":#proxy_server
 ## "Proxy authentication ==(--proxy-auth)==":#proxy-auth
@@ -87,39 +91,30 @@ _Don't worry about the rest of the parameters right now._
 Arachni's output messages are classified into several categories, each of them prefixed with a different colored symbol.
 "[*]" messages are status messages.
 "[+]" messages are "ok" messages - positive matches.
-_I won't bother with the colorings during the examples._
+_I won't bother with coloring during the examples._
 
 <pre><code>
-$ ./arachni.rb -p --mods=xss http://localhost/zapotek/tests/forms/xss.php
-Arachni v0.1 [0.1] initiated.
-       Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
-                                           <tasos.laskos@gmail.com>
-       Website: http://www.segfault.gr
+Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
+       Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
+                                      <zapotek@segfault.gr>
+               (With the support of the community and the Arachni Team.)
+
+       Website:       http://github.com/Zapotek/arachni
+       Documentation: http://github.com/Zapotek/arachni/wiki
 
 
  [*] Initing...
 
-
-
- [*] [HTTP: 200] http://localhost/zapotek/tests/forms/xss.php
- [*] Arachni::Modules::Audit::XSS
- [*] XSS: Auditing form input '__orig' with action http://localhost/zapotek/tests/forms/xss.php
- [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
- [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
- [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
- [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
- [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
- [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
- [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
- [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
- [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
- [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
- [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
- [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
- [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
- [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
- [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
- [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
+ [*] [HTTP: 200] http://localhost/~zapotek/tests/forms/xss.php
+ [*] XSS: Auditing form variable '__original_values__' of http://localhost/~zapotek/tests/forms/xss.php
+ [*] XSS: Auditing form variable '__sample_values__' of http://localhost/~zapotek/tests/forms/xss.php
+ [*] XSS: Auditing form variable 'xss' of http://localhost/~zapotek/tests/forms/xss.php
+ [*] Harvesting HTTP responses...
+ [~] Depending on server responsiveness and network conditions this may take a while.
+ [*] XSS: Analyzing response #0...
+ [*] XSS: Analyzing response #1...
+ [*] XSS: Analyzing response #2...
+ [+] XSS: In form var 'xss'  ( http://localhost/~zapotek/tests/forms/xss.php )
 </code></pre>
 
 *Verbose mode enabled*
@@ -130,62 +125,30 @@ In this case the verbose messages give information about the inputs that discove
 
 <pre><code>
 $ ./arachni.rb -pv --mods=xss http://localhost/zapotek/tests/forms/xss.php
-Arachni v0.1 [0.1] initiated.
-       Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
-                                           <tasos.laskos@gmail.com>
-       Website: http://www.segfault.gr
+Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
+       Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
+                                      <zapotek@segfault.gr>
+               (With the support of the community and the Arachni Team.)
+
+       Website:       http://github.com/Zapotek/arachni
+       Documentation: http://github.com/Zapotek/arachni/wiki
 
 
  [*] Initing...
 
-
-
- [*] [HTTP: 200] http://localhost/zapotek/tests/forms/xss.php
- [v] [Forms: 2  ]
-
-
- [*] Arachni::Modules::Audit::XSS
- [*] XSS: Auditing form input '__orig' with action http://localhost/zapotek/tests/forms/xss.php
- [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
- [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
- [v] XSS: Injected str: <ScRIPT>a=/RANDOMIZE/
- [v] XSS: ID str:       <ScRIPT>a=/RANDOMIZE/
- [v] XSS: Matched regex: (?-mix:<ScRIPT>a=\/RANDOMIZE\/)
- [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
- [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
- [v] XSS: Injected str: <ScRIPT>a=/RANDOMIZE/
- [v] XSS: ID str:       <ScRIPT>a=/RANDOMIZE/
- [v] XSS: Matched regex: (?-mix:<ScRIPT>a=\/RANDOMIZE\/)
- [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
- [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
- [v] XSS: Injected str: <ScRIPt SrC=http://RANDOMIZE/x.js></ScRIPt>
- [v] XSS: ID str:       <ScRIPt SrC=http://RANDOMIZE/x.js></ScRIPt>
- [v] XSS: Matched regex: (?-mix:<ScRIPt SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
- [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
- [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
- [v] XSS: Injected str: <ScRIPt SrC=http://RANDOMIZE/x.js></ScRIPt>
- [v] XSS: ID str:       <ScRIPt SrC=http://RANDOMIZE/x.js></ScRIPt>
- [v] XSS: Matched regex: (?-mix:<ScRIPt SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
- [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
- [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
- [v] XSS: Injected str: <ScRIPt/XSS SrC=http://RANDOMIZE/x.js></ScRIPt>
- [v] XSS: ID str:       <ScRIPt/XSS SrC=http://RANDOMIZE/x.js></ScRIPt>
- [v] XSS: Matched regex: (?-mix:<ScRIPt\/XSS SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
- [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
- [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
- [v] XSS: Injected str: <ScRIPt/XSS SrC=http://RANDOMIZE/x.js></ScRIPt>
- [v] XSS: ID str:       <ScRIPt/XSS SrC=http://RANDOMIZE/x.js></ScRIPt>
- [v] XSS: Matched regex: (?-mix:<ScRIPt\/XSS SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
- [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
- [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
- [v] XSS: Injected str: <ScRIPt/SrC=http://RANDOMIZE/x.js></ScRIPt>
- [v] XSS: ID str:       <ScRIPt/SrC=http://RANDOMIZE/x.js></ScRIPt>
- [v] XSS: Matched regex: (?-mix:<ScRIPt\/SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
- [*] XSS: Auditing form input 'xss' with action http://localhost/zapotek/tests/forms/xss.php
- [+] XSS: In form var 'xss'  ( http://localhost/zapotek/tests/forms/xss.php )
- [v] XSS: Injected str: <ScRIPt/SrC=http://RANDOMIZE/x.js></ScRIPt>
- [v] XSS: ID str:       <ScRIPt/SrC=http://RANDOMIZE/x.js></ScRIPt>
- [v] XSS: Matched regex: (?-mix:<ScRIPt\/SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
+ [*] [HTTP: 200] http://localhost/~zapotek/tests/forms/xss.php
+ [*] XSS: Auditing form variable '__original_values__' of http://localhost/~zapotek/tests/forms/xss.php
+ [*] XSS: Auditing form variable '__sample_values__' of http://localhost/~zapotek/tests/forms/xss.php
+ [*] XSS: Auditing form variable 'xss' of http://localhost/~zapotek/tests/forms/xss.php
+ [*] Harvesting HTTP responses...
+ [~] Depending on server responsiveness and network conditions this may take a while.
+ [*] XSS: Analyzing response #1...
+ [*] XSS: Analyzing response #0...
+ [*] XSS: Analyzing response #2...
+ [+] XSS: In form var 'xss'  ( http://localhost/~zapotek/tests/forms/xss.php )
+ [v] XSS: Injected string:      1<arachni_xss_6b2d88aad3eb1e606ee4814b39cc36bfb4f11146309edb4a580f6847acef1224
+ [v] XSS: Verified string:      <arachni_xss_6b2d88aad3eb1e606ee4814b39cc36bfb4f11146309edb4a580f6847acef1224
+ [v] XSS: Matched regular expression: (?-mix:<arachni_xss_6b2d88aad3eb1e606ee4814b39cc36bfb4f11146309edb4a580f6847acef1224)
 </code></pre>
 
 h3(#debug). "Debug mode ==(--debug)==":debug
@@ -198,6 +161,108 @@ This is similar to the verbosity flag discussed above so I won't go into details
 When this flag is enabled the system will output a lot of messages detailing what's happening internally.
 
 Only use it during debugging, unless you want to be flooded by annoying and obscure messages.
+
+You can pipe debugging output to a separate file when running Arachni using:
+<pre><code>
+$ ./arachni.rb -pv --mods=xss http://localhost/~zapotek/tests/forms/xss.php --debug 2> debug.log
+</code></pre>
+
+The debug.log file will contain something like:
+<pre><code>
+$ cat debug.log
+ [!] XSS: Current audit ID: XSS:http://localhost/~zapotek/tests/forms/xss.php:form:["xss"]=<arachni_xss_5e2e830ed4f831cb30df6df05151022b94cd27991b459ae8c3b349e2bbd2dad1
+ [!] XSS: Current audit ID: XSS:http://localhost/~zapotek/tests/forms/xss.php:form:["xss"]=__original_values__
+ [!] XSS: Current audit ID: XSS:http://localhost/~zapotek/tests/forms/xss.php:form:["xss"]=__sample_values__
+ [!] XSS:
+ [!] XSS: Trainer set to: OFF
+ [!] XSS: ------------
+ [!] XSS: Injection string format combinations set to:
+ [!] XSS: |
+ [!] XSS: |----> Null character termination (Format::NULL [4]) and append to default value (Format::APPEND [2]). [Combo mask: 6]
+ [!] XSS:
+ [!] XSS: Prepared combinations:
+ [!] XSS: |
+ [!] XSS: |
+ [!] XSS: |--> Auditing: __original_values__
+ [!] XSS: |--> Combo:
+ [!] XSS: |------> ["xss", ""]
+ [!] XSS: |
+ [!] XSS: |--> Auditing: __sample_values__
+ [!] XSS: |--> Combo:
+ [!] XSS: |------> ["xss", "1"]
+ [!] XSS: |
+ [!] XSS: |--> Auditing: xss
+ [!] XSS: |--> Combo:
+ [!] XSS: |------> ["xss", "1<arachni_xss_5e2e830ed4f831cb30df6df05151022b94cd27991b459ae8c3b349e2bbd2dad1\x00"]
+ [!] XSS:
+ [!] XSS: ------------
+ [!] XSS:
+ [!] XSS: Current audit ID: XSS:http://localhost/~zapotek/tests/forms/xss.php:form:["xss"]=__original_values__
+ [!] XSS: Submitting form with original values; overriding trainer option.
+ [!] XSS: Trainer set to: ON
+ [!] ------------
+ [!] Queued request.
+ [!] ID#: 0
+ [!] URL: http://localhost/~zapotek/tests/forms/xss.php
+ [!] Method: post
+ [!] Params: {"xss"=>""}
+ [!] Headers: {"cookie"=>"", "From"=>"", "Accept"=>"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "User-Agent"=>"Arachni/0.2.1"}
+ [!] Train?: true
+ [!] ------------
+ [!] XSS: Current audit ID: XSS:http://localhost/~zapotek/tests/forms/xss.php:form:["xss"]=__sample_values__
+ [!] XSS: Submitting form with sample values; overriding trainer option.
+ [!] XSS: Trainer set to: ON
+ [!] ------------
+ [!] Queued request.
+ [!] ID#: 1
+ [!] URL: http://localhost/~zapotek/tests/forms/xss.php
+ [!] Method: post
+ [!] Params: {"xss"=>"1"}
+ [!] Headers: {"cookie"=>"", "From"=>"", "Accept"=>"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "User-Agent"=>"Arachni/0.2.1"}
+ [!] Train?: true
+ [!] ------------
+ [!] ------------
+ [!] Queued request.
+ [!] ID#: 2
+ [!] URL: http://localhost/~zapotek/tests/forms/xss.php
+ [!] Method: post
+ [!] Params: {"xss"=>"1<arachni_xss_5e2e830ed4f831cb30df6df05151022b94cd27991b459ae8c3b349e2bbd2dad1\x00"}
+ [!] Headers: {"cookie"=>"", "From"=>"", "Accept"=>"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "User-Agent"=>"Arachni/0.2.1"}
+ [!] Train?: false
+ [!] ------------
+ [!] ------------
+ [!] Got response.
+ [!] Request ID#: 2
+ [!] URL: http://localhost/~zapotek/tests/forms/xss.php
+ [!] Method: post
+ [!] Params: {"xss"=>"1<arachni_xss_5e2e830ed4f831cb30df6df05151022b94cd27991b459ae8c3b349e2bbd2dad1\x00"}
+ [!] Headers: {"cookie"=>"", "From"=>"", "Accept"=>"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "User-Agent"=>"Arachni/0.2.1"}
+ [!] Train?: false
+ [!] ------------
+ [!] XSS: Request ID: 2
+ [!] ------------
+ [!] Got response.
+ [!] Request ID#: 0
+ [!] URL: http://localhost/~zapotek/tests/forms/xss.php
+ [!] Method: post
+ [!] Params: {"xss"=>""}
+ [!] Headers: {"cookie"=>"", "From"=>"", "Accept"=>"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "User-Agent"=>"Arachni/0.2.1"}
+ [!] Train?: true
+ [!] ------------
+ [!] Trainer: Started for response with request ID: #0
+ [!] Trainer: Page hasn't changed, skipping...
+ [!] ------------
+ [!] Got response.
+ [!] Request ID#: 1
+ [!] URL: http://localhost/~zapotek/tests/forms/xss.php
+ [!] Method: post
+ [!] Params: {"xss"=>"1"}
+ [!] Headers: {"cookie"=>"", "From"=>"", "Accept"=>"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "User-Agent"=>"Arachni/0.2.1"}
+ [!] Train?: true
+ [!] ------------
+ [!] Trainer: Started for response with request ID: #1
+ [!] Trainer: Training complete.
+</code></pre>
 
 h3(#only-positives). "Only positives ==(--only-positives)==":#only-positives
 
@@ -246,6 +311,8 @@ There's a number of ways to do that, I've found that Firebug's export cookie fea
 
 You should also take a look at the _==--exclude-cookie==_ option discussed later.
 
+*Note*: If you don't feel comfortable setting your own cookie-jar you can use the Proxy or AutoLogin plugin to login to the web application.
+
 h3(#user-agent). "User agent ==(--user-agent)==":#user-agent
 
 *Expects*: string
@@ -261,8 +328,7 @@ h3(#authed-by). "Authorized by ==(--authed-by)==":#authed-by
 *Default*: disabled
 *Multiple invocations?*: no
 
-The string passed to this option will be included in the user-agent string and be the value of the "From"
- HTTP header field.
+The string passed to this option will be included in the user-agent string and be the value of the "From" HTTP header field.
 
 The _==--authed-by==_ value should contain information about the person who authorized the scan, his name and e-mail.
 
@@ -284,8 +350,6 @@ h4(#save-profile_example). "Example":#save-profile_example
 
 <pre><code>./arachni.rb -pv --mods=xss http://site.com/ --save-profile=myprofile</code></pre>
 
-<pre><code>./arachni.rb --load-profile=profiles/mods-audit.afp --load-profile=profiles/http-low-bandwidth.afp -gpcv http://site.com/ --save-profile=profiles/my-profile</code></pre>
-
 
 h3(#load-profile). "Load profile ==(--load-profile)==":#load-profile
 
@@ -300,8 +364,6 @@ h4(#load-profile_example). "Example":#load-profile_example
 
 <pre><code>./arachni.rb --load-profile=myprofile.afp</code></pre>
 
-<pre><code>./arachni.rb --load-profile=profiles/mods-audit.afp --load-profile=profiles/http-low-bandwidth.afp -gpcv http://site.com/</code></pre>
-
 h3(#show-profile). "Show profile ==(--show-profile)==":#show-profile
 
 *Expects*: <n/a>
@@ -312,9 +374,7 @@ This option will output the running configuration as a string of command line ar
 
 h4(#show-profile_example). "Example":#show-profile_example
 
-<pre><code>./arachni.rb --show-profile --load-profile=profiles/scan-comprehensive.afp</pre></code>
-
-<pre><code>./arachni.rb --show-profile --load-profile=profiles/scan-comprehensive.afp --load-profile=profiles/http-high-bandwidth.afp</code></pre>
+<pre><code>./arachni.rb --show-profile --load-profile=myprofile.afp</pre></code>
 
 h2(#crawler). "Crawler":#crawler
 
@@ -324,29 +384,74 @@ h3(#exclude). "Exclude ==(--exclude/-e)==":#exclude
 *Default*: disabled
 *Multiple invocations?*: yes
 
-The _==--exclude==_ option expects a regular expression and excludes URLs matching that expression from the crawling process.
+The _==--exclude==_ option expects a regular expression or regular string and excludes URLs matching that expression from the crawling process.
 
 h4(#exclude_example). "Example":#exclude_example
 
 In this simple example we tell Arachni to exclude all URLs that contain the string "xss".
 Thus no further action was taken.
 <pre><code>
-$ ./arachni.rb -pv --mods=xss http://localhost/zapotek/tests/forms/xss.php --exclude=xss
-Arachni v0.1 [0.1] initiated.
-       Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
-                                           <tasos.laskos@gmail.com>
-       Website: http://www.segfault.gr
+$ ./arachni.rb --mods=xss http://localhost/zapotek/tests/forms/xss.php --exclude=xss
+Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
+       Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
+                                      <zapotek@segfault.gr>
+               (With the support of the community and the Arachni Team.)
+
+       Website:       http://github.com/Zapotek/arachni
+       Documentation: http://github.com/Zapotek/arachni/wiki
 
 
+ [~] No audit options were specified.
+ [~]  -> Will audit links, forms and cookies.
  [*] Initing...
 
+================================================================================
 
+ [+] Web Application Security Report - Arachni Framework
+
+ [~] Report generated on: 2010-11-24 14:43:53 +0000
+ [~] Report false positives: http://github.com/Zapotek/arachni/issues
+
+ [+] System settings:
+ [~] ---------------
+ [~] Version:  0.2.1
+ [~] Revision: 0.2
+ [~] Audit started on:  Wed Nov 24 14:43:53 2010
+ [~] Audit finished on: Wed Nov 24 14:43:53 2010
+ [~] Runtime: 00:00:00
+
+ [~] URL: http://localhost/zapotek/tests/forms/xss.php
+ [~] User agent: Arachni/0.2.1
+
+ [*] Audited elements:
+ [~] * Links
+ [~] * Forms
+ [~] * Cookies
+
+ [*] Modules: xss
+
+ [*] Filters:
+ [~]   Exclude:
+ [~]     (?-mix:xss)
+ [~]   Include:
+ [~]     (?-mix:.*)
+ [~]   Redundant:
+
+ [*] Cookies:
+
+ [~] ===========================
 
  [+] 0 vulnerabilities were detected.
 
 
- [*] Dumping audit results in 'localhost-2010-09-03 03:44:07 +0300.afr'.
+
+ [*] Dumping audit results in '2010-11-24 14:43:53 +0000.afr'.
  [*] Done!
+
+ [~] Sent 0 requests.
+ [~] Received and analyzed 0 responses.
+ [~] In 00:00:00
+ [~] Average: 0 requests/second.
 </code></pre>
 
 h3(#include). "Include ==(--include/-i)==":#include
@@ -446,8 +551,7 @@ h3(#exclude-cookie). "Exclude cookie ==(--exclude-cookie)==":#exclude-cookie
 Tells Arachni to exclude -- not audit -- a cookie by name.
 Usually used to avoid auditing a session ID cookie from the cookie-jar.
 
-*Note*: Even if you audit a session cookie Arachni will restore it to its original
-value right after auditing it.
+*Note*: Even if you audit a session cookie Arachni will restore it to its original value right after auditing it.
 However, some extra cautious websites may invalidate/block the session upon receiving an invalid token.
 This is very unlikely but it's better to err on the side of caution.
 
@@ -459,8 +563,7 @@ h3(#audit-headers). "Audit headers ==(--audit-headers)==":#audit-headers
 
 Tells Arachni to audit the HTTP headers of the page.
 
-*Note*: Header audits use brute force.
-Almost all valid HTTP request headers will be audited even if there's no indication that the web app uses them.
+*Note*: Header audits use brute force. Almost all valid HTTP request headers will be audited even if there's no indication that the web app uses them.
 *Warning*: Enabling this option will result in increased requests, maybe by an order of magnitude.
 
 h2(#modules). "Modules":#modules
@@ -477,180 +580,23 @@ h4(#lsmod_example). "Example":#lsmod_example
 
 <pre><code>
 $ ./arachni.rb --lsmod
-Arachni v0.1 [0.1] initiated.
-       Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
-                                           <tasos.laskos@gmail.com>
-       Website: http://www.segfault.gr
+Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
+       Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
+                                      <zapotek@segfault.gr>
+               (With the support of the community and the Arachni Team.)
+
+       Website:       http://github.com/Zapotek/arachni
+       Documentation: http://github.com/Zapotek/arachni/wiki
 
 
  [~] Available modules:
-
- [*] backup_files:
---------------------
-Name:           BackupFiles
-Description:    Tries to find sensitive backup files.
-Dependencies:
-Author:         zapotek
-Version:        0.1
-References:
-Targets:
- [~] Generic            all
-Path:   /home/zapotek/workspace/arachni/modules/recon/backup_files.rb
-
- [*] extract_objects:
---------------------
-Name:           ExtractObjects
-Description:    Extracts all 'object' elements from a webpage.
-Dependencies:
-Author:         zapotek
-Version:        0.1
-References:
-Targets:
- [~] Generic            all
-Path:   /home/zapotek/workspace/arachni/modules/recon/extract_objects.rb
-
- [*] common_directories:
---------------------
-Name:           CommonDirectories
-Description:    Tries to find common directories on the server.
-Dependencies:
-Author:         zapotek
-Version:        0.1
-References:
-Targets:
- [~] Generic            all
-Path:   /home/zapotek/workspace/arachni/modules/recon/common_directories.rb
-
- [*] common_files:
---------------------
-Name:           CommonFiles
-Description:    Tries to find common sensitive files on the server.
-Dependencies:
-Author:         zapotek
-Version:        0.1
-References:
-Targets:
- [~] Generic            all
-Path:   /home/zapotek/workspace/arachni/modules/recon/common_files.rb
-
- [*] blind_sqli:
---------------------
-Name:           BlindSQLInjection
-Description:    Blind SQL injection audit module
-HTML Elements:  form, link, cookie
-Dependencies:
-Author:         zapotek
-Version:        0.1
-References:
- [~] OWASP              http://www.owasp.org/index.php/Blind_SQL_Injection
- [~] MITRE - CAPEC              http://capec.mitre.org/data/definitions/7.html
-Targets:
- [~] Generic            all
-Path:   /home/zapotek/workspace/arachni/modules/audit/blind_sqli.rb
-
- [*] xss_uri:
---------------------
-Name:           XSSURI
-Description:    Cross-Site Scripting module for path injection
-Dependencies:
-Author:         zapotek
-Version:        0.1
-References:
- [~] ha.ckers           http://ha.ckers.org/xss.html
- [~] Secunia            http://secunia.com/advisories/9716/
-Targets:
- [~] Generic            all
-Path:   /home/zapotek/workspace/arachni/modules/audit/xss_uri.rb
-
- [*] sqli:
---------------------
-Name:           SQLInjection
-Description:    SQL injection recon module
-HTML Elements:  form, link, cookie
-Dependencies:
-Author:         zapotek
-Version:        0.1
-References:
- [~] UnixWiz            http://unixwiz.net/techtips/sql-injection.html
- [~] Wikipedia          http://en.wikipedia.org/wiki/SQL_injection
- [~] SecuriTeam         http://www.securiteam.com/securityreviews/5DP0N1P76E.html
- [~] OWASP              http://www.owasp.org/index.php/SQL_Injection
-Targets:
- [~] Generic            all
-Path:   /home/zapotek/workspace/arachni/modules/audit/sqli.rb
-
- [*] eval:
---------------------
-Name:           Eval
-Description:    eval() recon module. Tries to inject code
-                into the web application.
-HTML Elements:  form, link, cookie
-Dependencies:
-Author:         zapotek
-Version:        0.1
-References:
- [~] PHP                http://php.net/manual/en/function.eval.php
- [~] Perl               http://perldoc.perl.org/functions/eval.html
- [~] Python             http://docs.python.org/py3k/library/functions.html#eval
- [~] ASP                http://www.aspdev.org/asp/asp-eval-execute/
- [~] Ruby               http://en.wikipedia.org/wiki/Eval#Ruby
-Targets:
- [~] Generic            all
-Path:   /home/zapotek/workspace/arachni/modules/audit/eval.rb
-
- [*] simple_cmd_exec:
---------------------
-Name:           SimpleCmdExec
-Description:    Simple shell command execution recon module
-HTML Elements:  form, link, cookie
-Dependencies:
-Author:         zapotek
-Version:        0.1
-References:
- [~] OWASP              http://www.owasp.org/index.php/OS_Command_Injection
-Targets:
- [~] PHP                all
-Path:   /home/zapotek/workspace/arachni/modules/audit/simple_cmd_exec.rb
-
- [*] path_traversal:
---------------------
-Name:           PathTraversal
-Description:    Path Traversal module.
-HTML Elements:  form, link, cookie
-Dependencies:
-Author:         zapotek
-Version:        0.1
-References:
- [~] OWASP              http://www.owasp.org/index.php/Path_Traversal
- [~] WASC               http://projects.webappsec.org/Path-Traversal
-Targets:
- [~] Generic            all
-Path:   /home/zapotek/workspace/arachni/modules/audit/path_traversal.rb
-
- [*] response_splitting:
---------------------
-Name:           ResponseSplitting
-Description:    Response Splitting recon module.
-                Tries to inject some data into the webapp and figure out
-                if any of them end up in the response header.
-HTML Elements:  form, link, cookie
-Dependencies:
-Author:         zapotek
-Version:        0.1
-References:
- [~] SecuriTeam         http://www.securiteam.com/securityreviews/5WP0E2KFGK.html
- [~] OWASP              http://www.owasp.org/index.php/HTTP_Response_Splitting
-Targets:
- [~] Generic            all
-Path:   /home/zapotek/workspace/arachni/modules/audit/response_splitting.rb
 
  [*] xss_path:
 --------------------
 Name:           XSSPath
 Description:    Cross-Site Scripting module for path injection
-Dependencies:
 Author:         zapotek
-Version:        0.1
+Version:        0.1.2
 References:
  [~] ha.ckers           http://ha.ckers.org/xss.html
  [~] Secunia            http://secunia.com/advisories/9716/
@@ -658,59 +604,50 @@ Targets:
  [~] Generic            all
 Path:   /home/zapotek/workspace/arachni/modules/audit/xss_path.rb
 
- [*] xss:
+ [*] ldapi:
 --------------------
-Name:           XSS
-Description:    Cross-Site Scripting recon module
-HTML Elements:  form, link, cookie, header
-Dependencies:
-Author:         zapotek
+Name:           LDAPInjection
+Description:    It tries to force the web application to
+                return LDAP error messages in order to discover failures
+                in user input validation.
+Elements:       form, link, cookie
+Author:         Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
 Version:        0.1
 References:
- [~] ha.ckers           http://ha.ckers.org/xss.html
- [~] Secunia            http://secunia.com/advisories/9716/
+ [~] WASC               http://projects.webappsec.org/w/page/13246947/LDAP-Injection
+ [~] OWASP              http://www.owasp.org/index.php/LDAP_injection
 Targets:
  [~] Generic            all
-Path:   /home/zapotek/workspace/arachni/modules/audit/xss.rb
+Path:   /home/zapotek/workspace/arachni/modules/audit/ldapi.rb
 
- [*] simple_rfi:
+ [*] simple_cmd_exec:
 --------------------
-Name:           SimpleRFI
-Description:    Simple Remote File Inclusion recon module
-HTML Elements:  form, link, cookie
-Dependencies:
+Name:           SimpleCmdExec
+Description:    Simple shell command execution recon module
+Elements:       form, link, cookie
 Author:         zapotek
-Version:        0.1
+Version:        0.1.2
 References:
- [~] WASC               http://projects.webappsec.org/Remote-File-Inclusion
- [~] Wikipedia          http://en.wikipedia.org/wiki/Remote_File_Inclusion
-Targets:
- [~] PHP                all
-Path:   /home/zapotek/workspace/arachni/modules/audit/simple_rfi.rb
-
- [*] audit_objects:
---------------------
-Name:           AuditObjects
-Description:    Audits all object elements discovered by
-                the ExtractObjects module.
-Dependencies:   extract_objects
-Author:         zapotek
-Version:        0.1
-References:
+ [~] OWASP              http://www.owasp.org/index.php/OS_Command_Injection
 Targets:
  [~] Generic            all
-Path:   /home/zapotek/workspace/arachni/modules/audit/audit_objects.rb
+Metasploitable: unix/webapp/arachni_exec
+Path:   /home/zapotek/workspace/arachni/modules/audit/simple_cmd_exec.rb
+
+Hit <space> <enter> to continue, any other key to exit.
+Exiting...
 </code></pre>
 
-With multiple invocations, will only display modules that match both "xss" *and* "path":
+You can filter module listing like so:
 <pre><code>
 $ ./arachni.rb --lsmod=xss --lsmod=path
-Arachni Web Application Security Scanner v0.1 [0.1] initiated.
-       Authors: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
-                                           <tasos.laskos@gmail.com>
-                (With the support of the Arachni Team)
+Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
+       Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
+                                      <zapotek@segfault.gr>
+               (With the support of the community and the Arachni Team.)
 
-       Website: http://github.com/Zapotek/arachni
+       Website:       http://github.com/Zapotek/arachni
+       Documentation: http://github.com/Zapotek/arachni/wiki
 
 
  [~] Available modules:
@@ -719,9 +656,8 @@ Arachni Web Application Security Scanner v0.1 [0.1] initiated.
 --------------------
 Name:           XSSPath
 Description:    Cross-Site Scripting module for path injection
-Dependencies:
 Author:         zapotek
-Version:        0.1
+Version:        0.1.2
 References:
  [~] ha.ckers           http://ha.ckers.org/xss.html
  [~] Secunia            http://secunia.com/advisories/9716/
@@ -734,41 +670,31 @@ Path:   /home/zapotek/workspace/arachni/modules/audit/xss_path.rb
 h3(#mods). "Modules ==(--mods/-m)==":#mods
 
 *Expects*: modname,modname,... OR '*'
-*Default*: disabled
+*Default*: '*' -- all modules
 *Multiple invocations?*: no
 
 Tells Arachni which modules to load.
 You can specify the modules to load as comma separated values (without spaces) or '*' to load all modules.
-You can prevent modules from loading   by prefixing their name with a dash (-).
+You can prevent modules from loading by prefixing their name with a dash (-).
 
 
 h4(#mods_example). "Example":#mods_example
 
 As CSV:
 <pre><code>
-$ ./arachni.rb -g --mods=xss,sqli,path_traversal http://localhost/
+$ ./arachni.rb --mods=xss,sqli,path_traversal http://localhost/
 </code></pre>
 
 All modules:
 <pre><code>
-$ ./arachni.rb -g --mods=* http://localhost/
+$ ./arachni.rb http://localhost/
 </code></pre>
 
 Excluding modules:
 <pre><code>
-$ ./arachni.rb -gpcv --mods=*,-backup_files,-xss http://www.test.com
+$ ./arachni.rb --mods=*,-backup_files,-xss http://www.test.com
 </code></pre>
 The above will load all modules except for the 'backup_files' and 'xss' modules.
-
-h3(#mods-run-last). "Modules run last ==(--mods-run-last)==":#mods-run-last
-
-*Expects*: <n/a>
-*Default*: disabled
-*Multiple invocations?*: no
-
-This tells Arachni to run the modules *after* the crawling has finished.
-By default each page is audited as soon as it is discovered.
-
 
 h2(#reports). "Reports":#reports
 
@@ -784,13 +710,42 @@ h4(#lsrep_example). "Example":#lsrep_example
 
 <pre><code>
 $ ./arachni.rb --lsrep
-Arachni v0.1 [0.1] initiated.
-       Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
-                                           <tasos.laskos@gmail.com>
-       Website: http://www.segfault.gr
+Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
+       Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
+                                      <zapotek@segfault.gr>
+               (With the support of the community and the Arachni Team.)
+
+       Website:       http://github.com/Zapotek/arachni
+       Documentation: http://github.com/Zapotek/arachni/wiki
 
 
  [~] Available reports:
+
+ [*] txt:
+--------------------
+Name:           Text report
+Description:    Exports a report as a plain text file.
+Options:
+ [~]    outfile - Where to save the report.
+ [~]    Type:    string
+ [~]    Default: 2010-11-24 14:50:58 +0000.txt
+
+Author:         zapotek
+Version:        0.1
+Path:   /home/zapotek/workspace/arachni/reports/txt.rb
+
+ [*] xml:
+--------------------
+Name:           XML report
+Description:    Exports a report as an XML file.
+Options:
+ [~]    outfile - Where to save the report.
+ [~]    Type:    string
+ [~]    Default: 2010-11-24 14:50:58 +0000.xml
+
+Author:         zapotek
+Version:        0.1
+Path:   /home/zapotek/workspace/arachni/reports/xml.rb
 
  [*] ap:
 --------------------
@@ -805,82 +760,51 @@ Path:   /home/zapotek/workspace/arachni/reports/ap.rb
 Name:           Stdout
 Description:    Prints the results to standard output.
 Author:         zapotek
-Version:        0.1
+Version:        0.2.1
 Path:   /home/zapotek/workspace/arachni/reports/stdout.rb
+
+ [*] metareport:
+--------------------
+Name:           Metareport
+Description:    Creates a file to be used with the Arachni MSF plug-in.
+Options:
+ [~]    outfile - Where to save the report.
+ [~]    Type:    string
+ [~]    Default: 2010-11-24 14:50:58 +0000.msf
+
+Author:         zapotek
+Version:        0.1
+Path:   /home/zapotek/workspace/arachni/reports/metareport.rb
 
  [*] html:
 --------------------
 Name:           HTML Report
 Description:    Exports a report as an HTML document.
 Options:
- [~]    headers - Include headers in the report?
- [~]    Values: true/false (Default: true)
+ [~]    tpl - Template to use.
+ [~]    Type:    path
+ [~]    Default: /home/zapotek/workspace/arachni/reports/html/default.tpl
 
- [~]    html_response - Include the HTML response in the report?
- [~]    Values: true/false (Default: true)
+ [~]    outfile - Where to save the report.
+ [~]    Type:    string
+ [~]    Default: 2010-11-24 14:50:58 +0000.html
 
 Author:         zapotek
 Version:        0.1
 Path:   /home/zapotek/workspace/arachni/reports/html.rb
-</code></pre>
 
-h3(#repsave). "Save a report ==(--repsave)==":#repsave
+ [*] afr:
+--------------------
+Name:           Arachni Framework Report
+Description:    Saves the file in the default Arachni Framework Report (.afr) format.
+Options:
+ [~]    outfile - Where to save the report.
+ [~]    Type:    string
+ [~]    Default: 2010-11-24 14:50:58 +0000.afr
 
-*Expects*: filename
-*Default*: enabled
-*Multiple invocations?*: no
-
-Tells Arachni to save the results of the audit to an Arachni Framework Report (.afr) file.
-
-This is enabled by default.
-
-h4(#repsave_example). "Example":#repsave_example
-
-Without _==--repsave==_.
-_Notice the last 2 lines of output._
-
-<pre><code>
-$ ./arachni.rb -pv --mods=xss http://localhost/zapotek/tests/forms/xss.php
-Arachni v0.1 [0.1] initiated.
-       Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
-                                           <tasos.laskos@gmail.com>
-       Website: http://www.segfault.gr
-
-
- [*] Initing...
-
-
-
- [*] [HTTP: 200] http://localhost/zapotek/tests/forms/xss.php
- [v] [Forms: 2  ]
-
-<output omitted>
-
- [*] Dumping audit results in 'localhost-2010-09-03 06:03:17 +0300.afr'.
- [*] Done!
-</code></pre>
-
-With _==--repsave==_.
-_Notice the last 2 lines of output._
-<pre><code>
-$ ./arachni.rb -pv --mods=xss http://localhost/zapotek/tests/forms/xss.php --repsave=myrep
-Arachni v0.1 [0.1] initiated.
-       Author: Anastasios "Zapotek" Laskos <zapotek@segfault.gr>
-                                           <tasos.laskos@gmail.com>
-       Website: http://www.segfault.gr
-
-
- [*] Initing...
-
-
-
- [*] [HTTP: 200] http://localhost/zapotek/tests/forms/xss.php
- [v] [Forms: 2  ]
-
-<output omitted>
-
- [*] Dumping audit results in 'myrep.afr'.
- [*] Done!
+Author:         zapotek
+Version:        0.1
+Path:   /home/zapotek/workspace/arachni/reports/afr.rb
 </code></pre>
 
 h3(#repload). "Load a report ==(--repload)==":#repload
@@ -894,108 +818,102 @@ You can use this option to load a report file and convert it to another format.
 
 h4(#repload_example). "Example":#repload_example
 
-Load a report and send it to the "stdout" report.
+Load an AFR report file and send it to the "stdout" report.
 <pre><code>
-$ ./arachni.rb --report=stdout --repload=myrep.afr
+$ ./arachni.rb --repload=2010-11-24\ 14\:52\:59\ +0000.afr --report=stdout
+Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
+       Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
+                                      <zapotek@segfault.gr>
+               (With the support of the community and the Arachni Team.)
 
-<output omitted>
+       Website:       http://github.com/Zapotek/arachni
+       Documentation: http://github.com/Zapotek/arachni/wiki
+
+
+
+================================================================================
+
+ [+] Web Application Security Report - Arachni Framework
+
+ [~] Report generated on: 2010-11-24 14:53:42 +0000
+ [~] Report false positives: http://github.com/Zapotek/arachni/issues
+
+ [+] System settings:
+ [~] ---------------
+ [~] Version:  0.2.1
+ [~] Revision: 0.2
+ [~] Audit started on:  Wed Nov 24 14:52:59 2010
+ [~] Audit finished on: Wed Nov 24 14:52:59 2010
+ [~] Runtime: 00:00:00
+
+ [~] URL: http://localhost/~zapotek/tests/forms/xss.php
+ [~] User agent: Arachni/0.2.1
+
+ [*] Audited elements:
+ [~] * Links
+ [~] * Forms
+ [~] * Cookies
+
+ [*] Modules: xss
+
+ [*] Filters:
+ [~]   Exclude:
+ [~]   Include:
+ [~]     (?-mix:.*)
+ [~]   Redundant:
+
+ [*] Cookies:
+
+ [~] ===========================
 
  [+] 1 vulnerabilities were detected.
 
  [+] Cross-Site Scripting (XSS)
- [~] **************
- [~] Var: xss
- [~] Url: http://localhost/zapotek/tests/forms/xss.php
- [~] Elem: form
- [~] Description: Client-side code, like JavaScript, can
+ [~] ~~~~~~~~~~~~~~~~~~~~
+ [~] Severity: High
+ [~] URL:      http://localhost/~zapotek/tests/forms/xss.php
+ [~] Elements: form
+ [~] Variable: xss
+ [~] Description:
+ [~] Client-side code, like JavaScript, can
                     be injected into the web application.
 
+ [~] CWE: http://cwe.mitre.org/data/definitions/79.html
+
+ [~] Requires manual verification?: false
+
  [~] References:
- [~]    ha.ckers:               http://ha.ckers.org/xss.html
- [~]    Secunia:                http://secunia.com/advisories/9716/
+ [~]   ha.ckers - http://ha.ckers.org/xss.html
+ [~]   Secunia - http://secunia.com/advisories/9716/
 
- [~] CWE: 79 <http://cwe.mitre.org/data/definitions/79.html>
- [~] Severity: High
- [~] Cvssv2: 9.0
- [~] Module name: XSS
-
- [~] Variations
- [~] #1
- [~]    url: http://localhost/zapotek/tests/forms/xss.php
- [~]    injected: <ScRIPT>a=/RANDOMIZE/
- [~]    id: <ScRIPT>a=/RANDOMIZE/
- [~]    regexp: (?-mix:<ScRIPT>a=\/RANDOMIZE\/)
-
- [~] #2
- [~]    url: http://localhost/zapotek/tests/forms/xss.php
- [~]    injected: <ScRIPT>a=/RANDOMIZE/
- [~]    id: <ScRIPT>a=/RANDOMIZE/
- [~]    regexp: (?-mix:<ScRIPT>a=\/RANDOMIZE\/)
-
- [~] #3
- [~]    url: http://localhost/zapotek/tests/forms/xss.php
- [~]    injected: <ScRIPt SrC=http://RANDOMIZE/x.js></ScRIPt>
- [~]    id: <ScRIPt SrC=http://RANDOMIZE/x.js></ScRIPt>
- [~]    regexp: (?-mix:<ScRIPt SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
-
- [~] #4
- [~]    url: http://localhost/zapotek/tests/forms/xss.php
- [~]    injected: <ScRIPt SrC=http://RANDOMIZE/x.js></ScRIPt>
- [~]    id: <ScRIPt SrC=http://RANDOMIZE/x.js></ScRIPt>
- [~]    regexp: (?-mix:<ScRIPt SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
-
- [~] #5
- [~]    url: http://localhost/zapotek/tests/forms/xss.php
- [~]    injected: <ScRIPt/XSS SrC=http://RANDOMIZE/x.js></ScRIPt>
- [~]    id: <ScRIPt/XSS SrC=http://RANDOMIZE/x.js></ScRIPt>
- [~]    regexp: (?-mix:<ScRIPt\/XSS SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
-
- [~] #6
- [~]    url: http://localhost/zapotek/tests/forms/xss.php
- [~]    injected: <ScRIPt/XSS SrC=http://RANDOMIZE/x.js></ScRIPt>
- [~]    id: <ScRIPt/XSS SrC=http://RANDOMIZE/x.js></ScRIPt>
- [~]    regexp: (?-mix:<ScRIPt\/XSS SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
-
- [~] #7
- [~]    url: http://localhost/zapotek/tests/forms/xss.php
- [~]    injected: <ScRIPt/SrC=http://RANDOMIZE/x.js></ScRIPt>
- [~]    id: <ScRIPt/SrC=http://RANDOMIZE/x.js></ScRIPt>
- [~]    regexp: (?-mix:<ScRIPt\/SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
-
- [~] #8
- [~]    url: http://localhost/zapotek/tests/forms/xss.php
- [~]    injected: <ScRIPt/SrC=http://RANDOMIZE/x.js></ScRIPt>
- [~]    id: <ScRIPt/SrC=http://RANDOMIZE/x.js></ScRIPt>
- [~]    regexp: (?-mix:<ScRIPt\/SrC=http:\/\/RANDOMIZE\/x.js><\/ScRIPt>)
-
-
------
-Found a false positive?
-Report it: http://github.com/Zapotek/arachni/issues
------
-
+ [*] Variations
+ [~] ----------
+ [~] Variation 1:
+ [~] URL: http://localhost/~zapotek/tests/forms/xss.php
+ [~] ID:  <arachni_xss_955420f4722f1116416100259a0ff352f269f15ba0db23cca38c1428ef2ab42d
+ [~] Injected value:     1<arachni_xss_955420f4722f1116416100259a0ff352f269f15ba0db23cca38c1428ef2ab42d
+ [~] Regular expression: (?-mix:<arachni_xss_955420f4722f1116416100259a0ff352f269f15ba0db23cca38c1428ef2ab42d)
+ [~] Matched string:     <arachni_xss_955420f4722f1116416100259a0ff352f269f15ba0db23cca38c1428ef2ab42d
 </code></pre>
 ==
 
 Load an AFR file and create an HTML report from it.
 ==
 <pre><code>
-$ ./arachni.rb --report=html --repload=myrep.afr --repsave=myrep
+$ ./arachni.rb --repload=2010-11-24\ 14\:52\:59\ +0000.afr --report=html
+Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
+       Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
+                                      <zapotek@segfault.gr>
+               (With the support of the community and the Arachni Team.)
 
-<output omitted>
+       Website:       http://github.com/Zapotek/arachni
+       Documentation: http://github.com/Zapotek/arachni/wiki
+
+
 
  [*] Creating HTML report...
- [*] Saved in 'myrep.afr.html'.
+ [*] Saved in '2010-11-24 14:53:35 +0000.html'.
 </code></pre>
-
-h3(#repopts). "Report options ==(--repopts)==":#repopts
-
-*Expects*: ==option1:value,option2:value,...==
-*Default*: disabled
-*Multiple invocations?*: no
-
-Provides the user with the ability to pass options to the loaded reports.
-These options will apply to all loaded reports.
 
 h3(#report). "Report ==(--report)==":#report
 
@@ -1003,7 +921,266 @@ h3(#report). "Report ==(--report)==":#report
 *Default*: stdout
 *Multiple invocations?*: yes
 
-Tells Arachni which report module to use, <repname> must be one of the available reports listed by _==--lsrep==_.
+Tells Arachni which report component to use.
+
+h4(#report_example). "Example":#report_example
+
+Running the HTML report with an outfile option:
+<pre><code>
+$ ./arachni.rb --mods=xss http://localhost/~zapotek/tests/forms/xss.php --report=html:outfile=my_html_report.html
+Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
+       Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
+                                      <zapotek@segfault.gr>
+               (With the support of the community and the Arachni Team.)
+
+       Website:       http://github.com/Zapotek/arachni
+       Documentation: http://github.com/Zapotek/arachni/wiki
+
+
+ [~] No audit options were specified.
+ [~]  -> Will audit links, forms and cookies.
+ [*] Initing...
+
+ [*] [HTTP: 200] http://localhost/~zapotek/tests/forms/xss.php
+ [*] XSS: Auditing form variable '__original_values__' of http://localhost/~zapotek/tests/forms/xss.php
+ [*] XSS: Auditing form variable '__sample_values__' of http://localhost/~zapotek/tests/forms/xss.php
+ [*] XSS: Auditing form variable 'xss' of http://localhost/~zapotek/tests/forms/xss.php
+ [*] Harvesting HTTP responses...
+ [~] Depending on server responsiveness and network conditions this may take a while.
+ [*] XSS: Analyzing response #2...
+ [+] XSS: In form var 'xss'  ( http://localhost/~zapotek/tests/forms/xss.php )
+ [*] XSS: Analyzing response #0...
+ [*] XSS: Analyzing response #1...
+
+ [*] Creating HTML report...
+ [*] Saved in 'my_html_report.html'.
+
+ [*] Dumping audit results in '2010-11-24 14:56:47 +0000.afr'.
+ [*] Done!
+
+ [~] Sent 3 requests.
+ [~] Received and analyzed 3 responses.
+ [~] In 00:00:00
+ [~] Average: 56 requests/second.
+</code></pre>
+
+h2(#plugins). "Plugins":#plugins
+
+h3(#lsplug). "List plugins ==(--lsplug)==":#lsplug
+
+*Expects*: <n/a>
+*Default*: disabled
+*Multiple invocations?*: no
+
+Lists all available plugins.
+
+h4(#lsplug_example). "Example":#lsplug_example
+
+<pre><code>
+$ ./arachni.rb --lsplug
+Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
+       Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
+                                      <zapotek@segfault.gr>
+               (With the support of the community and the Arachni Team.)
+
+       Website:       http://github.com/Zapotek/arachni
+       Documentation: http://github.com/Zapotek/arachni/wiki
+
+
+ [~] Available plugins:
+
+ [*] proxy:
+--------------------
+Name:           Proxy
+Description:    Gathers data based on user actions and exchanged HTTP
+                traffic and pushes that data to the framework's page-queue to be audited.
+                It also updates the framework cookies with the cookies of the HTTP requests and
+                responses, thus it can also be used to login to a web application.
+Options:
+ [~]    port - Port to bind to.
+ [~]    Type:    port
+ [~]    Default: 8282
+
+ [~]    bind_address - IP address to bind to.
+ [~]    Type:    address
+ [~]    Default: 0.0.0.0
+
+Author:         Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
+Version:        0.1
+Path:   /home/zapotek/workspace/arachni/plugins/proxy.rb
+
+ [*] autologin:
+--------------------
+Name:           AutoLogin
+Description:    It looks for the login form in the user provided URL,
+                merges its input fields with the user supplied parameters and sets the cookies
+                of the response and request as framework-wide cookies to be user by the spider later on.
+
+Options:
+ [~]    url - The URL that contains the login form.
+ [~]    Type:    url
+ [~]    Default:
+
+ [~]    params - Form parameters to submit. ( username=user&password=pass )
+ [~]    Type:    string
+ [~]    Default:
+
+Author:         Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
+Version:        0.1
+Path:   /home/zapotek/workspace/arachni/plugins/autologin.rb
+</code></pre>
+
+h3(#plugin). "Plugin ==(--plugin)==":#plugin
+
+*Expects*: plugin name
+*Default*: disabled
+*Multiple invocations?*: yes
+
+Tells Arachni which plugin components to run.
+
+h4(#plugin_example). "Example":#plugin_example
+
+Excluding the logout URL and running the AutoLogin plugin to automatically login to a web application:
+<pre><code>
+$ ./arachni.rb -m xss http://localhost/~zapotek/tests/forms/login.php \
+-e logout \
+--plugin=autologin:url=http://localhost/~zapotek/tests/forms/login.php,params='username=user&password=pass'
+
+Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
+       Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
+                                      <zapotek@segfault.gr>
+               (With the support of the community and the Arachni Team.)
+
+       Website:       http://github.com/Zapotek/arachni
+       Documentation: http://github.com/Zapotek/arachni/wiki
+
+
+ [~] No audit options were specified.
+ [~]  -> Will audit links, forms and cookies.
+ [*] Initing...
+ [*] Waiting for plugins to settle...
+ [*] AutoLogin: Found log-in form with name: <n/a>
+ [+] AutoLogin: Form submitted successfully.
+ [~] AutoLogin: Extracted cookies:
+ [~] AutoLogin:   * PHPSESSID => 21698106459076a83e9eaae9cc752b25
+
+ [*] [HTTP: 200] http://localhost/~zapotek/tests/forms/login.php
+ [*] XSS: Auditing form variable '__original_values__' of http://localhost/~zapotek/tests/forms/login.php
+ [*] XSS: Auditing form variable '__sample_values__' of http://localhost/~zapotek/tests/forms/login.php
+ [*] XSS: Auditing form variable 'sql_inj' of http://localhost/~zapotek/tests/forms/login.php
+ [*] XSS: Auditing form variable '__original_values__' of http://localhost/~zapotek/tests/forms/login.php
+ [*] XSS: Auditing form variable '__sample_values__' of http://localhost/~zapotek/tests/forms/login.php
+ [*] XSS: Auditing form variable 'rfi' of http://localhost/~zapotek/tests/forms/login.php
+ [*] XSS: Auditing form variable '__original_values__' of http://localhost/~zapotek/tests/forms/login.php
+ [*] XSS: Auditing form variable '__sample_values__' of http://localhost/~zapotek/tests/forms/login.php
+ [*] XSS: Auditing form variable 'xss' of http://localhost/~zapotek/tests/forms/login.php
+ [*] XSS: Auditing form variable '__original_values__' of http://localhost/~zapotek/tests/forms/login.php
+ [*] XSS: Auditing form variable '__sample_values__' of http://localhost/~zapotek/tests/forms/login.php
+ [*] XSS: Auditing form variable 'eval' of http://localhost/~zapotek/tests/forms/login.php
+ [*] XSS: Auditing form variable '__original_values__' of http://localhost/~zapotek/tests/forms/login.php
+ [*] XSS: Auditing form variable '__sample_values__' of http://localhost/~zapotek/tests/forms/login.php
+ [*] XSS: Auditing form variable 'os_command' of http://localhost/~zapotek/tests/forms/login.php
+ [*] XSS: Auditing cookie variable 'PHPSESSID' of http://localhost/~zapotek/tests/forms/login.php
+ [*] Harvesting HTTP responses...
+ [~] Depending on server responsiveness and network conditions this may take a while.
+ [*] XSS: Analyzing response #2...
+ [*] XSS: Analyzing response #4...
+ [*] XSS: Analyzing response #5...
+ [*] XSS: Analyzing response #6...
+ [*] XSS: Analyzing response #7...
+ [*] XSS: Analyzing response #8...
+ [*] XSS: Analyzing response #3...
+ [*] XSS: Analyzing response #9...
+ [*] XSS: Analyzing response #10...
+ [+] XSS: In form var 'xss'  ( http://localhost/~zapotek/tests/forms/login.php )
+ [*] XSS: Analyzing response #11...
+ [*] XSS: Analyzing response #12...
+ [*] XSS: Analyzing response #13...
+ [*] XSS: Analyzing response #14...
+ [*] XSS: Analyzing response #15...
+ [*] XSS: Analyzing response #17...
+ [*] XSS: Analyzing response #16...
+ [*] Harvesting HTTP responses...
+ [~] Depending on server responsiveness and network conditions this may take a while.
+
+================================================================================
+
+ [+] Web Application Security Report - Arachni Framework
+
+ [~] Report generated on: 2010-11-24 15:11:50 +0000
+ [~] Report false positives: http://github.com/Zapotek/arachni/issues
+
+ [+] System settings:
+ [~] ---------------
+ [~] Version:  0.2.1
+ [~] Revision: 0.2
+ [~] Audit started on:  Wed Nov 24 15:11:45 2010
+ [~] Audit finished on: Wed Nov 24 15:11:49 2010
+ [~] Runtime: 00:00:04
+
+ [~] URL: http://localhost/~zapotek/tests/forms/login.php
+ [~] User agent: Arachni/0.2.1
+
+ [*] Audited elements:
+ [~] * Links
+ [~] * Forms
+ [~] * Cookies
+
+ [*] Modules: xss
+
+ [*] Filters:
+ [~]   Exclude:
+ [~]     (?-mix:logout)
+ [~]   Include:
+ [~]     (?-mix:.*)
+ [~]   Redundant:
+
+ [*] Cookies:
+ [~]   PHPSESSID = 21698106459076a83e9eaae9cc752b25
+
+ [~] ===========================
+
+ [+] 1 vulnerabilities were detected.
+
+ [+] Cross-Site Scripting (XSS)
+ [~] ~~~~~~~~~~~~~~~~~~~~
+ [~] Severity: High
+ [~] URL:      http://localhost/~zapotek/tests/forms/login.php
+ [~] Elements: form
+ [~] Variable: xss
+ [~] Description:
+ [~] Client-side code, like JavaScript, can
+                    be injected into the web application.
+
+ [~] CWE: http://cwe.mitre.org/data/definitions/79.html
+
+ [~] Requires manual verification?: false
+
+ [~] References:
+ [~]   ha.ckers - http://ha.ckers.org/xss.html
+ [~]   Secunia - http://secunia.com/advisories/9716/
+
+ [*] Variations
+ [~] ----------
+ [~] Variation 1:
+ [~] URL: http://localhost/~zapotek/tests/forms/login.php
+ [~] ID:  <arachni_xss_ccf5b233c901dd3023aac135acd390aef5d111699be6aa646710d5362417496a
+ [~] Injected value:     1<arachni_xss_ccf5b233c901dd3023aac135acd390aef5d111699be6aa646710d5362417496a
+ [~] Regular expression: (?-mix:<arachni_xss_ccf5b233c901dd3023aac135acd390aef5d111699be6aa646710d5362417496a)
+ [~] Matched string:     <arachni_xss_ccf5b233c901dd3023aac135acd390aef5d111699be6aa646710d5362417496a
+
+
+
+
+ [*] Dumping audit results in '2010-11-24 15:11:50 +0000.afr'.
+ [*] Done!
+
+ [~] Sent 20 requests.
+ [~] Received and analyzed 20 responses.
+ [~] In 00:00:04
+ [~] Average: 4 requests/second.
+</code></pre>
+
 
 h2(#proxy). "Proxy":#proxy
 
@@ -1025,18 +1202,17 @@ Tells Arachni authenticate itself with the proxy server using the supplied usern
 
 h3(#proxy-type). "Proxy type ==(--proxy-type)==":#proxy-type
 
-*Expects*: socks OR http
+*Expects*: http, http_1_0, socks4, socks5, socks4a
 *Default*: disabled OR http
 *Multiple invocations?*: no
 
 Tells Arachni what protocol to use to connect and comunicate with the proxy server.
 
-
 h2(#cli_help_output). "CLI Help Output":#cli_help_output
 
 <pre><code>
 $ ./arachni.rb -h
-Arachni - Web Application Security Scanner Framework v0.2 [0.1.7]
+Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
                                       <zapotek@segfault.gr>
                (With the support of the community and the Arachni Team.)
@@ -1064,7 +1240,7 @@ Arachni - Web Application Security Scanner Framework v0.2 [0.1.7]
 
     --http-req-limit            concurent HTTP requests limit
                                   (Be carefull not to kill your server.)
-                                  (Default: 200)
+                                  (Default: 60)
                                   (*NOTE*: If your scan seems unresponsive try lowering the limit.)
 
     --http-harvest-last         build up the HTTP request queue of the audit for the whole site
@@ -1088,6 +1264,7 @@ Arachni - Web Application Security Scanner Framework v0.2 [0.1.7]
                                   (It'll make it easier on the sys-admins during log reviews.)
                                   (Will be appended to the user-agent string.)
 
+
     Profiles -----------------------
 
     --save-profile=<file>       save the current run profile/options to <file>
@@ -1100,6 +1277,7 @@ Arachni - Web Application Security Scanner Framework v0.2 [0.1.7]
                                       * --redundant)
 
     --show-profile              will output the running profile as CLI arguments
+
 
     Crawler -----------------------
 
@@ -1166,22 +1344,28 @@ Arachni - Web Application Security Scanner Framework v0.2 [0.1.7]
                                       --mods=*,-backup_files,-xss
                                    The above will load all modules except for the 'backup_files' and 'xss' modules. )
 
+
     Reports ------------------------
 
     --lsrep                       list available reports
 
-    --repsave=<file>              save the audit results in <file>
-                                    (The file will be saved with an extention of: .afr)
+    --repload=<file>              load audit results from an .afr file
+                                    (Allows you to create new reports from finished scans.)
 
-    --repload=<file>              load audit results from <file>
-                                    (Allows you to create a new reports from old/finished scans.)
+    --report='<report>:<optname>=<val>,<optname2>=<val2>,...'
 
-    --repopts=<option1>:<value>,<option2>:<value>,...
-                                  Set options for the selected reports.
-                                    (One invocation only, options will be applied to all loaded reports.)
-
-    --report=<repname>            <repname>: the name of the report as displayed by '--lsrep'
+                                  <report>: the name of the report as displayed by '--lsrep'
                                     (Default: stdout)
+                                    (Can be used multiple times.)
+
+
+    Plugins ------------------------
+
+    --lsplug                      list available plugins
+
+    --plugin='<plugin>:<optname>=<val>,<optname2>=<val2>,...'
+
+                                  <plugin>: the name of the plugin as displayed by '--lsplug'
                                     (Can be used multiple times.)
 
 
@@ -1191,6 +1375,7 @@ Arachni - Web Application Security Scanner Framework v0.2 [0.1.7]
 
     --proxy-auth=<user:passwd>    specify proxy auth credentials
 
-    --proxy-type=<type>           proxy type can be either socks or http
+    --proxy-type=<type>           proxy type can be http, http_1_0, socks4, socks5, socks4a
                                     (Default: http)
+
  </code></pre>
