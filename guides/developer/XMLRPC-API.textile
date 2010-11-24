@@ -237,7 +237,7 @@ server.call( "opts.redundant=", redundant )
 h2(#plugins). "Load the plugins you want to run":#plugins
 
 *Expects*: array of strings
-*Default*: []
+*Default*: {}
 
 ```ruby
 plugins = {
