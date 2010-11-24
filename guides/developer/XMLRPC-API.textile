@@ -22,6 +22,7 @@ To perform an audit the steps are very straight forward:
 ## "HTTP harvest last (opts.http_harvest_last=)":#options_http_harvest_last
 ## "Redundancy rules (opts.redundant=)":#options_redundant
 # "Load the modules you want to run":#modules
+# "Load the plugins you want to run":#plugins
 # "Run the framework":#run
 ## "Get the progress while busy":#run_busy
 ## "Pausing and Resuming":#run_pause_resume
@@ -233,6 +234,23 @@ redundant = [
 server.call( "opts.redundant=", redundant )
 ```
 
+h2(#plugins). "Load the plugins you want to run":#plugins
+
+*Expects*: array of strings
+*Default*: []
+
+```ruby
+plugins = {
+    'proxy'         => {}, # empty options
+    'autologin'     => {
+        'url'    =>  'http://demo.testfire.net/bank/login.aspx',
+        'params' =>  'uid=jsmith&passw=Demo1234'
+    },
+}
+
+server.call( "plugins.load", plugins )
+```
+
 h2(#modules). "Load the modules you want to run":#modules
 
 *Expects*: array of strings
@@ -363,7 +381,11 @@ server.call( "opts.redundant=", redundant )
 server.call( "opts.link_count_limit=", 1 )
 
 server.call( "opts.http_harvest_last=", true )
+
 server.call( "opts.audit_links=", true )
+server.call( "opts.audit_forms=", true )
+server.call( "opts.audit_cookies=", true )
+
 server.call( "opts.exclude_cookies=", [ 'sessionid', 'some_auth_cookie' ] )
 server.call( "opts.user_agent=", 'FooBar/0.1' )
 server.call( "modules.load", [ '*' ] )
