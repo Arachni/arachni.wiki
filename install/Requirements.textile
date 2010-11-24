@@ -1,6 +1,10 @@
 h2. Version 0.2.1
 
-In order to use the Arachni Framework you will need the following:
+As of (the upcoming) version 0.2.1 Arachni will also be released as "CDE packages":http://stanford.edu/~pgbovine/cde.html for 32bit and 64bit architectures.
+CDE packages are self contained and thus alleviate the need for Ruby and other dependencies to be installed.
+You can choose the CDE package that suits you best from the "download":https://github.com/Zapotek/arachni/downloads page and escape the dependency hell.
+
+Otherwise, in order to use the Arachni Framework you will need the following:
 
 * ruby1.9.1 or later (preferably v1.9.2)
 * Nokogiri
@@ -16,7 +20,14 @@ In order to use the Arachni Framework you will need the following:
 * YARD (if you want to generate the documentation)
 ** <pre><code>sudo gem install yard</code></pre>
 
-Run the following command to install all dependencies:
-<pre><code>sudo gem install nokogiri robots typhoeus awesome_print liquid yard</code></pre>
+Run the following to install all required system libraries:
+<pre><code>sudo apt-get install libxml2-dev libxslt1-dev libcurl4-openssl-dev ruby1.9.1-full ruby1.8-dev rubygems</code></pre>
+
+(Adapt the above line to your Linux distro.)
+
+Run the following to install all gem dependencies:
+<pre><code>sudo gem install nokogiri typhoeus awesome_print liquid yard robots</code></pre>
+
+(If you have more than one Ruby version installed make sure that you install the gems and run Arachni with the proper version.)
 
 In the unlikely case that you are unable to run Arachni, even after installing all dependencies, please submit a bug report: "http://github.com/Zapotek/arachni/issues":http://github.com/Zapotek/arachni/issues
