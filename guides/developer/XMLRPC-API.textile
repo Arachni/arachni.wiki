@@ -7,6 +7,9 @@ Since Ruby is my language of preference I will provide examples in it in order t
 
 To perform an audit the steps are very straight forward:
 # "Connect to the Arachni XMLRPC server":#connect
+# "Retrieve framework components":#retrieve
+## "Modules":#retrieve_modules
+## "Plugins":#retrieve_plugins
 # "Set the options you want":#options
 ## "Setting the URL (opts.url=)":#options_url
 ## "Audit links (opts.audit_links=)":#options_audit_links
@@ -63,6 +66,198 @@ require 'xmlrpc/client'
 
 server = XMLRPC::Client.new2( 'http://localhost:1337' )
 ```
+
+h2(#retrieve). "Retrieve framework components":#retrieve
+
+h3(#retrieve_modules). "Modules (framework.lsmod)":#retrieve_modules
+
+To set retrieve all available modules:
+```ruby
+server.call( "framework.lsmod" )
+```
+Which will return something like:
+<pre><code>
+[
+    [ 0] {
+                 "name" => "XSSPath",
+          "description" => "Cross-Site Scripting module for path injection",
+             "elements" => [],
+               "author" => "zapotek",
+              "version" => "0.1.2",
+           "references" => {
+            "ha.ckers" => "http://ha.ckers.org/xss.html",
+             "Secunia" => "http://secunia.com/advisories/9716/"
+        },
+              "targets" => {
+            "Generic" => "all"
+        },
+        "vulnerability" => {
+                       "name" => "Cross-Site Scripting (XSS) in path",
+                "description" => "Client-side code, like JavaScript, can\n                    be injected into the web application.",
+                        "cwe" => "79",
+                   "severity" => "High",
+                     "cvssv2" => "9.0",
+            "remedy_guidance" => "",
+                "remedy_code" => ""
+        },
+             "mod_name" => "xss_path",
+         "dependencies" => [],
+                 "path" => "/home/zapotek/workspace/arachni/modules/audit/xss_path.rb"
+    },
+    [ 1] {
+                 "name" => "LDAPInjection",
+          "description" => "It tries to force the web application to\n                return LDAP error messages in order to discover failures\n                in user input validation.",
+             "elements" => [
+            [0] "form",
+            [1] "link",
+            [2] "cookie"
+        ],
+               "author" => "Tasos \"Zapotek\" Laskos <tasos.laskos@gmail.com>",
+              "version" => "0.1",
+           "references" => {
+             "WASC" => "http://projects.webappsec.org/w/page/13246947/LDAP-Injection",
+            "OWASP" => "http://www.owasp.org/index.php/LDAP_injection"
+        },
+              "targets" => {
+            "Generic" => "all"
+        },
+        "vulnerability" => {
+                       "name" => "LDAP Injection",
+                "description" => "LDAP queries can be injected into the web application\n                    which can be used to disclose sensitive data of affect the execution flow.",
+                        "cwe" => "90",
+                   "severity" => "High",
+                     "cvssv2" => "",
+            "remedy_guidance" => "User inputs must be validated and filtered\n                    before being used in an LDAP query.",
+                "remedy_code" => ""
+        },
+             "mod_name" => "ldapi",
+         "dependencies" => [],
+                 "path" => "/home/zapotek/workspace/arachni/modules/audit/ldapi.rb"
+    },
+    [ 2] {
+                 "name" => "SimpleCmdExec",
+          "description" => "Simple shell command execution recon module",
+             "elements" => [
+            [0] "form",
+            [1] "link",
+            [2] "cookie"
+        ],
+               "author" => "zapotek",
+              "version" => "0.1.2",
+           "references" => {
+            "OWASP" => "http://www.owasp.org/index.php/OS_Command_Injection"
+        },
+              "targets" => {
+            "Generic" => "all"
+        },
+        "vulnerability" => {
+                       "name" => "OS command injection",
+                "description" => "The web application allows an attacker to\n                    execute arbitrary OS commands.",
+                        "cwe" => "78",
+                   "severity" => "High",
+                     "cvssv2" => "9.0",
+            "remedy_guidance" => "User inputs must be validated and filtered\n                    before being evaluated as OS level shell code.",
+                "remedy_code" => "",
+             "metasploitable" => "unix/webapp/arachni_exec"
+        },
+             "mod_name" => "simple_cmd_exec",
+         "dependencies" => [],
+                 "path" => "/home/zapotek/workspace/arachni/modules/audit/simple_cmd_exec.rb"
+    },
+    [ 3] {
+                 "name" => "XSS",
+          "description" => "Cross-Site Scripting recon module",
+             "elements" => [
+            [0] "form",
+            [1] "link",
+            [2] "cookie",
+            [3] "header"
+        ],
+               "author" => "zapotek",
+              "version" => "0.2",
+           "references" => {
+            "ha.ckers" => "http://ha.ckers.org/xss.html",
+             "Secunia" => "http://secunia.com/advisories/9716/"
+        },
+              "targets" => {
+            "Generic" => "all"
+        },
+        "vulnerability" => {
+                       "name" => "Cross-Site Scripting (XSS)",
+                "description" => "Client-side code, like JavaScript, can\n                    be injected into the web application.",
+                        "cwe" => "79",
+                   "severity" => "High",
+                     "cvssv2" => "9.0",
+            "remedy_guidance" => "",
+                "remedy_code" => ""
+        },
+             "mod_name" => "xss",
+         "dependencies" => [],
+                 "path" => "/home/zapotek/workspace/arachni/modules/audit/xss.rb"
+    },
+
+	[...and many more...]
+]
+</code></pre>
+
+h3(#retrieve_plugins). "Plugins (framework.lsplug)":#retrieve_plugins
+
+To set retrieve all available plugins:
+```ruby
+server.call( "framework.lsplug" )
+```
+<pre><code>
+[
+    [0] {
+               "name" => "Proxy",
+        "description" => "Gathers data based on user actions and exchanged HTTP\n                traffic and pushes that data to the framework's page-queue to be audited.\n                It also updates the framework cookies with the cookies of the HTTP requests and\n                responses, thus it can also be used to login to a web application.",
+             "author" => "Tasos \"Zapotek\" Laskos <tasos.laskos@gmail.com>",
+            "version" => "0.1",
+            "options" => [
+            [0] {
+                    "name" => "port",
+                "required" => false,
+                    "desc" => "Port to bind to.",
+                 "default" => 8282,
+                   "enums" => []
+            },
+            [1] {
+                    "name" => "bind_address",
+                "required" => false,
+                    "desc" => "IP address to bind to.",
+                 "default" => "0.0.0.0",
+                   "enums" => []
+            }
+        ],
+          "plug_name" => "proxy",
+               "path" => "/home/zapotek/workspace/arachni/plugins/proxy.rb"
+    },
+    [1] {
+               "name" => "AutoLogin",
+        "description" => "It looks for the login form in the user provided URL,\n                merges its input fields with the user supplied parameters and sets the cookies\n                of the response and request as framework-wide cookies to be user by the spider later on.\n            ",
+             "author" => "Tasos \"Zapotek\" Laskos <tasos.laskos@gmail.com>",
+            "version" => "0.1",
+            "options" => [
+            [0] {
+                    "name" => "url",
+                "required" => true,
+                    "desc" => "The URL that contains the login form.",
+                 "default" => "nil",
+                   "enums" => []
+            },
+            [1] {
+                    "name" => "params",
+                "required" => true,
+                    "desc" => "Form parameters to submit. ( username=user&password=pass )",
+                 "default" => "nil",
+                   "enums" => []
+            }
+        ],
+          "plug_name" => "autologin",
+               "path" => "/home/zapotek/workspace/arachni/plugins/autologin.rb"
+    }
+]
+</code></pre>
 
 h2(#options). "Set the options you want":#options
 
