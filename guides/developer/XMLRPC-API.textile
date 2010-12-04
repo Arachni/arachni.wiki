@@ -71,7 +71,7 @@ h2(#retrieve). "Retrieve framework components":#retrieve
 
 h3(#retrieve_modules). "Modules (framework.lsmod)":#retrieve_modules
 
-To set retrieve all available modules:
+To retrieve all available modules:
 ```ruby
 server.call( "framework.lsmod" )
 ```
@@ -202,7 +202,7 @@ Which will return something like:
 
 h3(#retrieve_plugins). "Plugins (framework.lsplug)":#retrieve_plugins
 
-To set retrieve all available plugins:
+To retrieve all available plugins:
 ```ruby
 server.call( "framework.lsplug" )
 ```
