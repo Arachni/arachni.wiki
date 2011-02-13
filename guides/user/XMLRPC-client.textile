@@ -3,12 +3,13 @@ h2. Version 0.2.1
 The XMLRPC client command line interface is similar to the [[Command line user interface | Command line user interface]].
 
 The differences between the two are:
-# The =='--server'== option -- The URL of the XMLRPC server to connet to in the form of _http(s)://server:port/_
-# Lack of profile and proxy support.
+# The =='--server'== option -- The URL of the XMLRPC server to connect to in the form of _http(s)://server:port/_
+# Support for SSL peer verification for Dispatch server.
+# Lack of proxy support.
 
 <pre><code>
-$ ./arachni_xmlrpc.rb -h
-Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
+$ arachni_xmlrpc -h
+Arachni - Web Application Security Scanner Framework v0.2.2 [0.2]
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
                                       <zapotek@segfault.gr>
                (With the support of the community and the Arachni Team.)
@@ -17,9 +18,26 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
        Documentation: http://github.com/Zapotek/arachni/wiki
 
 
-  Usage:  arachni --server http[s]://host:port/ [options] url
+  Usage:  arachni_xmlrpc --server http[s]://host:port/ [options] url
 
   Supported options:
+
+
+    SSL --------------------------
+    (Do *not* use encrypted keys!)
+
+    --ssl                       use SSL?
+                                   (If you want encryption without authentication
+                                    you can skip rest of the SSL options.)
+
+    --ssl-pkey   <file>         location of the SSL private key (.pem)
+                                    (Used to verify the the client to the servers.)
+
+    --ssl-cert   <file>         location of the SSL certificate (.pem)
+                                    (Used to verify the the client to the servers.)
+
+    --ssl-ca     <file>         location of the CA certificate (.pem)
+                                    (Used to verify the servers to the client.)
 
 
     General ----------------------
@@ -60,6 +78,20 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
                                   (It'll make it easier on the sys-admins during log reviews.)
                                   (Will be appended to the user-agent string.)
 
+
+    Profiles -----------------------
+
+    --save-profile=<file>       save the current run profile/options to <file>
+
+    --load-profile=<file>       load a run profile from <file>
+                                  (Can be used multiple times.)
+                                  (You can complement it with more options, except for:
+                                      * --mods
+                                      * --redundant)
+
+    --show-profile              will output the running profile as CLI arguments
+
+
     Crawler -----------------------
 
     -e <regex>
@@ -85,6 +117,8 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
     --link-count=<number>       how many links to follow (default: inf)
 
     --redirect-limit=<number>   how many redirects to follow (default: inf)
+
+    --spider-first              spider first, audit later
 
 
     Auditor ------------------------
@@ -120,10 +154,18 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
 
     -m <modname,modname..>
     --mods=<modname,modname..>  comma separated list of modules to deploy
-                                  (Use '*' to deploy all modules)
-                                  (You can exclude modules by prefixing their name with a dash:
+                                  (Use '*' as a module name to deploy all modules or inside module names like so:
+                                      xss_*   to load all xss modules
+                                      sqli_*  to load all sql injection modules
+                                      etc.
+
+                                   You can exclude modules by prefixing their name with a dash:
                                       --mods=*,-backup_files,-xss
-                                   The above will load all modules except for the 'backup_files' and 'xss' modules. )
+                                   The above will load all modules except for the 'backup_files' and 'xss' modules.
+
+                                   Or mix and match:
+                                      -xss_*   to unload all xss modules. )
+
 
     Reports ------------------------
 
