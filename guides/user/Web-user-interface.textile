@@ -10,7 +10,7 @@ Then start the WebUI by running:
 
 And finally open up a browser window and visit: http://localhost:4567/
 
-h3. "Options"
+h3. Options
 
 You can see all available options using:
 <pre><code>$ arachni_web -h</code></pre>
