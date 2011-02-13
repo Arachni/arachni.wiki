@@ -32,8 +32,9 @@ To perform an audit the steps are very straight forward:
 ## "Get the progress while busy":#run_busy
 ## "Pausing and Resuming":#run_pause_resume
 # "Get the report":#report
-# "Reset the framework to be ready for safe re-use":#reset
-# "Optionally shutdown the server completely":#shutdown
+# "Shutdown the server":#shutdown
+# "Cancelling the scan":#cancel
+
 
 h3. "A minimalistic example":#example
 
@@ -573,7 +574,7 @@ To completely shutdown the server:
 server.call( "service.shutdown" )
 ```
 
-h2(#cancel). "Cancelling the scan":#shutdown
+h2(#cancel). "Cancelling the scan":#cancel
 
 In order to cancel a running scan it's best to tell the Arachni instance to clean up after itself
 before forcing a shutdown.
@@ -595,8 +596,8 @@ h2(#example). "A minimalistic example":#example
 
 If you are not using Ruby and can't use XMLRPC calls that contain '?' and '!' the following conventions will help you out.
 All methods that end in:
-# '?' are accessible using is_<methodname> (i.e. _busy?_ => _is_busy_)
-# '!' are accessible using <methodname> (i.e. _clean_up_! => _clean_up_)
+# '?' are accessible using _is_methodname_ (i.e. _busy?_ => _is_busy_)
+# '!' are accessible using _methodname_ (i.e. _clean_up_! => _clean_up_)
 
 ```ruby
 require 'xmlrpc/client'
