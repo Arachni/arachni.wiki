@@ -2,7 +2,7 @@ h2. Version 0.2.1
 
 The help output of the XMLRPC server if fairly straightforward:
 <pre><code>
-Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
+Arachni - Web Application Security Scanner Framework
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
                                       <zapotek@segfault.gr>
                (With the support of the community and the Arachni Team.)
@@ -11,7 +11,7 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
        Documentation: http://github.com/Zapotek/arachni/wiki
 
 
-  Usage:  arachni_xmlrpc.rb [options]
+  Usage:  arachni_xmlrpcd [options]
 
   Supported options:
 
@@ -19,11 +19,33 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
     --help                      output this
 
     --port                      specify port to listen to
+                                    (Default: 7331)
+
+    --reroute-to-logfile        reroute all output to a logfile under 'logs/'
+
+    --pool-size                 how many server workers/processes should be available
+                                  at any given moment (Default: 5)
+
+    --debug
+
+
+    SSL --------------------------
+
+    (All SSL options will be honored by the dispatched XMLRPC instances as well.)
+    (Do *not* use encrypted keys!)
 
     --ssl                       use SSL?
-    --ssl_pkey   <file>         location of the SSL private key (.key)
-    --ssl_cert   <file>         location of the SSL certificate (.cert)
-    --ssl_ca     <file>         location of the CA file (.cert)
+                                   (If you want encryption without authentication
+                                    you can skip rest of the SSL options.)
+
+    --ssl-pkey   <file>         location of the SSL private key (.pem)
+                                    (Used to verify the server to the clients.)
+
+    --ssl-cert   <file>         location of the SSL certificate (.pem)
+                                    (Used to verify the server to the clients.)
+
+    --ssl-ca     <file>         location of the CA certificate (.pem)
+                                    (Used to verify the clients to the server.)
 </code></pre>
 
 *Note*: You can use the _==--ssl==_ option without needing to set any of the related options.
