@@ -9,10 +9,6 @@ h2. "News":http://trainofthought.segfault.gr/category/projects/arachni/
 
 Arachni news straight from the developer's (my) blog.
 
-h2. [[Requirements | Requirements]]
-
-What you will need in order to use Arachni.
-
 h2. [[Known Issues | Known Issues]]
 
 Issues that you should be aware of when working with Arachni.
