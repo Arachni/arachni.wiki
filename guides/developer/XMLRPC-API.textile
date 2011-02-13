@@ -1,4 +1,4 @@
-h2. Version 0.2.1
+h2. Version 0.2.2
 
 I assume that you have already looked at the [[XMLRPC server | XMLRPC server]] documentation.
 If you plan on developing in Ruby (or can read Ruby) then you'll find the already implemented XMLRPC client very enlightening.
@@ -6,7 +6,8 @@ If you plan on developing in Ruby (or can read Ruby) then you'll find the alread
 Since Ruby is my language of preference I will provide examples in it in order to help you better understand the process and give you something that works to experiment with.
 
 To perform an audit the steps are very straight forward:
-# "Connect to the Arachni XMLRPC server":#connect
+# "Connect to the Arachni XMLRPC Dispatch server":#dispatcher_connect
+# "Request an Arachni instance":#dispatch
 # "Retrieve framework components":#retrieve
 ## "Modules":#retrieve_modules
 ## "Plugins":#retrieve_plugins
@@ -38,10 +39,10 @@ h3. "A minimalistic example":#example
 
 h2. Setting up the test environment
 
-First of all, we'll need to run an Arachni XMLRPC server instance to have something to work and play with.
+First of all, we'll need to run an Arachni XMLRPC Dispatch server to have something to work and play with.
 <pre>
-zapotek@zonster:~/workspace/arachni$ ruby arachni_xmlrpcd.rb
-Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
+$ arachni_xmlrpcd
+Arachni - Web Application Security Scanner Framework
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
                                       <zapotek@segfault.gr>
                (With the support of the community and the Arachni Team.)
@@ -50,22 +51,39 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
        Documentation: http://github.com/Zapotek/arachni/wiki
 
 
-[2010-11-13 05:08:15] INFO  WEBrick 1.3.1
-[2010-11-13 05:08:15] INFO  ruby 1.9.2 (2010-08-18) [x86_64-linux]
-[2010-11-13 05:08:15] INFO  WEBrick::HTTPServer#start: pid=30197 port=1337
+[2011-02-13 12:15:35] INFO  WEBrick 1.3.1
+[2011-02-13 12:15:35] INFO  ruby 1.9.2 (2010-12-25) [x86_64-linux]
+[...lots of similar output...]
 </pre>
 
-This is what happens when no options have been set; the default port is set to _1337_.
+This is what happens when no options have been set; the default port is set to _7331_.
 
-h2(#connect). "Connect to the Arachni XMLRPC server":#connect
+
+h2(#dispatcher_connect). "Connect to the Arachni XMLRPC Dispatch server":#dispatcher_connect
 
 Simple as:
 
 ```ruby
 require 'xmlrpc/client'
 
-server = XMLRPC::Client.new2( 'http://localhost:1337' )
+dispacher = XMLRPC::Client.new2( 'http://localhost:7331' )
 ```
+
+h2(#dispatch). "Request an Arachni instance":#dispatch
+
+```ruby
+# request for an instance to be dispatched
+instance = dispacher.call( "dispatcher.dispatch" )
+```
+
+h2(#instance_connect). "Connect to the Arachni XMLRPC instance":#instance_connect
+
+Simple as:
+
+```ruby
+server = XMLRPC::Client.new2( 'http://localhost:' + instance['port'].to_s )
+```
+
 
 h2(#retrieve). "Retrieve framework components":#retrieve
 
@@ -260,6 +278,24 @@ server.call( "framework.lsplug" )
 </code></pre>
 
 h2(#options). "Set the options you want":#options
+
+You can do that in 2 ways, either set them all at once or one at a time.
+
+To set them all at once:
+```ruby
+opts = {
+    'url' => 'http://demo.testfire.net',
+    'audit_links' => true,
+    'audit_forms' => true,
+    'audit_cookies' => true,
+    'audit_headers' => true,
+    'link_count_limit' => 1,
+    'user_agent'=> 'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_6; en-us) AppleWebKit/533.19.4 (KHTML, like Gecko) Version/5.0.3 Safari/5',
+}
+
+server.call( 'opts.set', opts )
+```
+You can use any of the available options that will be presented later in the _opts_ hash.
 
 h3(#options_url). "Setting the URL (opts.url=)":#options_url
 
@@ -523,112 +559,98 @@ To grab the results of the audit as a hash:
 server.call( "framework.report" )
 ```
 
-h2(#reset). "Reset the framework to be ready for safe re-use":#reset
-
-To prepare the service for reuse:
+To grab the results of the audit as a serialized AuditStore object:
 ```ruby
-server.call( "service.reset" )
+server.call( "framework.auditstore" )
 ```
 
 
-h2(#shutdown). "Optionally shutdown the server completely":#shutdown
+
+h2(#shutdown). "Shutdown the server":#shutdown
 
 To completely shutdown the server:
 ```ruby
 server.call( "service.shutdown" )
 ```
 
+h2(#cancel). "Cancelling the scan":#shutdown
+
+In order to cancel a running scan it's best to tell the Arachni instance to clean up after itself
+before forcing a shutdown.
+That way the framework and all running plugins will get a chance to register their results.
+
+```ruby
+server.call( "framework.clean_up!" )
+
+report = server.call( "framework.report" )
+# or
+# report = server.call( "framework.auditstore" )
+
+
+server.call( "service.shutdown" )
+```
+
+
 h2(#example). "A minimalistic example":#example
+
+If you are not using Ruby and can't use XMLRPC calls that contain '?' and '!' the following conventions will help you out.
+All methods that end in:
+# '?' are accessible using is_<methodname> (i.e. _busy?_ => _is_busy_)
+# '!' are accessible using <methodname> (i.e. _clean_up_! => _clean_up_)
 
 ```ruby
 require 'xmlrpc/client'
 require 'pp'
 
 # connect to the server
-server = XMLRPC::Client.new2( 'http://localhost:1337' )
+dispacher = XMLRPC::Client.new2( 'http://localhost:7331' )
 
 # set the url of the targe
-server.call( "opts.url=", "http://demo.testfire.net/" )
+instance = dispacher.call( "dispatcher.dispatch" )
 
-# stupid example stuff
-server.call( "opts.exclude=", ["do_not_follow"] )
+server = XMLRPC::Client.new2( 'http://localhost:' + instance['port'].to_s )
 
-# stupid example stuff again
-cookie_jar = {
-    'userid'    => 1,
-    'sessionid' => 'fdfdfDDfsdfszdf'
-}
-server.call( "opts.cookie_jar=", cookie_jar )
-
-# stupid example stuff again
-redundant = [
-    {
-        'regexp' => 'follow_me_3_times',
-        'count'  => 3
-    },
-    {
-        'regexp' => 'follow_me_5_times',
-        'count'  => 5
-    },
-]
-server.call( "opts.redundant=", redundant )
-
-# audit only the first page
-server.call( "opts.link_count_limit=", 1 )
-
-server.call( "opts.http_harvest_last=", true )
-
-server.call( "opts.audit_links=", true )
-server.call( "opts.audit_forms=", true )
-server.call( "opts.audit_cookies=", true )
-
-server.call( "opts.exclude_cookies=", [ 'sessionid', 'some_auth_cookie' ] )
-server.call( "opts.user_agent=", 'FooBar/0.1' )
-server.call( "modules.load", [ '*' ] )
-
-server.call( "framework.run" )
-
-pause = false
-# if the user hits Ctrl+C trap it
-trap( 'INT' ){ pause = true }
-
-# grab some output while the scan is running
-while( server.call( "framework.busy?" ) )
-
-    server.call( "service.output" ).each {
-        |out|
-        type = out.keys[0]
-        msg  = out.values[0]
-
-        next if msg.empty?
-
-        puts( "#{type}:  #{msg}" )
+begin
+    opts = {
+        'url' => 'http://demo.testfire.net',
+        'audit_links' => true,
+        'audit_forms' => true,
+        'audit_cookies' => true,
+        'audit_headers' => true,
+        # 'link_count_limit' => 1, # uncomment this line for a quick scan
+        'user_agent'=> 'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_6; en-us) AppleWebKit/533.19.4 (KHTML, like Gecko) Version/5.0.3 Safari/5',
     }
 
-    # this means that the user tried to interrupt the scan
-    if( pause )
+    # server.call( 'modules.load', ['xss'] )
+    server.call( 'modules.load', ['*'] ) # comment this line out and uncomment the above line for a quick scan
+    server.call( 'opts.set', opts )
+    server.call( 'framework.run' )
 
-        puts( 'Pausing...' )
-        server.call( "framework.pause!" )
-
-        puts( "Hit enter to continue..." )
-
-        # wait for user input
-        gets
-
-        puts( 'Resuming...' )
-        server.call( "framework.resume!" )
-
-        pause = false
+    #
+    # wait until the framework is finished
+    #
+    # you can also request a report at any point during the scan to get results
+    # as they are logged but let's keep it simple for the example
+    #
+    print "Running."
+    while( server.call( 'framework.is_busy' ) )
+        sleep( 1 )
+        print '.'
     end
+    puts '[Done]'
 
+rescue Exception
+    puts
+    puts 'Something bad happened.'
+    server.call( 'framework.clean_up!' )
+ensure
+
+    puts "Report:"
+    puts '--------------'
+    pp server.call( 'framework.report' )
+
+    puts "Shutting down."
+    server.call( 'service.shutdown' )
 end
-
-# grab the report
-pp server.call( "framework.report" )
-
-# reset to prepare for re-use
-server.call( "service.reset" )
-
 ```
 
