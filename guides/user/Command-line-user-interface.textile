@@ -1219,7 +1219,7 @@ h2(#cli_help_output). "CLI Help Output":#cli_help_output
 
 <pre><code>
 $ arachni -h
-Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
+Arachni - Web Application Security Scanner Framework v0.2.2 [0.2]
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
                                       <zapotek@segfault.gr>
                (With the support of the community and the Arachni Team.)
@@ -1275,7 +1275,6 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
     Profiles -----------------------
 
     --save-profile=<file>       save the current run profile/options to <file>
-                                  (The file will be saved with an extention of: .afp)
 
     --load-profile=<file>       load a run profile from <file>
                                   (Can be used multiple times.)
@@ -1312,6 +1311,8 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
 
     --redirect-limit=<number>   how many redirects to follow (default: inf)
 
+    --spider-first              spider first, audit later
+
 
     Auditor ------------------------
 
@@ -1346,10 +1347,17 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
 
     -m <modname,modname..>
     --mods=<modname,modname..>  comma separated list of modules to deploy
-                                  (Use '*' to deploy all modules)
-                                  (You can exclude modules by prefixing their name with a dash:
+                                  (Use '*' as a module name to deploy all modules or inside module names like so:
+                                      xss_*   to load all xss modules
+                                      sqli_*  to load all sql injection modules
+                                      etc.
+
+                                   You can exclude modules by prefixing their name with a dash:
                                       --mods=*,-backup_files,-xss
-                                   The above will load all modules except for the 'backup_files' and 'xss' modules. )
+                                   The above will load all modules except for the 'backup_files' and 'xss' modules.
+
+                                   Or mix and match:
+                                      -xss_*   to unload all xss modules. )
 
 
     Reports ------------------------
