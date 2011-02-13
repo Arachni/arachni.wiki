@@ -77,7 +77,7 @@ When verbosity is enabled Arachni will give you detailed information about what'
 h4(#verbosity_example). "Example":#verbosity_example
 
 Let's give this a try:
-<pre><code>arachni.rb -p --mods=xss http://localhost/zapotek/tests/forms/xss.php</code></pre>
+<pre><code>arachni -p --mods=xss http://localhost/zapotek/tests/forms/xss.php</code></pre>
 
 This will load the XSS module and audit all the forms (-p) in "http://localhost/zapotek/tests/forms/xss.php".
 
@@ -123,7 +123,7 @@ See the extra information in this example.
 In this case the verbose messages give information about the inputs that discovered the XSS vulnerability.
 
 <pre><code>
-$ ./arachni.rb -pv --mods=xss http://localhost/zapotek/tests/forms/xss.php
+$ arachni -pv --mods=xss http://localhost/zapotek/tests/forms/xss.php
 Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
                                       <zapotek@segfault.gr>
@@ -160,7 +160,7 @@ When this flag is enabled the system will output a lot of messages detailing wha
 
 If you don't want to be flooded by annoying and obscure messages you can pipe debugging output to a separate file when running Arachni using:
 <pre><code>
-$ ./arachni.rb -pv --mods=xss http://localhost/~zapotek/tests/forms/xss.php --debug 2> debug.log
+$ arachni -pv --mods=xss http://localhost/~zapotek/tests/forms/xss.php --debug 2> debug.log
 </code></pre>
 
 The debug.log file will contain something like:
@@ -344,7 +344,7 @@ This option allows you to save your current running configuration, all the optio
 
 h4(#save-profile_example). "Example":#save-profile_example
 
-<pre><code>./arachni.rb -pv --mods=xss http://site.com/ --save-profile=myprofile</code></pre>
+<pre><code>arachni -pv --mods=xss http://site.com/ --save-profile=myprofile</code></pre>
 
 
 h3(#load-profile). "Load profile ==(--load-profile)==":#load-profile
@@ -358,7 +358,7 @@ The load profile option does not restrict your ability to specify more options o
 
 h4(#load-profile_example). "Example":#load-profile_example
 
-<pre><code>./arachni.rb --load-profile=myprofile.afp</code></pre>
+<pre><code>arachni --load-profile=myprofile.afp</code></pre>
 
 h3(#show-profile). "Show profile ==(--show-profile)==":#show-profile
 
@@ -370,7 +370,7 @@ This option will output the running configuration as a string of command line ar
 
 h4(#show-profile_example). "Example":#show-profile_example
 
-<pre><code>./arachni.rb --show-profile --load-profile=myprofile.afp</pre></code>
+<pre><code>arachni --show-profile --load-profile=myprofile.afp</pre></code>
 
 h2(#crawler). "Crawler":#crawler
 
@@ -387,7 +387,7 @@ h4(#exclude_example). "Example":#exclude_example
 In this simple example we tell Arachni to exclude all URLs that contain the string "xss".
 Thus no further action was taken.
 <pre><code>
-$ ./arachni.rb --mods=xss http://localhost/zapotek/tests/forms/xss.php --exclude=xss
+$ arachni --mods=xss http://localhost/zapotek/tests/forms/xss.php --exclude=xss
 Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
                                       <zapotek@segfault.gr>
@@ -575,7 +575,7 @@ Tells Arachni to list all available modules based on the regular expressions pro
 h4(#lsmod_example). "Example":#lsmod_example
 
 <pre><code>
-$ ./arachni.rb --lsmod
+$ arachni --lsmod
 Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
                                       <zapotek@segfault.gr>
@@ -637,7 +637,7 @@ Exiting...
 You can filter module listing like so:
 <pre><code>
 
-$ ./arachni.rb --lsmod=xss --lsmod=path
+$ arachni --lsmod=xss --lsmod=path
 Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
                                       <zapotek@segfault.gr>
@@ -680,17 +680,17 @@ h4(#mods_example). "Example":#mods_example
 
 As CSV:
 <pre><code>
-$ ./arachni.rb --mods=xss,sqli,path_traversal http://localhost/
+$ arachni --mods=xss,sqli,path_traversal http://localhost/
 </code></pre>
 
 All modules:
 <pre><code>
-$ ./arachni.rb http://localhost/
+$ arachni http://localhost/
 </code></pre>
 
 Excluding modules:
 <pre><code>
-$ ./arachni.rb --mods=*,-backup_files,-xss http://www.test.com
+$ arachni --mods=*,-backup_files,-xss http://www.test.com
 </code></pre>
 The above will load all modules except for the 'backup_files' and 'xss' modules.
 
@@ -707,7 +707,7 @@ Lists all available reports.
 h4(#lsrep_example). "Example":#lsrep_example
 
 <pre><code>
-$ ./arachni.rb --lsrep
+$ arachni --lsrep
 Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
                                       <zapotek@segfault.gr>
@@ -824,7 +824,7 @@ h4(#repload_example). "Example":#repload_example
 
 Load an AFR report file and send it to the "stdout" report.
 <pre><code>
-$ ./arachni.rb --repload=2010-11-24\ 14\:52\:59\ +0000.afr --report=stdout
+$ arachni --repload=2010-11-24\ 14\:52\:59\ +0000.afr --report=stdout
 Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
                                       <zapotek@segfault.gr>
@@ -902,7 +902,7 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
 
 Load an AFR file and create an HTML report from it.
 <pre><code>
-$ ./arachni.rb --repload=2010-11-24\ 14\:52\:59\ +0000.afr --report=html
+$ arachni --repload=2010-11-24\ 14\:52\:59\ +0000.afr --report=html
 Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
                                       <zapotek@segfault.gr>
@@ -929,7 +929,7 @@ h4(#report_example). "Example":#report_example
 
 Running the HTML report with an outfile option:
 <pre><code>
-$ ./arachni.rb --mods=xss http://localhost/~zapotek/tests/forms/xss.php --report=html:outfile=my_html_report.html
+$ arachni --mods=xss http://localhost/~zapotek/tests/forms/xss.php --report=html:outfile=my_html_report.html
 Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
                                       <zapotek@segfault.gr>
@@ -979,7 +979,7 @@ Lists all available plugins.
 h4(#lsplug_example). "Example":#lsplug_example
 
 <pre><code>
-$ ./arachni.rb --lsplug
+$ arachni --lsplug
 Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
                                       <zapotek@segfault.gr>
@@ -1049,7 +1049,7 @@ h4(#plugin_example). "Example":#plugin_example
 
 Excluding the logout URL and running the AutoLogin plugin to automatically login to a web application:
 <pre><code>
-$ ./arachni.rb -m xss http://localhost/~zapotek/tests/forms/login.php \
+$ arachni -m xss http://localhost/~zapotek/tests/forms/login.php \
 -e logout \
 --plugin=autologin:url=http://localhost/~zapotek/tests/forms/login.php,params='username=user&password=pass'
 
@@ -1218,7 +1218,7 @@ Tells Arachni what protocol to use to connect and comunicate with the proxy serv
 h2(#cli_help_output). "CLI Help Output":#cli_help_output
 
 <pre><code>
-$ ./arachni.rb -h
+$ arachni -h
 Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
                                       <zapotek@segfault.gr>
