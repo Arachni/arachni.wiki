@@ -1,4 +1,4 @@
-h2. Version 0.2.1
+h2. Version 0.2.2
 
 The help output of the XMLRPC server if fairly straightforward:
 <pre><code>

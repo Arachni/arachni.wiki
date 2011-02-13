@@ -1,4 +1,4 @@
-h2. Version 0.2.1
+h2. Version 0.2.2
 
 There are a lot of options, customizations and tweaks you can use but fear not and don't let yourself be overwhelmed.
 
