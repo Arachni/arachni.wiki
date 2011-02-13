@@ -1,4 +1,4 @@
-h2. Version 0.2.1
+h2. Version 0.2.2
 
 Writing plugins is very straight forward and very similar in structure to writing reports.
 

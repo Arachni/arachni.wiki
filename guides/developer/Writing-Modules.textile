@@ -1,4 +1,4 @@
-h2. Version 0.2.1
+h2. Version 0.2.2
 
 There is only one thing you need to do when developing a module:
 * Implement an abstract class
@@ -474,18 +474,10 @@ class HelloWorld < Arachni::Module::Base
         # Instantiate a new Vulnerability class and
         # append it to the results array
         @__results << Vulnerability.new( {
-            :var          => 'n/a',
             :url          => @page.url,
-            :injected     => 'n/a',
-            :id           => 'n/a',
-            :regexp       => 'n/a',
             :regexp_match => 'Hello World!',
             :elem         => Vulnerability::Element::LINK,
             :response     => @page.html,
-            :headers      => {
-                :request    => 'n/a',
-                :response   => 'n/a',
-            }
         }.merge( self.class.info ) )
 
     end
@@ -776,12 +768,9 @@ class AdminDirectories < Arachni::Module::Base
         url = res.effective_url
         # append the result to the results array
         @results << Vulnerability.new( {
-            :var          => 'n/a',
             :url          => url,
             :injected     => dirname,
             :id           => dirname,
-            :regexp       => 'n/a',
-            :regexp_match => 'n/a',
             :elem         => Vulnerability::Element::LINK,
             :response     => res.body,
             :headers      => {

@@ -1,4 +1,4 @@
-h2. Version 0.2.1
+h2. Version 0.2.2
 
 Writing reports is a lot simpler than writing modules.
 They are pure Ruby inside an implemented abstract class without the need to use any API.
