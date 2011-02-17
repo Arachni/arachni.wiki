@@ -581,7 +581,7 @@ before forcing a shutdown.
 That way the framework and all running plugins will get a chance to register their results.
 
 ```ruby
-server.call( "framework.clean_up!" )
+server.call( "framework.clean_up!", true )
 
 report = server.call( "framework.report" )
 # or
@@ -643,7 +643,7 @@ begin
 rescue Exception
     puts
     puts 'Something bad happened.'
-    server.call( 'framework.clean_up!' )
+    server.call( "framework.clean_up!", true )
 ensure
 
     puts "Report:"
