@@ -54,8 +54,6 @@ Or you can mix and match; to run everything but the _xss_ modules:
 
 <pre><code>$ arachni http://example.net --mods=*,-xss_*</code></pre>
 
-For a full explanation of all available options you can consult the [User Guide](http://github.com/Zapotek/arachni/wiki/User-guide).
-
 h4. Performing a comprehensive scan quickly
 
 Arachni comes with a preconfigured profile (_profiles/comprehensive.afp_) for a comprehensive audit.
