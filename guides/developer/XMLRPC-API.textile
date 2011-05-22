@@ -1,4 +1,4 @@
-h2. Version 0.2.2
+h2. Version 0.2.3
 
 I assume that you have already looked at the [[XMLRPC server | XMLRPC server]] documentation.
 If you plan on developing in Ruby (or can read Ruby) then you'll find the already implemented XMLRPC client very enlightening.
@@ -62,12 +62,14 @@ This is what happens when no options have been set; the default port is set to _
 
 h2(#dispatcher_connect). "Connect to the Arachni XMLRPC Dispatch server":#dispatcher_connect
 
+*Depending on your configuration you may want to adjust SSL peer verification accordingly.*
+
 Simple as:
 
 ```ruby
 require 'xmlrpc/client'
 
-dispacher = XMLRPC::Client.new2( 'http://localhost:7331' )
+dispacher = XMLRPC::Client.new2( 'https://localhost:7331' )
 ```
 
 h2(#dispatch). "Request an Arachni instance":#dispatch
@@ -79,11 +81,15 @@ instance = dispacher.call( "dispatcher.dispatch" )
 
 h2(#instance_connect). "Connect to the Arachni XMLRPC instance":#instance_connect
 
+*Depending on your configuration you may want to adjust SSL peer verification accordingly.*
+
 Simple as:
 
 ```ruby
-server = XMLRPC::Client.new2( 'http://localhost:' + instance['port'].to_s )
+server = XMLRPC::Client.new2( 'https://localhost:' + instance['port'].to_s )
+server.cookie = 'token=' + instance['token'] + ';'
 ```
+*In order to successfully authenticate yourself to the instance don't forget to include the authentication token in a cookie named 'token'.*
 
 
 h2(#retrieve). "Retrieve framework components":#retrieve
@@ -604,12 +610,16 @@ require 'xmlrpc/client'
 require 'pp'
 
 # connect to the server
-dispacher = XMLRPC::Client.new2( 'http://localhost:7331' )
+dispacher = XMLRPC::Client.new2( 'https://localhost:7331' )
+dispacher.instance_variable_get( :@http ).instance_variable_set( :@verify_mode, OpenSSL::SSL::VERIFY_NONE )
 
 # set the url of the targe
 instance = dispacher.call( "dispatcher.dispatch" )
 
-server = XMLRPC::Client.new2( 'http://localhost:' + instance['port'].to_s )
+server = XMLRPC::Client.new2( 'https://localhost:' + instance['port'].to_s )
+server.cookie = 'token=' + instance['token'] + ';'
+
+server.instance_variable_get( :@http ).instance_variable_set( :@verify_mode, OpenSSL::SSL::VERIFY_NONE )
 
 begin
     opts = {
