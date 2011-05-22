@@ -6,12 +6,12 @@ This guide will walk you through each and everyone one of them and teach you how
 
 _If you intend to scan big and complex sites it's best that you read through this guide and evaluate all available options._
 
-h3. Quikckstart
+h3. Quickstart
 
 h4. Help
 
 In order to see everything Arachni has to offer execute:
-<pre><code>$ arachni -h
+<pre><code>$ arachni -h</code></pre>
 
 Or visit the Wiki.
 
