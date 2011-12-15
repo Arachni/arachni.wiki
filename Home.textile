@@ -15,7 +15,7 @@ Issues that you should be aware of when working with Arachni.
 
 h2. [[User guide | User guide]]
 
-Take a look in the user's guide to learn how to best utlize Arachni to scan your websites and create useful reports.
+Take a look in the user's guide to learn how to best utilize Arachni to scan your websites and create useful reports.
 
 h2. [[Developer guide | Developer guide]]
 

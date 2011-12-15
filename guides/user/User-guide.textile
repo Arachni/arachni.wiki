@@ -6,6 +6,6 @@ h2. [[Command line user interface | Command line user interface]]
 
 h2. [[Web user interface | Web user interface]]
 
-h2. [[XMLRPC client | XMLRPC client]]
+h2. [[RPC client | RPC client]]
 
-h2. [[XMLRPC server | XMLRPC server]]
+h2. [[RPC server | RPC server]]
