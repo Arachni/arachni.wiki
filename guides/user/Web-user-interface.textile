@@ -110,9 +110,6 @@ h2(#usage_dispatchers). "Dispatchers":#usage_dispatchers
 
 h2(#usage_log). "Log":#usage_log
 
-You can see all available options using:
-<pre><code>$ arachni_web -h</code></pre>
-
 h1(#shutdown). "Shutdown":#shutdown
 
 You can kill the WebUI by sending _Ctrl+C_ to the console from which you started it.
