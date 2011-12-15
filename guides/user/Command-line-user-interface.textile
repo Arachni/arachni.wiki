@@ -11,46 +11,46 @@ h3. Quickstart
 h4. Help
 
 In order to see everything Arachni has to offer execute:
-<pre><code>$ arachni -h</code></pre>
+```$ arachni -h```
 
 h4. Examples
 
 You can simply run Arachni like so:
 
-<pre><code>$ arachni http://test.com</code></pre>
+```$ arachni http://test.com```
 
 which will load all modules, the plugins under ```/plugins/defaults``` and audit all forms, links and cookies.
 
 In the following example all modules will be run against <i>http://test.com</i>, auditing links/forms/cookies and following subdomains --with verbose output enabled.<br/>
 The results of the audit will be saved in the the file <i>test.com.afr</i>.
 
-<pre><code>$ arachni -fv http://test.com --report=afr:outfile=test.com.afr</code></pre>
+```$ arachni -fv http://test.com --report=afr:outfile=test.com.afr```
 
 The Arachni Framework Report (.afr) file can later be loaded by Arachni to create a report, like so:
 
-<pre><code>$ arachni --repload=test.com.afr --report=html:outfile=my_report.html</code></pre>
+```$ arachni --repload=test.com.afr --report=html:outfile=my_report.html```
 
 or any other report type as shown by:
 
-<pre><code>$ arachni --lsrep</code></pre>
+```$ arachni --lsrep```
 
 h4. You can make module loading easier by using wildcards (*) and exclusions (-).
 
 To load all _xss_ modules using a wildcard:
 
-<pre><code>$ arachni http://example.net --mods=xss_*</code></pre>
+```$ arachni http://example.net --mods=xss_*```
 
 To load all _audit_ modules using a wildcard:
 
-<pre><code>$ arachni http://example.net --mods=audit*</code></pre>
+```$ arachni http://example.net --mods=audit*```
 
 To exclude only the _csrf_ module:
 
-<pre><code>$ arachni http://example.net --mods=*,-csrf</code></pre>
+```$ arachni http://example.net --mods=*,-csrf```
 
 Or you can mix and match; to run everything but the _xss_ modules:
 
-<pre><code>$ arachni http://example.net --mods=*,-xss_*</code></pre>
+```$ arachni http://example.net --mods=*,-xss_*```
 
 h4. Performing a full scan quickly
 
@@ -60,7 +60,7 @@ _NOTICE: Auditing headers can increase scan time by an order of magnitude (depen
 
 You can use it like so:
 
-<pre><code>$ arachni --load-profile=profiles/full.afp http://example.net</code></pre>
+```$ arachni --load-profile=profiles/full.afp http://example.net```
 
 
 _If you installed the Gem then you'll have to look for the "profiles" directory in your gems path._
@@ -142,7 +142,7 @@ When verbosity is enabled Arachni will give you detailed information about what'
 h4(#verbosity_example). "Example":#verbosity_example
 
 Let's give this a try:
-<pre><code>arachni -p --mods=xss http://localhost/zapotek/tests/forms/xss.php</code></pre>
+```arachni -p --mods=xss http://localhost/zapotek/tests/forms/xss.php```
 
 This will load the XSS module and audit all the forms (-p) in "http://localhost/zapotek/tests/forms/xss.php".
 
@@ -157,7 +157,7 @@ Arachni's output messages are classified into several categories, each of them p
 "[+]" messages are "ok" messages - positive matches.
 _I won't bother with coloring during the examples._
 
-<pre><code>
+```
 Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
                                       <zapotek@segfault.gr>
@@ -179,7 +179,7 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
  [*] XSS: Analyzing response #1...
  [*] XSS: Analyzing response #2...
  [+] XSS: In form var 'xss'  ( http://localhost/~zapotek/tests/forms/xss.php )
-</code></pre>
+```
 
 *Verbose mode enabled*
 
@@ -187,7 +187,7 @@ See the extra information in this example.
 "[v]" messages are verbose messages.
 In this case the verbose messages give information about the inputs that discovered the XSS vulnerability.
 
-<pre><code>
+```
 $ arachni -pv --mods=xss http://localhost/zapotek/tests/forms/xss.php
 Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
@@ -213,7 +213,7 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
  [v] XSS: Injected string:      1<arachni_xss_6b2d88aad3eb1e606ee4814b39cc36bfb4f11146309edb4a580f6847acef1224
  [v] XSS: Verified string:      <arachni_xss_6b2d88aad3eb1e606ee4814b39cc36bfb4f11146309edb4a580f6847acef1224
  [v] XSS: Matched regular expression: (?-mix:<arachni_xss_6b2d88aad3eb1e606ee4814b39cc36bfb4f11146309edb4a580f6847acef1224)
-</code></pre>
+```
 
 h3(#debug). "Debug mode ==(--debug)==":debug
 
@@ -224,12 +224,12 @@ h3(#debug). "Debug mode ==(--debug)==":debug
 When this flag is enabled the system will output a lot of messages detailing what's happening internally.
 
 If you don't want to be flooded by annoying and obscure messages you can pipe debugging output to a separate file when running Arachni using:
-<pre><code>
+```
 $ arachni -pv --mods=xss http://localhost/~zapotek/tests/forms/xss.php --debug 2> debug.log
-</code></pre>
+```
 
 The debug.log file will contain something like:
-<pre><code>
+```
 $ cat debug.log
  [!] XSS: Current audit ID: XSS:http://localhost/~zapotek/tests/forms/xss.php:form:["xss"]=<arachni_xss_5e2e830ed4f831cb30df6df05151022b94cd27991b459ae8c3b349e2bbd2dad1
  [!] XSS: Current audit ID: XSS:http://localhost/~zapotek/tests/forms/xss.php:form:["xss"]=__original_values__
@@ -323,7 +323,7 @@ $ cat debug.log
  [!] ------------
  [!] Trainer: Started for response with request ID: #1
  [!] Trainer: Training complete.
-</code></pre>
+```
 
 h3(#only-positives). "Only positives ==(--only-positives)==":#only-positives
 
@@ -393,7 +393,7 @@ Allows you to specify custom headers in the form of key-value pairs.
 
 h4(#custom-header_example). "Example":#custom-header_example
 
-<pre><code> --custom-header='field_name=field value'</code></pre>
+``` --custom-header='field_name=field value'```
 
 
 h3(#authed-by). "Authorized by ==(--authed-by)==":#authed-by
@@ -408,7 +408,7 @@ The _==--authed-by==_ value should contain information about the person who auth
 
 h4(#authed-by_example). "Example":#authed-by_example
 
-<pre><code> --authed-by='John Doe <jdoe@test.com>'</code></pre>
+``` --authed-by='John Doe <jdoe@test.com>'```
 
 h2(#profiles). "Profiles":#profiles
 
@@ -422,7 +422,7 @@ This option allows you to save your current running configuration, all the optio
 
 h4(#save-profile_example). "Example":#save-profile_example
 
-<pre><code>arachni -pv --mods=xss http://site.com/ --save-profile=myprofile</code></pre>
+```arachni -pv --mods=xss http://site.com/ --save-profile=myprofile```
 
 
 h3(#load-profile). "Load profile ==(--load-profile)==":#load-profile
@@ -436,7 +436,7 @@ The load profile option does not restrict your ability to specify more options o
 
 h4(#load-profile_example). "Example":#load-profile_example
 
-<pre><code>arachni --load-profile=myprofile.afp</code></pre>
+```arachni --load-profile=myprofile.afp```
 
 h3(#show-profile). "Show profile ==(--show-profile)==":#show-profile
 
@@ -448,7 +448,7 @@ This option will output the running configuration as a string of command line ar
 
 h4(#show-profile_example). "Example":#show-profile_example
 
-<pre><code>arachni --show-profile --load-profile=myprofile.afp</pre></code>
+```arachni --show-profile --load-profile=myprofile.afp```
 
 h2(#crawler). "Crawler":#crawler
 
@@ -464,7 +464,7 @@ h4(#exclude_example). "Example":#exclude_example
 
 In this simple example we tell Arachni to exclude all URLs that contain the string "xss".
 Thus no further action was taken.
-<pre><code>
+```
 $ arachni --mods=xss http://localhost/zapotek/tests/forms/xss.php --exclude=xss
 Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
@@ -526,7 +526,7 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
  [~] Received and analyzed 0 responses.
  [~] In 00:00:00
  [~] Average: 0 requests/second.
-</code></pre>
+```
 
 h3(#include). "Include ==(--include/-i)==":#include
 
@@ -544,7 +544,7 @@ h3(#redundant). "Redundant ==(--redundant)==":#redundant
 *Multiple invocations?*: yes
 
 The redundant option expects a regular expression and a counter, like so:
-<pre><code>--redundant='calendar.php':3</code></pre>
+```--redundant='calendar.php':3```
 
 This will cause URLs that contain "calendar.php" to be crawled only 3 times.
 
@@ -670,7 +670,7 @@ Tells Arachni to list all available modules based on the regular expressions pro
 
 h4(#lsmod_example). "Example":#lsmod_example
 
-<pre><code>
+```
 $ arachni --lsmod
 Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
@@ -728,10 +728,10 @@ Path:   /home/zapotek/workspace/arachni/modules/audit/simple_cmd_exec.rb
 
 Hit <space> <enter> to continue, any other key to exit.
 Exiting...
-</code></pre>
+```
 
 You can filter module listing like so:
-<pre><code>
+```
 
 $ arachni --lsmod=xss --lsmod=path
 Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
@@ -758,7 +758,7 @@ Targets:
  [~] Generic            all
 Path:   /home/zapotek/workspace/arachni/modules/audit/xss_path.rb
 
-</code></pre>
+```
 
 
 h3(#mods). "Modules ==(--mods/-m)==":#mods
@@ -775,19 +775,19 @@ You can prevent modules from loading by prefixing their name with a dash (-).
 h4(#mods_example). "Example":#mods_example
 
 As CSV:
-<pre><code>
+```
 $ arachni --mods=xss,sqli,path_traversal http://localhost/
-</code></pre>
+```
 
 All modules:
-<pre><code>
+```
 $ arachni http://localhost/
-</code></pre>
+```
 
 Excluding modules:
-<pre><code>
+```
 $ arachni --mods=*,-backup_files,-xss http://www.test.com
-</code></pre>
+```
 The above will load all modules except for the 'backup_files' and 'xss' modules.
 
 h2(#reports). "Reports":#reports
@@ -802,7 +802,7 @@ Lists all available reports.
 
 h4(#lsrep_example). "Example":#lsrep_example
 
-<pre><code>
+```
 $ arachni --lsrep
 Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
@@ -905,7 +905,7 @@ Options:
 Author:         zapotek
 Version:        0.1
 Path:   /home/zapotek/workspace/arachni/reports/afr.rb
-</code></pre>
+```
 
 h3(#repload). "Load a report ==(--repload)==":#repload
 
@@ -919,7 +919,7 @@ You can use this option to load a report file and convert it to another format.
 h4(#repload_example). "Example":#repload_example
 
 Load an AFR report file and send it to the "stdout" report.
-<pre><code>
+```
 $ arachni --repload=2010-11-24\ 14\:52\:59\ +0000.afr --report=stdout
 Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
@@ -994,10 +994,10 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
  [~] Injected value:     1<arachni_xss_955420f4722f1116416100259a0ff352f269f15ba0db23cca38c1428ef2ab42d
  [~] Regular expression: (?-mix:<arachni_xss_955420f4722f1116416100259a0ff352f269f15ba0db23cca38c1428ef2ab42d)
  [~] Matched string:     <arachni_xss_955420f4722f1116416100259a0ff352f269f15ba0db23cca38c1428ef2ab42d
-</code></pre>
+```
 
 Load an AFR file and create an HTML report from it.
-<pre><code>
+```
 $ arachni --repload=2010-11-24\ 14\:52\:59\ +0000.afr --report=html
 Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
@@ -1011,7 +1011,7 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
 
  [*] Creating HTML report...
  [*] Saved in '2010-11-24 14:53:35 +0000.html'.
-</code></pre>
+```
 
 h3(#report). "Report ==(--report)==":#report
 
@@ -1024,7 +1024,7 @@ Tells Arachni which report component to use.
 h4(#report_example). "Example":#report_example
 
 Running the HTML report with an outfile option:
-<pre><code>
+```
 $ arachni --mods=xss http://localhost/~zapotek/tests/forms/xss.php --report=html:outfile=my_html_report.html
 Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
@@ -1060,7 +1060,7 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
  [~] Received and analyzed 3 responses.
  [~] In 00:00:00
  [~] Average: 56 requests/second.
-</code></pre>
+```
 
 h2(#plugins). "Plugins":#plugins
 
@@ -1074,7 +1074,7 @@ Lists all available plugins.
 
 h4(#lsplug_example). "Example":#lsplug_example
 
-<pre><code>
+```
 $ arachni --lsplug
 Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
@@ -1131,7 +1131,7 @@ Author:         Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
 Version:        0.1
 Path:   /home/zapotek/workspace/arachni/plugins/autologin.rb
 
-</code></pre>
+```
 
 h3(#plugin). "Plugin ==(--plugin)==":#plugin
 
@@ -1144,7 +1144,7 @@ Tells Arachni which plugin components to run.
 h4(#plugin_example). "Example":#plugin_example
 
 Excluding the logout URL and running the AutoLogin plugin to automatically login to a web application:
-<pre><code>
+```
 $ arachni -m xss http://localhost/~zapotek/tests/forms/login.php \
 -e logout \
 --plugin=autologin:url=http://localhost/~zapotek/tests/forms/login.php,params='username=user&password=pass'
@@ -1282,7 +1282,7 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
  [~] Received and analyzed 20 responses.
  [~] In 00:00:04
  [~] Average: 4 requests/second.
-</code></pre>
+```
 
 
 h2(#proxy). "Proxy":#proxy
@@ -1313,7 +1313,7 @@ Tells Arachni what protocol to use to connect and comunicate with the proxy serv
 
 h2(#cli_help_output). "CLI Help Output":#cli_help_output
 
-<pre><code>
+```
 $ arachni -h
 Arachni - Web Application Security Scanner Framework v0.4 [0.2.5]
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
@@ -1499,4 +1499,4 @@ Arachni - Web Application Security Scanner Framework v0.4 [0.2.5]
                                     (Default: http)
 
 
- </code></pre>
+ ```
