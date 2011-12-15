@@ -120,7 +120,7 @@ The <i>Modules</i> and <i>Plug-ins</i> pages are pretty self-explanatory, they s
 
 h2(#usage_settings). "Settings":#usage_settings
 
-Nothing special, these options have identical effects with their [CLI](https://github.com/Zapotek/arachni/wiki/Command-line-user-interface) counterparts.
+Nothing special, these options have identical effects with their <a href="https://github.com/Zapotek/arachni/wiki/Command-line-user-interface">CLI</a> counterparts.
 
 h2(#usage_reports). "Reports":#usage_reports
 
