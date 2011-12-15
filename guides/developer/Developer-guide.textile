@@ -47,4 +47,4 @@ Plug-ins run in parallel to the framework and are executed right before the scan
 
 h2. [[RPC API | RPC API]]
 
-Detailed documentation on using the XMLRPC API to write your own client.
+Detailed documentation on using the RPC API to interact with the Arachni servers (Dispatcher/Instance) or write your own client.
