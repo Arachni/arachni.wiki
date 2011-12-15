@@ -7,8 +7,7 @@ h2. Version 0.4
 
 h3(#simple). "Simple setup":#simple
 
-Starting a Dispatcher can be as simple as:
-<code>arachni_rpcd</code>
+Starting a Dispatcher can be as simple as running: <code>arachni_rpcd</code>
 
 This will bind on <code>localhost:7331</code> by default.
 
