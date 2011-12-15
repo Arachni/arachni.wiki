@@ -152,7 +152,14 @@ If everything goes well the deployment will be saved and you'll see something ak
 
 h3(#usage_add-ons_scheduler). "Scheduler":#usage_add-ons_scheduler
 
+The Scheduler does exactly what its name suggests and the configuration options that it provides are identical to the ones of the "Start a scan" page.
+
 h2(#usage_dispatchers). "Dispatchers":#usage_dispatchers
+
+This page allows you to inspect the resource consumption and progress of your running scans.
+
+The following screenshot shows a high performance scan using just a couple of instances:
+<img src='http://zapotek.github.com/arachni/wiki/images/dispatchers.png'/>
 
 h2(#usage_log). "Log":#usage_log
 
