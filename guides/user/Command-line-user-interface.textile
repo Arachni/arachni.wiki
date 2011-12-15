@@ -11,6 +11,7 @@ h3. Quickstart
 h4. Help
 
 In order to see everything Arachni has to offer execute:
+
 ```$ arachni -h```
 
 h4. Examples
