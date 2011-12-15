@@ -70,7 +70,7 @@ This is what happens when no options have been set; the default port is set to _
 h2(#dispatcher_connect). "Connect to a Arachni RPC Dispatch server":#dispatcher_connect
 
 First of all, install the Arachni-RPC Pure client:
-```gem install arachni-rpc-pure``
+<pre>gem install arachni-rpc-pure</pre>
 
 Simple as:
 
