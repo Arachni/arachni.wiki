@@ -1,8 +1,8 @@
-h2. Version 0.2.2
+h2. Version 0.4
 
 There are a lot of options, customizations and tweaks you can use but fear not and don't let yourself be overwhelmed.
 
-This guide will walk you through each and everyone one of them and teach you how to use them in order to make your scans as efficient as possible.
+This guide will walk you through each and every one of them and teach you how to use them in order to make your scans as efficient as possible.
 
 _If you intend to scan big and complex sites it's best that you read through this guide and evaluate all available options._
 
@@ -13,15 +13,13 @@ h4. Help
 In order to see everything Arachni has to offer execute:
 <pre><code>$ arachni -h</code></pre>
 
-Or visit the Wiki.
-
 h4. Examples
 
 You can simply run Arachni like so:
 
 <pre><code>$ arachni http://test.com</code></pre>
 
-which will load all modules and audit all forms, links and cookies.
+which will load all modules, the plugins under ```/plugins/defaults``` and audit all forms, links and cookies.
 
 In the following example all modules will be run against <i>http://test.com</i>, auditing links/forms/cookies and following subdomains --with verbose output enabled.<br/>
 The results of the audit will be saved in the the file <i>test.com.afr</i>.
@@ -54,18 +52,9 @@ Or you can mix and match; to run everything but the _xss_ modules:
 
 <pre><code>$ arachni http://example.net --mods=*,-xss_*</code></pre>
 
-h4. Performing a comprehensive scan quickly
-
-Arachni comes with a preconfigured profile (_profiles/comprehensive.afp_) for a comprehensive audit.
-This profile loads all modules, audits links/forms/cookies and loads the HealthMap and Content-Types plugins.
-
-You can use it like so:
-
-<pre><code>$ arachni --load-profile=profiles/comprehensive.afp http://example.net</code></pre>
-
 h4. Performing a full scan quickly
 
-The _full_ profile adds header auditing to the _comprehensive_ profile.
+The _full_ profile adds header auditing to the defaults.
 
 _NOTICE: Auditing headers can increase scan time by an order of magnitude (depending on the website) and may be considered over-the-top in most scenarios._
 
@@ -89,6 +78,8 @@ h3. Command reference
 ## "HTTP harvest last ==(--http-harvest-last)==":#http-harvest-last
 ## "Cookie jar ==(--cookie-jar)==":#cookie-jar
 ## "User agent ==(--user-agent)==":#user-agent
+## "Custom header ==(--custom-header)==":#custom-header
+##* "Example":#custom-header_example
 ## "Authorized by ==(--authed-by)==":#authed-by
 ##* "Example":#authed-by_example
 # "Profiles":#profiles
@@ -108,6 +99,8 @@ h3. Command reference
 ## "Depth limit ==(--depth)==":#depth
 ## "Link count limit ==(--link-count)==":#link-count
 ## "Redirect limit ==(--redirect-limit)==":#redirect-limit
+## "Extend paths ==(--extend-paths)==":#extend-paths
+## "Restrict paths ==(--restrict-paths)==":#restrict-paths
 # "Auditor":#auditor
 ## "Audit links ==(--audit-links/-g)==":#audit-links
 ## "Audit forms ==(--audit-forms/-p)==":#audit-forms
@@ -390,6 +383,19 @@ h3(#user-agent). "User agent ==(--user-agent)==":#user-agent
 You can pass your own user agent string which will be sent to the webserver under audit.
 Default is _==Arachni/&lt;version&gt;==_.
 
+h3(#custom-header). "Custom header ==(--custom-header)==":#custom-header
+
+*Expects*: string
+*Default*: disabled
+*Multiple invocations?*: yes
+
+Allows you to specify custom headers in the form of key-value pairs.
+
+h4(#custom-header_example). "Example":#custom-header_example
+
+<pre><code> --custom-header='field_name=field value'</code></pre>
+
+
 h3(#authed-by). "Authorized by ==(--authed-by)==":#authed-by
 
 *Expects*: string
@@ -583,6 +589,24 @@ h3(#redirect-limit). "Redirect limit ==(--redirect-limit)==":#redirect-limit
 *Multiple invocations?*: no
 
 It specifies how many redirects the crawler should follow.
+
+h3(#extend-paths). "Extend paths ==(--extend-paths)==":#extend-paths
+
+*Expects*: file
+*Default*: disabled
+*Multiple invocations?*: yes
+
+Allows you to extend the scope of the audit by supplementing the paths discovered by the crawler with the paths in the file.
+The file must contains one path per line.
+
+h3(#restrict-paths). "Restrict paths ==(--restrict-paths)==":#restrict-paths
+
+*Expects*: file
+*Default*: disabled
+*Multiple invocations?*: yes
+
+Uses the paths contained in file instead of performing a crawl.
+
 
 h2(#auditor). "Auditor":#auditor
 
@@ -1291,12 +1315,12 @@ h2(#cli_help_output). "CLI Help Output":#cli_help_output
 
 <pre><code>
 $ arachni -h
-Arachni - Web Application Security Scanner Framework v0.2.2 [0.2]
+Arachni - Web Application Security Scanner Framework v0.4 [0.2.5]
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
                                       <zapotek@segfault.gr>
                (With the support of the community and the Arachni Team.)
 
-       Website:       http://github.com/Zapotek/arachni
+       Website:       http://arachni.segfault.gr - http://github.com/Zapotek/arachni
        Documentation: http://github.com/Zapotek/arachni/wiki
 
 
@@ -1317,9 +1341,9 @@ Arachni - Web Application Security Scanner Framework v0.2.2 [0.2]
 
     --only-positives            echo positive results *only*
 
-    --http-req-limit            concurent HTTP requests limit
-                                  (Be carefull not to kill your server.)
-                                  (Default: 60)
+    --http-req-limit            concurrent HTTP requests limit
+                                  (Be careful not to kill your server.)
+                                  (Default: 20)
                                   (*NOTE*: If your scan seems unresponsive try lowering the limit.)
 
     --http-harvest-last         build up the HTTP request queue of the audit for the whole site
@@ -1331,13 +1355,18 @@ Arachni - Web Application Security Scanner Framework v0.2.2 [0.2]
                                    *and* you feel dangerous you can use
                                    this flag with an increased '--http-req-limit'
                                    to get maximum performance out of your scan.)
-                                 (*WARNING*: When scanning large websites with hundreads
+                                 (*WARNING*: When scanning large websites with hundreds
                                   of pages this could eat up all your memory pretty quickly.)
 
-    --cookie-jar=<cookiejar>    netscape HTTP cookie file, use curl to create it
+    --cookie-jar=<cookiejar>    Netscape HTTP cookie file, use curl to create it
 
 
     --user-agent=<user agent>   specify user agent
+
+    --custom-header='<name>=<value>'
+
+                                specify custom headers to be included in the HTTP requests
+                                (Can be used multiple times.)
 
     --authed-by=<who>           who authorized the scan, include name and e-mail address
                                   (It'll make it easier on the sys-admins during log reviews.)
@@ -1368,7 +1397,7 @@ Arachni - Web Application Security Scanner Framework v0.2.2 [0.2]
                                   (Can be used multiple times.)
 
     --redundant=<regex>:<count> limit crawl on redundant pages like galleries or catalogs
-                                  (URLs matching <regex> will be crawled <count> links deep.)
+                                  (URLs matching <regex> will be crawled <count> amount of times.)
                                   (Can be used multiple times.)
 
     -f
@@ -1381,9 +1410,13 @@ Arachni - Web Application Security Scanner Framework v0.2.2 [0.2]
 
     --link-count=<number>       how many links to follow (default: inf)
 
-    --redirect-limit=<number>   how many redirects to follow (default: inf)
+    --redirect-limit=<number>   how many redirects to follow (default: 20)
 
-    --spider-first              spider first, audit later
+    --extend-paths=<file>       add the paths in <file> to the ones discovered by the crawler
+                                  (Can be used multiple times.)
+
+    --restrict-paths=<file>     use the paths in <file> instead of crawling
+                                  (Can be used multiple times.)
 
 
     Auditor ------------------------
@@ -1464,5 +1497,6 @@ Arachni - Web Application Security Scanner Framework v0.2.2 [0.2]
 
     --proxy-type=<type>           proxy type can be http, http_1_0, socks4, socks5, socks4a
                                     (Default: http)
+
 
  </code></pre>
