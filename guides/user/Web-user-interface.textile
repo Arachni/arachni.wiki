@@ -57,9 +57,8 @@ Arachni - Web Application Security Scanner Framework
     -h
     --help                      output this
 
-    --port                      specify port
-
-    --host                      specify host
+    --port                      specify port to listen on
+    --host                      specify host to bind to
 
     --username                  set username for HTTP basic auth
     --password                  set password for HTTP basic auth
@@ -69,6 +68,8 @@ Arachni - Web Application Security Scanner Framework
 ```
 
 h2(#configuration_authentication). "Authentication":#configuration_authentication
+
+The WebUI supports HTTP Basic auth which you can configure using the <i>--username</i> and <i>--password</i> arguments.
 
 h2(#configuration_ssl-settings). "SSL Settings":#configuration_ssl-settings
 
