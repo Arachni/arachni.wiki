@@ -3,8 +3,8 @@ h2. Version 0.4
 First of all, you should take a look at the <a href="https://github.com/Arachni/arachni-rpc">Arachni-RPC</a> protocol itself, especially its <a href="https://github.com/Arachni/arachni-rpc/wiki">design specification</a>.
 In order to provide functional examples of RPC interaction, I'll be using the <a href="https://github.com/Arachni/arachni-rpc-pure">pure Ruby client implementation</a> of the Arachni-RPC protocol.
 
-To perform an audit the steps are very straight forward:
-# "Connect to the Arachni RPC Dispatch server":#dispatcher_connect
+In order to perform an audit you have to go through the following straightforward steps:
+# "Connect to an Arachni RPC Dispatch server":#dispatcher_connect
 # "Request an Arachni instance":#dispatch
 # "Retrieve framework components":#retrieve
 ## "Modules":#retrieve_modules
@@ -38,7 +38,7 @@ h3. "A minimalistic example":#example
 
 h2. Setting up the test environment
 
-First of all, we'll need to run an Arachni RPC Dispatch server to have something to work and play with.
+First of all, we'll need to run an Arachni RPC Dispatcher to have something to work and play with.
 <pre>
 $ arachni_rpcd
 Arachni - Web Application Security Scanner Framework
@@ -50,44 +50,58 @@ Arachni - Web Application Security Scanner Framework
        Documentation: http://github.com/Zapotek/arachni/wiki
 
 
-[2011-02-13 12:15:35] INFO  WEBrick 1.3.1
-[2011-02-13 12:15:35] INFO  ruby 1.9.2 (2010-12-25) [x86_64-linux]
+Arachni - Web Application Security Scanner Framework v0.4 [0.2.5]
+       Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
+                                      <zapotek@segfault.gr>
+               (With the support of the community and the Arachni Team.)
+
+       Website:       http://github.com/Zapotek/arachni
+       Documentation: http://github.com/Zapotek/arachni/wiki
+
+
+I, [2011-12-15T08:20:23.095885 #25157]  INFO -- System: RPC Server started.
+I, [2011-12-15T08:20:23.096129 #25157]  INFO -- System: Listening on localhost:46207
 [...lots of similar output...]
 </pre>
 
 This is what happens when no options have been set; the default port is set to _7331_.
 
 
-h2(#dispatcher_connect). "Connect to the Arachni RPC Dispatch server":#dispatcher_connect
+h2(#dispatcher_connect). "Connect to a Arachni RPC Dispatch server":#dispatcher_connect
 
 *Depending on your configuration you may want to adjust SSL peer verification accordingly.*
 
 Simple as:
 
 ```ruby
-require 'rpc/client'
+require 'arachni/rpc/pure'
 
-dispacher = RPC::Client.new2( 'https://localhost:7331' )
+dispatcher = Arachni::RPC::Pure::Client.new(
+    :host  => 'localhost',
+    :port  => 7331
+)
 ```
 
 h2(#dispatch). "Request an Arachni instance":#dispatch
 
 ```ruby
 # request for an instance to be dispatched
-instance = dispacher.call( "dispatcher.dispatch" )
+instance_info = dispatcher.call( "dispatcher.dispatch" )
 ```
 
 h2(#instance_connect). "Connect to the Arachni RPC instance":#instance_connect
 
-*Depending on your configuration you may want to adjust SSL peer verification accordingly.*
-
 Simple as:
 
 ```ruby
-server = RPC::Client.new2( 'https://localhost:' + instance['port'].to_s )
-server.cookie = 'token=' + instance['token'] + ';'
+host, port = instance_info['url'].split( ':' )
+instance = Arachni::RPC::Pure::Client.new(
+    :host  => host,
+    :port  => port,
+    :token => instance_info['token']
+)
 ```
-*In order to successfully authenticate yourself to the instance don't forget to include the authentication token in a cookie named 'token'.*
+*In order to successfully authenticate yourself to the instance don't forget to include the authentication token.
 
 
 h2(#retrieve). "Retrieve framework components":#retrieve
@@ -96,129 +110,41 @@ h3(#retrieve_modules). "Modules (framework.lsmod)":#retrieve_modules
 
 To retrieve all available modules:
 ```ruby
-server.call( "framework.lsmod" )
+instance.call( "framework.lsmod" )
 ```
+
 Which will return something like:
 <pre><code>
 [
     [ 0] {
-                 "name" => "XSSPath",
-          "description" => "Cross-Site Scripting module for path injection",
-             "elements" => [],
-               "author" => "zapotek",
-              "version" => "0.1.2",
-           "references" => {
-            "ha.ckers" => "http://ha.ckers.org/xss.html",
-             "Secunia" => "http://secunia.com/advisories/9716/"
-        },
-              "targets" => {
-            "Generic" => "all"
-        },
-        "vulnerability" => {
-                       "name" => "Cross-Site Scripting (XSS) in path",
-                "description" => "Client-side code, like JavaScript, can\n                    be injected into the web application.",
-                        "cwe" => "79",
-                   "severity" => "High",
-                     "cvssv2" => "9.0",
-            "remedy_guidance" => "",
-                "remedy_code" => ""
-        },
-             "mod_name" => "xss_path",
-         "dependencies" => [],
-                 "path" => "/home/zapotek/workspace/arachni/modules/audit/xss_path.rb"
-    },
-    [ 1] {
-                 "name" => "LDAPInjection",
-          "description" => "It tries to force the web application to\n                return LDAP error messages in order to discover failures\n                in user input validation.",
-             "elements" => [
-            [0] "form",
-            [1] "link",
-            [2] "cookie"
+                :name => "Interesting responses",
+         :description => "Logs all non 200 (OK) server responses.",
+            :elements => [],
+              :author => [
+            [0] "Tasos \"Zapotek\" Laskos <tasos.laskos@gmail.com>"
         ],
-               "author" => "Tasos \"Zapotek\" Laskos <tasos.laskos@gmail.com>",
-              "version" => "0.1",
-           "references" => {
-             "WASC" => "http://projects.webappsec.org/w/page/13246947/LDAP-Injection",
-            "OWASP" => "http://www.owasp.org/index.php/LDAP_injection"
-        },
-              "targets" => {
+             :version => "0.1.1",
+             :targets => {
             "Generic" => "all"
         },
-        "vulnerability" => {
-                       "name" => "LDAP Injection",
-                "description" => "LDAP queries can be injected into the web application\n                    which can be used to disclose sensitive data of affect the execution flow.",
-                        "cwe" => "90",
-                   "severity" => "High",
-                     "cvssv2" => "",
-            "remedy_guidance" => "User inputs must be validated and filtered\n                    before being used in an LDAP query.",
-                "remedy_code" => ""
+               :issue => {
+                       :name => "Interesting server response.",
+                :description => "The server responded with a non 200 (OK) code. ",
+                       :tags => [
+                [0] "interesting",
+                [1] "response",
+                [2] "server"
+            ],
+                        :cwe => "",
+                   :severity => "Informational",
+                     :cvssv2 => "",
+            :remedy_guidance => "",
+                :remedy_code => ""
         },
-             "mod_name" => "ldapi",
-         "dependencies" => [],
-                 "path" => "/home/zapotek/workspace/arachni/modules/audit/ldapi.rb"
+            :mod_name => "interesting_responses",
+        :dependencies => [],
+                :path => "/home/zapotek/workspace/arachni/modules/recon/interesting_responses.rb"
     },
-    [ 2] {
-                 "name" => "SimpleCmdExec",
-          "description" => "Simple shell command execution recon module",
-             "elements" => [
-            [0] "form",
-            [1] "link",
-            [2] "cookie"
-        ],
-               "author" => "zapotek",
-              "version" => "0.1.2",
-           "references" => {
-            "OWASP" => "http://www.owasp.org/index.php/OS_Command_Injection"
-        },
-              "targets" => {
-            "Generic" => "all"
-        },
-        "vulnerability" => {
-                       "name" => "OS command injection",
-                "description" => "The web application allows an attacker to\n                    execute arbitrary OS commands.",
-                        "cwe" => "78",
-                   "severity" => "High",
-                     "cvssv2" => "9.0",
-            "remedy_guidance" => "User inputs must be validated and filtered\n                    before being evaluated as OS level shell code.",
-                "remedy_code" => "",
-             "metasploitable" => "unix/webapp/arachni_exec"
-        },
-             "mod_name" => "simple_cmd_exec",
-         "dependencies" => [],
-                 "path" => "/home/zapotek/workspace/arachni/modules/audit/simple_cmd_exec.rb"
-    },
-    [ 3] {
-                 "name" => "XSS",
-          "description" => "Cross-Site Scripting recon module",
-             "elements" => [
-            [0] "form",
-            [1] "link",
-            [2] "cookie",
-            [3] "header"
-        ],
-               "author" => "zapotek",
-              "version" => "0.2",
-           "references" => {
-            "ha.ckers" => "http://ha.ckers.org/xss.html",
-             "Secunia" => "http://secunia.com/advisories/9716/"
-        },
-              "targets" => {
-            "Generic" => "all"
-        },
-        "vulnerability" => {
-                       "name" => "Cross-Site Scripting (XSS)",
-                "description" => "Client-side code, like JavaScript, can\n                    be injected into the web application.",
-                        "cwe" => "79",
-                   "severity" => "High",
-                     "cvssv2" => "9.0",
-            "remedy_guidance" => "",
-                "remedy_code" => ""
-        },
-             "mod_name" => "xss",
-         "dependencies" => [],
-                 "path" => "/home/zapotek/workspace/arachni/modules/audit/xss.rb"
-    },
-
 	[...and many more...]
 ]
 </code></pre>
@@ -229,56 +155,38 @@ To retrieve all available plugins:
 ```ruby
 server.call( "framework.lsplug" )
 ```
+
 <pre><code>
 [
-    [0] {
-               "name" => "Proxy",
-        "description" => "Gathers data based on user actions and exchanged HTTP\n                traffic and pushes that data to the framework's page-queue to be audited.\n                It also updates the framework cookies with the cookies of the HTTP requests and\n                responses, thus it can also be used to login to a web application.",
-             "author" => "Tasos \"Zapotek\" Laskos <tasos.laskos@gmail.com>",
-            "version" => "0.1",
-            "options" => [
+    [ 0] {
+               :name => "Beep notify",
+        :description => "It beeps when the scan finishes.",
+             :author => [
+            [0] "Tasos \"Zapotek\" Laskos <tasos.laskos@gmail.com>"
+        ],
+            :version => "0.1",
+            :options => [
             [0] {
-                    "name" => "port",
+                    "name" => "repeat",
                 "required" => false,
-                    "desc" => "Port to bind to.",
-                 "default" => 8282,
-                   "enums" => []
+                    "desc" => "How many times to beep.",
+                 "default" => 4,
+                   "enums" => [],
+                    "type" => "integer"
             },
             [1] {
-                    "name" => "bind_address",
+                    "name" => "interval",
                 "required" => false,
-                    "desc" => "IP address to bind to.",
-                 "default" => "0.0.0.0",
-                   "enums" => []
+                    "desc" => "How long to wait between beeps.",
+                 "default" => 0.4,
+                   "enums" => [],
+                    "type" => "float"
             }
         ],
-          "plug_name" => "proxy",
-               "path" => "/home/zapotek/workspace/arachni/plugins/proxy.rb"
+          :plug_name => "beep_notify",
+               :path => "/home/zapotek/workspace/arachni/plugins/beep_notify.rb"
     },
-    [1] {
-               "name" => "AutoLogin",
-        "description" => "It looks for the login form in the user provided URL,\n                merges its input fields with the user supplied parameters and sets the cookies\n                of the response and request as framework-wide cookies to be user by the spider later on.\n            ",
-             "author" => "Tasos \"Zapotek\" Laskos <tasos.laskos@gmail.com>",
-            "version" => "0.1",
-            "options" => [
-            [0] {
-                    "name" => "url",
-                "required" => true,
-                    "desc" => "The URL that contains the login form.",
-                 "default" => "nil",
-                   "enums" => []
-            },
-            [1] {
-                    "name" => "params",
-                "required" => true,
-                    "desc" => "Form parameters to submit. ( username=user&password=pass )",
-                 "default" => "nil",
-                   "enums" => []
-            }
-        ],
-          "plug_name" => "autologin",
-               "path" => "/home/zapotek/workspace/arachni/plugins/autologin.rb"
-    }
+    [...and many more...]
 ]
 </code></pre>
 
@@ -298,8 +206,9 @@ opts = {
     'user_agent'=> 'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_6; en-us) AppleWebKit/533.19.4 (KHTML, like Gecko) Version/5.0.3 Safari/5',
 }
 
-server.call( 'opts.set', opts )
+instance.call( 'opts.set', opts )
 ```
+
 You can use any of the available options that will be presented later in the _opts_ hash.
 
 h3(#options_url). "Setting the URL (opts.url=)":#options_url
@@ -309,7 +218,7 @@ h3(#options_url). "Setting the URL (opts.url=)":#options_url
 
 To set the URL of the site you want to audit:
 ```ruby
-server.call( "opts.url=", "http://demo.testfire.net/" )
+instance.call( "opts.url=", "http://demo.testfire.net/" )
 ```
 
 h3(#options_audit_links). "Audit links (opts.audit_links=)":#options_audit_links
@@ -319,7 +228,7 @@ h3(#options_audit_links). "Audit links (opts.audit_links=)":#options_audit_links
 
 To audit link elements:
 ```ruby
-server.call( "opts.audit_links=", true )
+instance.call( "opts.audit_links=", true )
 ```
 
 h3(#options_audit_forms). "Audit forms (opts.audit_forms=)":#options_audit_forms
@@ -329,7 +238,7 @@ h3(#options_audit_forms). "Audit forms (opts.audit_forms=)":#options_audit_forms
 
 To audit form elements:
 ```ruby
-server.call( "opts.audit_forms=", true )
+instance.call( "opts.audit_forms=", true )
 ```
 
 h3(#options_audit_cookies). "Audit cookies (opts.audit_cookies=)":#options_audit_cookies
@@ -339,7 +248,7 @@ h3(#options_audit_cookies). "Audit cookies (opts.audit_cookies=)":#options_audit
 
 To audit cookies:
 ```ruby
-server.call( "opts.audit_cookies=", true )
+instance.call( "opts.audit_cookies=", true )
 ```
 
 h3(#options_audit_headers). "Audit headers (opts.audit_headers=)":#options_audit_headers
@@ -349,7 +258,7 @@ h3(#options_audit_headers). "Audit headers (opts.audit_headers=)":#options_audit
 
 To audit headers:
 ```ruby
-server.call( "opts.audit_headers=", true )
+instance.call( "opts.audit_headers=", true )
 ```
 
 h3(#options_link_count_limit). "Link count limit (opts.link_count_limit=)":#options_link_count_limit
@@ -359,7 +268,7 @@ h3(#options_link_count_limit). "Link count limit (opts.link_count_limit=)":#opti
 
 To limit how many pages will be crawled and audited:
 ```ruby
-server.call( "opts.link_count_limit=", 1 )
+instance.call( "opts.link_count_limit=", 1 )
 ```
 
 h3(#options_exclude_cookies). "Exclude cookies (opts.exclude_cookies=)":#options_exclude_cookies
@@ -369,7 +278,7 @@ h3(#options_exclude_cookies). "Exclude cookies (opts.exclude_cookies=)":#options
 
 To exclude cookies from the audit process:
 ```ruby
-server.call( "opts.exclude_cookies=", [ 'sessionid', 'some_auth_cookie' ] )
+instance.call( "opts.exclude_cookies=", [ 'sessionid', 'some_auth_cookie' ] )
 ```
 
 h3(#options_user_agent). "User agent (opts.user_agent=)":#options_user_agent
@@ -379,7 +288,7 @@ h3(#options_user_agent). "User agent (opts.user_agent=)":#options_user_agent
 
 To set the user agent:
 ```ruby
-server.call( "opts.user_agent=", 'FooBar/0.1' )
+instance.call( "opts.user_agent=", 'FooBar/0.1' )
 ```
 
 h3(#options_exclude). "Exclude rules (opts.exclude=)":#options_exclude
@@ -389,7 +298,7 @@ h3(#options_exclude). "Exclude rules (opts.exclude=)":#options_exclude
 
 To set an exclude rule:
 ```ruby
-server.call( "opts.exclude=", ["do_not_follow"] )
+instance.call( "opts.exclude=", ["do_not_follow"] )
 ```
 
 URLs that match any rule (which can contain regexp syntax) in the array will be ignored.
@@ -401,7 +310,7 @@ h3(#options_include). "Include rules (opts.include=)":#options_include
 
 To set an include rule:
 ```ruby
-server.call( "opts.include=", ["follow_me_only"] )
+instance.call( "opts.include=", ["follow_me_only"] )
 ```
 
 Only URLs that match any rule (which can contain regexp syntax) in the array will be followed.
@@ -417,17 +326,17 @@ cookie_jar = {
     'userid'    => 1,
     'sessionid' => 'fdfdfDDfsdfszdf'
 }
-server.call( "opts.cookie_jar=", cookie_jar )
+instance.call( "opts.cookie_jar=", cookie_jar )
 ```
 
 h3(#options_http_req_limit). "HTTP request limit (opts.http_req_limit=)":#options_http_req_limit
 
 *Expects*: integer
-*Default*: 60
+*Default*: 20
 
 To limit how many concurrent HTTP request are sent:
 ```ruby
-server.call( "opts.http_req_limit=", 200 )
+instance.call( "opts.http_req_limit=", 20 )
 ```
 
 *Note*: If your scan seems unresponsive try lowering the limit.
@@ -443,7 +352,7 @@ h3(#options_http_harvest_last). "HTTP harvest last (opts.http_harvest_last=)":#o
 Tells Arachni to build up the HTTP request queue with audit queries during the crawl for the *whole* site.
 Once the crawl finishes the HTTP requests will be sent and the responses will be harvested.
 ```ruby
-server.call( "opts.http_harvest_last=", true )
+instance.call( "opts.http_harvest_last=", true )
 ```
 
 *Note*: If you are scanning a high-end server and you are using a powerful machine with enough bandwidth *and* you feel dangerous, you can use this flag with an increased _http_req_limit_
@@ -468,7 +377,7 @@ redundant = [
         'count'  => 5
     },
 ]
-server.call( "opts.redundant=", redundant )
+instance.call( "opts.redundant=", redundant )
 ```
 
 h2(#plugins). "Load the plugins you want to run":#plugins
@@ -485,7 +394,7 @@ plugins = {
     },
 }
 
-server.call( "plugins.load", plugins )
+instance.call( "plugins.load", plugins )
 ```
 
 h2(#modules). "Load the modules you want to run":#modules
@@ -499,22 +408,22 @@ h2(#modules). "Load the modules you want to run":#modules
 
 mods = [ 'xss', 'path_traversal' ]
 
-server.call( "modules.load", mods )
+instance.call( "modules.load", mods )
 ```
 
 h2(#run). "Run the framework":#run
 
 To run the framework:
 ```ruby
-server.call( "framework.run" )
+instance.call( "framework.run" )
 ```
 
 h3(#run_busy). "Get the progress while busy":#run_busy
 
 ```ruby
-while( server.call( "framework.busy?" ) )
+while( instance.call( "framework.busy?" ) )
 
-    server.call( "service.output" ).each {
+    instance.call( "service.output" ).each {
         |out|
         type = out.keys[0]
         msg  = out.values[0]
@@ -532,9 +441,9 @@ h3(#run_pause_resume). "Pausing and Resuming":#run_pause_resume
 
 ```ruby
 cnt = 0
-while( server.call( "framework.busy?" ) )
+while( instance.call( "framework.busy?" ) )
 
-    server.call( "service.output" ).each {
+    instance.call( "service.output" ).each {
         |out|
         type = out.keys[0]
         msg  = out.values[0]
@@ -546,10 +455,10 @@ while( server.call( "framework.busy?" ) )
 
     if( cnt % 2 == 0 )
         puts( 'Pausing...' )
-        server.call( "framework.pause!" )
+        instance.call( "framework.pause!" )
     else
         puts( 'Resuming...' )
-        server.call( "framework.resume!" )
+        instance.call( "framework.resume!" )
     end
 
     sleep( 0.5 )
@@ -561,21 +470,19 @@ h2(#report). "Get the report":#report
 
 To grab the results of the audit as a hash:
 ```ruby
-server.call( "framework.report" )
+instance.call( "framework.report" )
 ```
 
-To grab the results of the audit as a serialized AuditStore object:
+To grab the results of the audit as an AuditStore object:
 ```ruby
-server.call( "framework.auditstore" )
+instance.call( "framework.auditstore" )
 ```
-
-
 
 h2(#shutdown). "Shutdown the server":#shutdown
 
 To completely shutdown the server:
 ```ruby
-server.call( "service.shutdown" )
+instance.call( "service.shutdown" )
 ```
 
 h2(#cancel). "Cancelling the scan":#cancel
@@ -585,39 +492,36 @@ before forcing a shutdown.
 That way the framework and all running plugins will get a chance to register their results.
 
 ```ruby
-server.call( "framework.clean_up!", true )
+instance.call( "framework.clean_up!" )
 
-report = server.call( "framework.report" )
+report = instance.call( "framework.report" )
 # or
-# report = server.call( "framework.auditstore" )
+# report = instance.call( "framework.auditstore" )
 
 
-server.call( "service.shutdown" )
+instance.call( "service.shutdown" )
 ```
 
 
 h2(#example). "A minimalistic example":#example
 
-If you are not using Ruby and can't use RPC calls that contain '?' and '!' the following conventions will help you out.
-All methods that end in:
-# '?' are accessible using _is_methodname_ (i.e. _busy?_ => _is_busy_)
-# '!' are accessible using _methodname_ (i.e. _clean_up_! => _clean_up_)
-
 ```ruby
-require 'rpc/client'
+require 'arachni/rpc/pure'
 require 'pp'
 
-# connect to the server
-dispacher = RPC::Client.new2( 'https://localhost:7331' )
-dispacher.instance_variable_get( :@http ).instance_variable_set( :@verify_mode, OpenSSL::SSL::VERIFY_NONE )
+dispatcher = Arachni::RPC::Pure::Client.new(
+    :host  => 'localhost',
+    :port  => 7331
+)
 
-# set the url of the targe
-instance = dispacher.call( "dispatcher.dispatch" )
+instance_info = dispatcher.call( "dispatcher.dispatch" )
 
-server = RPC::Client.new2( 'https://localhost:' + instance['port'].to_s )
-server.cookie = 'token=' + instance['token'] + ';'
-
-server.instance_variable_get( :@http ).instance_variable_set( :@verify_mode, OpenSSL::SSL::VERIFY_NONE )
+host, port = instance_info['url'].split( ':' )
+instance = Arachni::RPC::Pure::Client.new(
+    :host  => host,
+    :port  => port,
+    :token => instance_info['token']
+)
 
 begin
     opts = {
@@ -625,15 +529,13 @@ begin
         'audit_links' => true,
         'audit_forms' => true,
         'audit_cookies' => true,
-        'audit_headers' => true,
         # 'link_count_limit' => 1, # uncomment this line for a quick scan
-        'user_agent'=> 'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_6; en-us) AppleWebKit/533.19.4 (KHTML, like Gecko) Version/5.0.3 Safari/5',
     }
 
-    # server.call( 'modules.load', ['xss'] )
-    server.call( 'modules.load', ['*'] ) # comment this line out and uncomment the above line for a quick scan
-    server.call( 'opts.set', opts )
-    server.call( 'framework.run' )
+    # instance.call( 'modules.load', ['xss'] )
+    instance.call( 'modules.load', ['*'] ) # comment this line out and uncomment the above line for a quick scan
+    instance.call( 'opts.set', opts )
+    instance.call( 'framework.run' )
 
     #
     # wait until the framework is finished
@@ -642,24 +544,24 @@ begin
     # as they are logged but let's keep it simple for the example
     #
     print "Running."
-    while( server.call( 'framework.is_busy' ) )
+    while( instance.call( 'framework.busy?' ) )
         sleep( 1 )
         print '.'
     end
     puts '[Done]'
 
-rescue Exception
+rescue
     puts
     puts 'Something bad happened.'
-    server.call( "framework.clean_up!", true )
+    instance.call( "framework.clean_up!" )
 ensure
 
     puts "Report:"
     puts '--------------'
-    pp server.call( 'framework.report' )
+    pp instance.call( 'framework.report' )
 
     puts "Shutting down."
-    server.call( 'service.shutdown' )
+    instance.call( 'service.shutdown' )
 end
 ```
 
