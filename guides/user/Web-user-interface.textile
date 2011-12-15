@@ -95,7 +95,7 @@ h3(#usage_start-a-scan_single). "Single":#usage_start-a-scan_single
 
 A single scan can be performed easily enough, you just select a Dispatcher, enter the URL of your target and hit 'Launch Scan', as can be seen in the following picture.
 
-![Single scan](http://zapotek.github.com/arachni/wiki/images/simple_scan.png)
+<img src='http://zapotek.github.com/arachni/wiki/images/simple_scan.png'/>
 
 h3(#usage_start-a-scan_hpg). "High Performance":#usage_start-a-scan_hpg
 
