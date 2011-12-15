@@ -3,7 +3,7 @@ h2. Version 0.4
 The RPC client command line interface is similar to the [[Command line user interface | Command line user interface]].
 
 The differences between the two are:
-# The =='--server'== option -- The URL of the RPC server to connect to in the form of _host:port/_
+# The =='--server'== option -- The URL of the RPC server to connect to in the form of _host:port_
 # Support for SSL peer verification for Dispatch server.
 # Lack of proxy support.
 # Lack of restrict/extend paths for the crawler
