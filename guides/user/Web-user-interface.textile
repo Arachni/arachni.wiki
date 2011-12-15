@@ -103,10 +103,14 @@ A high performance scan utilizes more than one Arachni Instance to perform the a
 The master instance will perform the crawl and then calculate and distribute the workload amongst its slaves.
 This allows scan-time to be severely decreased, by as much as <i>n</i> times less under ideal circumstances, where <i>n</i> equals the number of running instances.
 
-There are a few criteria you can use in order to control distribution and avoid overhead or wasted resources.
-
-Once you have set up a Grid (i.e. configure at least 2 Dispatchers to have each other as neighbours) the "Start a scan" screen will change to this:
+Once you have set up a Grid (i.e. configured at least 2 Dispatchers to have each other as neighbours) the "Start a scan" screen will change to this:
 <img src='http://zapotek.github.com/arachni/wiki/images/hpg_scan_checkbox.png'/>
+
+The appended "[HP]" sign next to a Dispatcher's name means that a Dispatcher is part of a Grid and can be used in High Performance mode.
+And should you select to click that scary checkbox, you shall face the following:
+<img src='http://zapotek.github.com/arachni/wiki/images/hpg_scan_opts.png'/>
+
+There are a few criteria you can use in order to control distribution and avoid overhead or wasted resources.
 
 
 h2(#usage_modules). "Modules":#usage_modules
