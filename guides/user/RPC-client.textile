@@ -6,6 +6,7 @@ The differences between the two are:
 # The =='--server'== option -- The URL of the RPC server to connect to in the form of _http(s)://server:port/_
 # Support for SSL peer verification for Dispatch server.
 # Lack of proxy support.
+# Lack of restrict/extend paths for the crawler
 
 <pre><code>
 $ arachni_rpc -h
