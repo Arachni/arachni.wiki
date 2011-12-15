@@ -17,27 +17,27 @@ Here's how it's done:
 
 Firing up the first one:
 
-<code><pre>arachni_rpcd --pipe-id="Pipe 1" --nickname="My Dispatcher" --address=192.168.0.1</pre></code>
+<code>arachni_rpcd --pipe-id="Pipe 1" --nickname="My Dispatcher" --address=192.168.0.1</code>
 
 Adding more to make a Grid:
 
-<code><pre>arachni_rpcd --pipe-id="Pipe 2" --nickname="My second Dispatcher" --address=192.168.0.2 --neighbour=192.168.0.1:7331</pre></code>
+<code>arachni_rpcd --pipe-id="Pipe 2" --nickname="My second Dispatcher" --address=192.168.0.2 --neighbour=192.168.0.1:7331</code>
 
 Lather, rinse, repeat:
 
-<code><pre>arachni_rpcd --pipe-id="Pipe 3" --nickname="My third Dispatcher" --address=192.168.0.3 --neighbour=192.168.0.2:7331</pre></code>
+<code>arachni_rpcd --pipe-id="Pipe 3" --nickname="My third Dispatcher" --address=192.168.0.3 --neighbour=192.168.0.2:7331</code>
 
-<code><pre>arachni_rpcd --pipe-id="Pipe 4" --nickname="My forth Dispatcher" --address=192.168.0.4 --neighbour=192.168.0.3:7331</pre></code>
+<code>arachni_rpcd --pipe-id="Pipe 4" --nickname="My forth Dispatcher" --address=192.168.0.4 --neighbour=192.168.0.3:7331</code>
 
 That sort of setup assumes that each Dispatcher is on a machine with independent bandwidth lines (to the target website at least).
 
 If you want to, out of curiosity, start a few Dispatchers on localhost you will need to specify the ports:
 
-<code><pre>arachni_rpcd --pipe-id="Pipe 1" --nickname="My Dispatcher"</pre></code>
+<code>arachni_rpcd --pipe-id="Pipe 1" --nickname="My Dispatcher"</code>
 
-<code><pre>arachni_rpcd --pipe-id="Pipe 2" --nickname="My second Dispatcher" --port=1111 --neighbour=localhost:7331</pre></code>
+<code>arachni_rpcd --pipe-id="Pipe 2" --nickname="My second Dispatcher" --port=1111 --neighbour=localhost:7331</code>
 
-<code><pre>arachni_rpcd --pipe-id="Pipe 3" --nickname="My third Dispatcher" --port=2222 --neighbour=localhost:1111</pre></code>
+<code>arachni_rpcd --pipe-id="Pipe 3" --nickname="My third Dispatcher" --port=2222 --neighbour=localhost:1111</code>
 
 etc.
 
