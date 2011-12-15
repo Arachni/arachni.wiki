@@ -88,7 +88,14 @@ With the latter being only slightly more difficult than the former.
 
 h2(#usage_start-a-scan). "Start a scan":#usage_start-a-scan
 
+The first page, so eloquently entitled 'Start a scan', allows you to do just that.
+Although, there are a couple of ways of going about this depending on your setup and preference.
+
 h3(#usage_start-a-scan_single). "Single":#usage_start-a-scan_single
+
+A single scan can be performed easily enough, you just select a Dispatcher, enter the URL of your target and hit 'Launch Scan', as can be seen in the following picture.
+
+![Single scan](http://zapotek.github.com/arachni/wiki/images/simple_scan.png)
 
 h3(#usage_start-a-scan_hpg). "High Performance":#usage_start-a-scan_hpg
 
@@ -102,7 +109,7 @@ h2(#usage_reports). "Reports":#usage_reports
 
 h2(#usage_add-ons). "Add-ons":#usage_add-ons
 
-h3(#usage_add-ons_auto-deploy). "Autodeploy":#usage_add-ons_auto-deploy
+h3(#usage_add-ons_auto-deploy). "Auto-deploy":#usage_add-ons_auto-deploy
 
 h3(#usage_add-ons_scheduler). "Scheduler":#usage_add-ons_scheduler
 
