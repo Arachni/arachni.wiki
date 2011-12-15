@@ -38,7 +38,9 @@ Then start the WebUI by running:
 And finally open up a browser window and visit: http://localhost:4567/
 
 h1(#configuration). "Configuration":#configuration
+
 h2(#configuration_authentication). "Authentication":#configuration_authentication
+
 h2(#configuration_ssl-settings). "SSL Settings":#configuration_ssl-settings
 
 h1(#Usage). "Usage":#usage
