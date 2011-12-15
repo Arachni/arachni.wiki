@@ -163,6 +163,10 @@ The following screenshot shows a high performance scan using just a couple of in
 
 h2(#usage_log). "Log":#usage_log
 
+Not much to add to this, the name says it all:
+<img src='http://zapotek.github.com/arachni/wiki/images/log.png'/>
+
+
 h1(#shutdown). "Shutdown":#shutdown
 
 You can kill the WebUI by sending _Ctrl+C_ to the console from which you started it.
