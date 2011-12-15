@@ -1,9 +1,7 @@
 h2. Version 0.4
 
-First of all, you should also take a look at the <a href="https://github.com/Arachni/arachni-rpc">Arachni-RPC</a> protocol itself, especially its <a href="https://github.com/Arachni/arachni-rpc/wiki">design specification</a>.
-
-Since Ruby is my language of preference I will provide examples in it in order to help you better understand the process and give you something that works to experiment with.
-For that, I'll be using the <a href="https://github.com/Arachni/arachni-rpc-pure">pure Ruby client implementation</a> of the Arachni-RPC protocol.
+First of all, you should take a look at the <a href="https://github.com/Arachni/arachni-rpc">Arachni-RPC</a> protocol itself, especially its <a href="https://github.com/Arachni/arachni-rpc/wiki">design specification</a>.
+In order to provide functional examples of RPC interaction, I'll be using the <a href="https://github.com/Arachni/arachni-rpc-pure">pure Ruby client implementation</a> of the Arachni-RPC protocol.
 
 To perform an audit the steps are very straight forward:
 # "Connect to the Arachni RPC Dispatch server":#dispatcher_connect
