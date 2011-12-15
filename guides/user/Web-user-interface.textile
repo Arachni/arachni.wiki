@@ -43,7 +43,7 @@ h2(#configuration_authentication). "Authentication":#configuration_authenticatio
 
 h2(#configuration_ssl-settings). "SSL Settings":#configuration_ssl-settings
 
-h1(#Usage). "Usage":#usage
+h1(#usage). "Usage":#usage
 
 h2(#usage_start-a-scan). "Start a scan":#usage_start-a-scan
 
