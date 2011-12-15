@@ -49,7 +49,7 @@ If you want to, out of curiosity, start a few Dispatchers on localhost you will 
 
 etc.
 
-h3(#security). "Security":#security
+h3(#security). "Security considerations":#security
 
 *This is very important, you should read it thoroughly.*
 
@@ -60,7 +60,7 @@ The Dispatcher is a dispatch server, and as such, its focus is on maintaining a 
 A major part of maintaining that pool is replenishing it once a dispatch call has been performed -- i.e. when a server if pop'ed from the pool, another one must be pushed.
 
 When you take into account that server shutdown is delegated to the client the security issue becomes crystal clear.
-Clients can easily <a href="http://en.wikipedia.org/wiki/Fork_bomb">fork-bomb</a> the machine on which the Dispatcher is running.
+Clients can easily <a href="http://en.wikipedia.org/wiki/Fork_bomb">fork-bomb</a> the machine on which a Dispatcher is running.
 
 This makes it crucial to provide Dispatcher access to trusted clients *only*.
 Sufficient authN/authZ can be achieved by either:
