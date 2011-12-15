@@ -69,7 +69,7 @@ Arachni - Web Application Security Scanner Framework
 
 h2(#configuration_authentication). "Authentication":#configuration_authentication
 
-The WebUI supports HTTP Basic auth which you can configure using the <pre>--username</pre> and <pre>--password</pre> arguments.
+The WebUI supports HTTP Basic auth which you can configure using the ```--username``` and ```--password``` arguments.
 
 h2(#configuration_ssl-settings). "SSL Settings":#configuration_ssl-settings
 
