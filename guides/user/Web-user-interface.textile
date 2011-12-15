@@ -111,7 +111,7 @@ And should you decide to click that scary checkbox, you shall face the following
 <img src='http://zapotek.github.com/arachni/wiki/images/hpg_scan_opts.png'/>
 
 As you can see, there are a couple of criteria you can set in order to control distribution and avoid overhead or wasted resources:
-<pre>Use a maximum of <<i>x</i> slave instanced with at least <i>z</i> pages per instance.</pre>
+<pre>Use a maximum of <i>x</i> slave instanced with at least <i>z</i> pages per instance.</pre>
 
 
 h2(#usage_modules). "Modules":#usage_modules
