@@ -1,12 +1,12 @@
-h2. Version 0.2.3
+h2. Version 0.4
 
-I assume that you have already looked at the [[RPC server | RPC server]] documentation.
-If you plan on developing in Ruby (or can read Ruby) then you'll find the already implemented XMLRPC client very enlightening.
+First of all, you should also take a look at the <a href="https://github.com/Arachni/arachni-rpc">Arachni-RPC</a> protocol itself, especially its <a href="https://github.com/Arachni/arachni-rpc/wiki">design specification</a>.
 
 Since Ruby is my language of preference I will provide examples in it in order to help you better understand the process and give you something that works to experiment with.
+For that, I'll be using the <a href="https://github.com/Arachni/arachni-rpc-pure">pure Ruby client implementation</a> of the Arachni-RPC protocol.
 
 To perform an audit the steps are very straight forward:
-# "Connect to the Arachni XMLRPC Dispatch server":#dispatcher_connect
+# "Connect to the Arachni RPC Dispatch server":#dispatcher_connect
 # "Request an Arachni instance":#dispatch
 # "Retrieve framework components":#retrieve
 ## "Modules":#retrieve_modules
@@ -40,9 +40,9 @@ h3. "A minimalistic example":#example
 
 h2. Setting up the test environment
 
-First of all, we'll need to run an Arachni XMLRPC Dispatch server to have something to work and play with.
+First of all, we'll need to run an Arachni RPC Dispatch server to have something to work and play with.
 <pre>
-$ arachni_xmlrpcd
+$ arachni_rpcd
 Arachni - Web Application Security Scanner Framework
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
                                       <zapotek@segfault.gr>
@@ -60,16 +60,16 @@ Arachni - Web Application Security Scanner Framework
 This is what happens when no options have been set; the default port is set to _7331_.
 
 
-h2(#dispatcher_connect). "Connect to the Arachni XMLRPC Dispatch server":#dispatcher_connect
+h2(#dispatcher_connect). "Connect to the Arachni RPC Dispatch server":#dispatcher_connect
 
 *Depending on your configuration you may want to adjust SSL peer verification accordingly.*
 
 Simple as:
 
 ```ruby
-require 'xmlrpc/client'
+require 'rpc/client'
 
-dispacher = XMLRPC::Client.new2( 'https://localhost:7331' )
+dispacher = RPC::Client.new2( 'https://localhost:7331' )
 ```
 
 h2(#dispatch). "Request an Arachni instance":#dispatch
@@ -79,14 +79,14 @@ h2(#dispatch). "Request an Arachni instance":#dispatch
 instance = dispacher.call( "dispatcher.dispatch" )
 ```
 
-h2(#instance_connect). "Connect to the Arachni XMLRPC instance":#instance_connect
+h2(#instance_connect). "Connect to the Arachni RPC instance":#instance_connect
 
 *Depending on your configuration you may want to adjust SSL peer verification accordingly.*
 
 Simple as:
 
 ```ruby
-server = XMLRPC::Client.new2( 'https://localhost:' + instance['port'].to_s )
+server = RPC::Client.new2( 'https://localhost:' + instance['port'].to_s )
 server.cookie = 'token=' + instance['token'] + ';'
 ```
 *In order to successfully authenticate yourself to the instance don't forget to include the authentication token in a cookie named 'token'.*
@@ -600,23 +600,23 @@ server.call( "service.shutdown" )
 
 h2(#example). "A minimalistic example":#example
 
-If you are not using Ruby and can't use XMLRPC calls that contain '?' and '!' the following conventions will help you out.
+If you are not using Ruby and can't use RPC calls that contain '?' and '!' the following conventions will help you out.
 All methods that end in:
 # '?' are accessible using _is_methodname_ (i.e. _busy?_ => _is_busy_)
 # '!' are accessible using _methodname_ (i.e. _clean_up_! => _clean_up_)
 
 ```ruby
-require 'xmlrpc/client'
+require 'rpc/client'
 require 'pp'
 
 # connect to the server
-dispacher = XMLRPC::Client.new2( 'https://localhost:7331' )
+dispacher = RPC::Client.new2( 'https://localhost:7331' )
 dispacher.instance_variable_get( :@http ).instance_variable_set( :@verify_mode, OpenSSL::SSL::VERIFY_NONE )
 
 # set the url of the targe
 instance = dispacher.call( "dispatcher.dispatch" )
 
-server = XMLRPC::Client.new2( 'https://localhost:' + instance['port'].to_s )
+server = RPC::Client.new2( 'https://localhost:' + instance['port'].to_s )
 server.cookie = 'token=' + instance['token'] + ';'
 
 server.instance_variable_get( :@http ).instance_variable_set( :@verify_mode, OpenSSL::SSL::VERIFY_NONE )
