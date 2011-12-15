@@ -99,7 +99,7 @@ instance = Arachni::RPC::Pure::Client.new(
     :token => instance_info['token']
 )
 ```
-*In order to successfully authenticate yourself to the instance don't forget to include the authentication token.
+*In order to successfully authenticate yourself to the instance don't forget to include the authentication token.*
 
 
 h2(#retrieve). "Retrieve framework components":#retrieve
