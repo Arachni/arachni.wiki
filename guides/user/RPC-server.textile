@@ -1,7 +1,8 @@
 h2. Version 0.4
 
 The help output of the RPC server if fairly straightforward:
-<pre><code>
+
+```
 Arachni - Web Application Security Scanner Framework
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
                                       <zapotek@segfault.gr>
@@ -60,7 +61,6 @@ Arachni - Web Application Security Scanner Framework
     --ssl-ca     <file>         location of the CA certificate (.pem)
                                     (Used to verify the clients to the server.)
 
-</code></pre>
-
+```
 
 You can write your own client using the [[RPC API | RPC API]].
