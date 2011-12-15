@@ -1,7 +1,16 @@
 h2. Version 0.4
 
+# "Simple setup":#simple
 # "High Performance Grid setup":#grid
+# "Security considerations":#security
 # "Help output":#help
+
+h3(#simple). "Simple setup":#simple
+
+Starting a Dispatcher can be as simple as:
+<code>arachni_rpcd</code>
+
+This will bind on <code>localhost:7331</code> by default.
 
 h3(#grid). "High Performance Grid setup":#grid
 
@@ -41,6 +50,23 @@ If you want to, out of curiosity, start a few Dispatchers on localhost you will 
 
 etc.
 
+h3(#security). "Security":#security
+
+*This is very important, you should read it thoroughly.*
+
+By default, all connections are performed over encrypted sockets using SSL.
+This takes care of encryption but not authN/authZ which is a very important issue when it comes to the Dispatcher.
+
+The Dispatcher is a dispatch server, and as such, its focus is on maintaining a pool of running servers, ready to be used at a moment's notice.
+A major part of maintaining that pool is replenishing it once a dispatch call has been performed -- i.e. when a server if pop'ed from the pool, another one must be pushed.
+
+When you take into account that server shutdown is delegated to the client the security issue becomes crystal clear.
+Clients can easily <a href="http://en.wikipedia.org/wiki/Fork_bomb">fork-bomb</a> the machine on which the Dispatcher is running.
+
+This makes it crucial to provide Dispatcher access to trusted clients *only*.
+Sufficient authN/authZ can be achieved by either:
+* Configuring the relevant SSL options for both the clients and dispatch servers.
+* Rolling your own network security scheme via a VPN or something similar.
 
 h3(#help). "Help output":#help
 
