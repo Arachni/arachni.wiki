@@ -9,8 +9,7 @@ It can be a way to use Arachni via a pretty and simple interface or a way to go 
 ## "SSL settings":#configuration_ssl-settings
 # "Usage":#usage
 ## "Start a scan":#usage_start-a-scan
-## "Modules":#usage_modules
-## "Plug-ins":#usage_plug-ins
+## "Modules":#usage_modules-and-plug-ins
 ## "Settings":#usage_settings
 ## "Reports":#usage_reports
 ## "Add-ons":#usage_add-ons
@@ -113,12 +112,15 @@ And should you decide to click that scary checkbox, you shall face the following
 As you can see, there are a couple of criteria you can set in order to control distribution and avoid overhead or wasted resources:
 <pre>Use a maximum of <i>x</i> slave instances with at least <i>z</i> pages per instance.</pre>
 
+You may want to adjust these depending on the site's and your Grid's size.
 
-h2(#usage_modules). "Modules":#usage_modules
+h2(#usage_modules-and-plug-ins). "Modules and Plug-ins":#usage_modules-and-plug-ins
 
-h2(#usage_plug-ins). "Plug-ins":#usage_plug-ins
+The <i>Modules</i> and <i>Plug-ins</i> pages are pretty self-explanatory, they simply allow you to select which components to load.
 
 h2(#usage_settings). "Settings":#usage_settings
+
+Nothing special, these options have identical effects with their [CLI](https://github.com/Zapotek/arachni/wiki/Command-line-user-interface) counterparts.
 
 h2(#usage_reports). "Reports":#usage_reports
 
