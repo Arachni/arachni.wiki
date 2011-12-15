@@ -1,6 +1,6 @@
 h2. Version 0.2.3
 
-I assume that you have already looked at the [[XMLRPC server | XMLRPC server]] documentation.
+I assume that you have already looked at the [[RPC server | RPC server]] documentation.
 If you plan on developing in Ruby (or can read Ruby) then you'll find the already implemented XMLRPC client very enlightening.
 
 Since Ruby is my language of preference I will provide examples in it in order to help you better understand the process and give you something that works to experiment with.
