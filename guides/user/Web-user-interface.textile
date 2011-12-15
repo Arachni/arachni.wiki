@@ -73,6 +73,9 @@ The WebUI supports HTTP Basic auth which you can configure using the ```--userna
 
 h2(#configuration_ssl-settings). "SSL Settings":#configuration_ssl-settings
 
+All SSL parameters can be specified in the ```/conf/webui.yaml``` file information about which can be found in ```/conf/README.webui.yaml.txt```.
+These options will be respected by all services that expect SSL configuration.
+
 h1(#usage). "Usage":#usage
 
 h2(#usage_start-a-scan). "Start a scan":#usage_start-a-scan
