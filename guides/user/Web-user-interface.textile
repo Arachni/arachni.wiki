@@ -136,6 +136,10 @@ The WebUI has modular components which are named Add-ons, these add extra functi
 
 h3(#usage_add-ons_auto-deploy). "Auto-deploy":#usage_add-ons_auto-deploy
 
+The Auto-deploy add-on makes deploying Dispatchers on GNU/Linux systems a breeze, the only requirement is SSH access.
+<img src='http://zapotek.github.com/arachni/wiki/images/addons_autodeploy.png'/>
+
+
 h3(#usage_add-ons_scheduler). "Scheduler":#usage_add-ons_scheduler
 
 h2(#usage_dispatchers). "Dispatchers":#usage_dispatchers
