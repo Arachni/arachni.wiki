@@ -1,34 +1,30 @@
-h2. Version 0.2.2
+h2. Version 0.4
 
-The XMLRPC client command line interface is similar to the [[Command line user interface | Command line user interface]].
+The RPC client command line interface is similar to the [[Command line user interface | Command line user interface]].
 
 The differences between the two are:
-# The =='--server'== option -- The URL of the XMLRPC server to connect to in the form of _http(s)://server:port/_
+# The =='--server'== option -- The URL of the RPC server to connect to in the form of _http(s)://server:port/_
 # Support for SSL peer verification for Dispatch server.
 # Lack of proxy support.
 
 <pre><code>
-$ arachni_xmlrpc -h
-Arachni - Web Application Security Scanner Framework v0.2.2 [0.2]
+$ arachni_rpc -h
+Arachni - Web Application Security Scanner Framework v0.4 [0.2.5]
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
                                       <zapotek@segfault.gr>
                (With the support of the community and the Arachni Team.)
 
-       Website:       http://github.com/Zapotek/arachni
+       Website:       http://arachni.segfault.gr - http://github.com/Zapotek/arachni
        Documentation: http://github.com/Zapotek/arachni/wiki
 
 
-  Usage:  arachni_xmlrpc --server http[s]://host:port/ [options] url
+  Usage:  arachni_rpc --server https://host:port [options] url
 
   Supported options:
 
 
     SSL --------------------------
     (Do *not* use encrypted keys!)
-
-    --ssl                       use SSL?
-                                   (If you want encryption without authentication
-                                    you can skip rest of the SSL options.)
 
     --ssl-pkey   <file>         location of the SSL private key (.pem)
                                     (Used to verify the the client to the servers.)
