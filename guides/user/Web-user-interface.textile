@@ -120,9 +120,13 @@ The <i>Modules</i> and <i>Plug-ins</i> pages are pretty self-explanatory, they s
 
 h2(#usage_settings). "Settings":#usage_settings
 
-Nothing special, these options have identical effects with their <a href="https://github.com/Zapotek/arachni/wiki/Command-line-user-interface">CLI</a> counterparts.
+Nothing special, these options have the same effects as their <a href="https://github.com/Zapotek/arachni/wiki/Command-line-user-interface">CLI</a> counterparts.
 
 h2(#usage_reports). "Reports":#usage_reports
+
+This page contains a list of audit reports along with the option to convert them to a fair amount of different formats.
+For example:
+<img src='http://zapotek.github.com/arachni/wiki/images/reports.png'/>
 
 h2(#usage_add-ons). "Add-ons":#usage_add-ons
 
