@@ -139,6 +139,15 @@ h3(#usage_add-ons_auto-deploy). "Auto-deploy":#usage_add-ons_auto-deploy
 The Auto-deploy add-on makes deploying Dispatchers on GNU/Linux systems a breeze, the only requirement is SSH access.
 <img src='http://zapotek.github.com/arachni/wiki/images/addons_autodeploy.png'/>
 
+The way this works is:
+
+* The system log-ins to the remote host via SSH
+* It uses <i>wget</i> to download a minified CDE package[1] that has the bare necessities in order to support an Arachni Dispatcher.
+* It uploads the SSL primitives (keys and certs) specified in <i>/conf/webui.yaml</i> -- if applicable -- via SCP.
+
+If everything goes well the deployment will be saved and you'll see something akin to:
+<img src='http://zapotek.github.com/arachni/wiki/images/addons_autodeploy_saved.png'/>
+
 
 h3(#usage_add-ons_scheduler). "Scheduler":#usage_add-ons_scheduler
 
