@@ -1,28 +1,67 @@
-h2. Version 0.2.3 (WebUI v0.1.3)
+h2. Version 0.4 (WebUI v0.3)
 
-The Web User Interface is basically a Sinatra app which acts as an Arachni XMLRPC client and connects to running XMLRPC Dispatch servers.
-It can be a way to use Arachni via a pretty and simple interface or a way to go nuts and create your own simple scanner grid.
+The Web User Interface is basically a Sinatra app which acts as an Arachni-RPC client and connects to running Dispatchers.
+It can be a way to use Arachni via a pretty and simple interface or a way to go nuts and create your own High Performance Grid of Arachni scanners.
+
+# "Running":#running
+# "Configuration":#configuration
+## "Authentication":#configuration_authentication
+## "SSL settings":#configuration_ssl-settings
+# "Usage":#usage
+## "Start a scan":#usage_start-a-scan
+## "Modules":#usage_modules
+## "Plug-ins":#usage_plug-ins
+## "Settings":#usage_settings
+## "Reports":#usage_reports
+## "Add-ons":#usage_add-ons
+### "Auto-deploy":#usage_add-ons_auto-deploy
+### "Scheduler":#usage_add-ons_scheduler
+## "Dispatchers":#usage_dispatchers
+## "Log":#usage_log
+
+h1(#running). "Running":#running
 
 There are 2 ways to fire-up the WebUI.
 
 The first one is to run:
 <pre><code>$ arachni_web_autostart</code></pre>
-This will setup the Dispatcher, the WebUI server and even open up your browser.
+This will setup a local Dispatcher, the WebUI server and even open up your browser.
 
 *OR*
 
 Start a Dispatcher like so:
-<pre><code>$ arachni_xmlrpcd &</code></pre>
+<pre><code>$ arachni_rpcd &</code></pre>
 
 Then start the WebUI by running:
 <pre><code>$ arachni_web</code></pre>
 
 And finally open up a browser window and visit: http://localhost:4567/
 
-If for some reason you want to fire up multiple Dispatchers on the same machine, you'll need to specify a different port number:
-<pre><code>$ arachni_xmlrpcd --port=22222 &</code></pre>
+h1(#configuration). "Configuration":#configuration
+h2(#configuration_authentication). "Authentication":#configuration_authentication
+h2(#configuration_ssl-settings). "SSL Settings":#configuration_ssl-settings
 
-h3. Options
+h1(#Usage). "Usage":#usage
+
+h2(#usage_start-a-scan). "Start a scan":#usage_start-a-scan
+
+h2(#usage_modules). "Modules":#usage_modules
+
+h2(#usage_plug-ins). "Plug-ins":#usage_plug-ins
+
+h2(#usage_settings). "Settings":#usage_settings
+
+h2(#usage_reports). "Reports":#usage_reports
+
+h2(#usage_add-ons). "Add-ons":#usage_add-ons
+
+h3(#usage_add-ons_auto-deploy). "Autodeploy":#usage_add-ons_auto-deploy
+
+h3(#usage_add-ons_scheduler). "Scheduler":#usage_add-ons_scheduler
+
+h2(#usage_dispatchers). "Dispatchers":#usage_dispatchers
+
+h2(#usage_log). "Log":#usage_log
 
 You can see all available options using:
 <pre><code>$ arachni_web -h</code></pre>
@@ -31,7 +70,7 @@ h3. Shutdown
 
 You can kill the WebUI by sending _Ctrl+C_ to the console from which you started it.
 
-However, in order to kill the Dispatcher (and all the processes in its pool) you will need to _killall -9 arachni_xmlrpcd_ (or _killall -9 ruby_ depending on your setup) or hunt them down manually.
+However, in order to kill the Dispatcher (and all the processes in its pool) you will need to _killall -9 arachni_rpcd_ (or _killall -9 ruby_ depending on your setup) or hunt them down manually.
 This inconvenience is by design; it guarantees that Arachni instances will be available (and usable) instantly and that running scans will continue unaffected even if the dispatcher has (for some reason) died.
 
 h3. Parallel scans
@@ -52,17 +91,17 @@ If you get a scary "Broken pipe" exception a simple refresh will solve the probl
 
 h3. Remote deployment
 
-As noted above, the WebUI is, in essence, a user-friendly Arachni XMLRPC client, this means that you can start Dispatchers on a remote hosts and manage them via the WebUI. Building an Arachni grid is simple as that really.
+As noted above, the WebUI is, in essence, a user-friendly Arachni-RPC client, this means that you can start Dispatchers on a remote hosts and manage them via the WebUI. Building an Arachni grid is simple as that really.
 
 h3. Encryption & Authentication
 
-WebUI-client (browser) and XMLRPC Client-Dispatch server authentication takes place using SSL certificate/key pairs.
+WebUI-client (browser) and RPC Client-Dispatch server authentication takes place using SSL certificate/key pairs.
 
 These are the 3 basic models:
 
 # No encryption & no authentication -- Default behavior
 # Encryption & no authentication    -- Just enable SSL in the WebUI configuration file (_conf/webui.yaml_) and the Dispatcher and all components will generate their own certificate/key pairs and disable peer verification.
-# Encryption & authentication       -- Enable SSL and use your own cert/key pairs to authenticate clients to the WebUI and vice verse, and authenticate the XMLRPC clients controlled by the WebUI to the Dispatcher and vice versa.
+# Encryption & authentication       -- Enable SSL and use your own cert/key pairs to authenticate clients to the WebUI and vice verse, and authenticate the RPC clients controlled by the WebUI to the Dispatcher and vice versa.
 
 However, you can go even further and create combinations specific to each component.
 
