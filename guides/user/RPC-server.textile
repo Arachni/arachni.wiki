@@ -13,17 +13,17 @@ In order to connect the Dispatchers into a grid you'll need to:
 
 After that they will build their network themselves.
 
-Here's how it's done:
+Here's how it's done...
 
-Firing up the first one:
+<strong>Firing up the first one:</strong>
 
 <code>arachni_rpcd --pipe-id="Pipe 1" --nickname="My Dispatcher" --address=192.168.0.1</code>
 
-Adding more to make a Grid:
+<strong>Adding more to make a Grid:</strong>
 
 <code>arachni_rpcd --pipe-id="Pipe 2" --nickname="My second Dispatcher" --address=192.168.0.2 --neighbour=192.168.0.1:7331</code>
 
-Lather, rinse, repeat:
+<strong>Lather, rinse, repeat:</strong>
 
 <code>arachni_rpcd --pipe-id="Pipe 3" --nickname="My third Dispatcher" --address=192.168.0.3 --neighbour=192.168.0.2:7331</code>
 
