@@ -421,10 +421,16 @@ instance.call( "framework.run" )
 
 h3(#run_busy). "Get the progress while busy":#run_busy
 
+A handful of progress data can be requested by calling the "framework.progress_data"
+method.
+
+This will include messages, statistics, discovered issues, status etc.
+See: http://zapotek.github.com/arachni/Arachni/RPC/Server/Framework.html#progress_data-instance_method
+
 ```ruby
 while( instance.call( "framework.busy?" ) )
 
-    instance.call( "service.output" ).each {
+    instance.call( "framework.progress_data" )['messages'].each {
         |out|
         type = out.keys[0]
         msg  = out.values[0]
