@@ -1,8 +1,10 @@
+h1.Core API (Scripted scans)
+
 h2. Version 0.4
 
 h3. "Introduction":http://trainofthought.segfault.gr/2011/11/29/programatically-scanning-using-arachni-part-1/
 
-Chapters
+*Chapters*
 * Prologue
 * Why would you want to do this?
 * Getting started
@@ -13,14 +15,14 @@ Chapters
 
 h3. "Scanning/auditing":http://trainofthought.segfault.gr/2011/11/29/programatically-scanning-using-arachni-part-2/
 
-Chapters
+*Chapters*
    * Running a full scan
    * Show some progress (and grab some stats)
    * Performing a comprehensive audit
 
 h3. "Managing components":http://trainofthought.segfault.gr/2011/12/01/programatically-scanning-using-arachni-part-3/
 
-Chapters
+*Chapters*
 * Component manager by example
 * The ModuleManager
 * The PluginManager
@@ -28,7 +30,7 @@ Chapters
 
 h3. "Creating a User Interface":http://trainofthought.segfault.gr/2011/12/02/programatically-scanning-using-arachni-part-4/
 
-Chapters
+*Chapters*
 * Helpers
     * terminal.rb
     * progress_bar.rb
@@ -41,7 +43,7 @@ Chapters
 
 h3. "Scripted and highly-customizable audits":http://trainofthought.segfault.gr/2011/12/04/programatically-scanning-using-arachni-part-5/
 
-Chapters
+*Chapters*
 * Scripted element audits
     * auditor.rb
 * Per element

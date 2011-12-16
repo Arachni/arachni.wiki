@@ -1,3 +1,5 @@
+h1. RPC Server (Dispatcher)
+
 h2. Version 0.4
 
 # "Simple setup":#simple
