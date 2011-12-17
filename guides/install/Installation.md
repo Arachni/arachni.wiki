@@ -1,3 +1,81 @@
+Arachni will run in any *nix environment (including Cygwin for Windows users) that has Ruby 1.9.2 (or later) -- including the source/dev package -- and a few system dependencies.
+
+These dependencies are:
+
+* libsqlite3-devel
+* libsql3_0
+* libffi4
+* gcc4
+* gcc4-core
+* gcc4-g++
+* libxml2-devel
+* make
+* openssl-devel
+* pkg-config
+* libxslt
+* libxslt-devel
+* libopenssl098
+* libxml2
+* libmpfr4
+* libcurl-devel
+* libcurl4
+
+_There's a good chance that you've already got these installed are they are required by a large number of software._
+
+As for Ruby, the prefered ways to install it is by either using [RVM](http://rvm.beginrescueend.com/) or
+by downloading and compiling the source code for [Ruby](http://www.ruby-lang.org/en/downloads/) manually.
+
+* *nix
+    * Gem
+    * Source
+* Linux
+    * Self-contained CDE package
+    * Auto-deploy WebUI add-on
+* Windows -- under Cygwin
+   * Pre-configured installation
+   * Manual installation
+
+# *nix
+
+## Gem
+
+To install Arachni:
+
+    gem install arachni
+
+## Source
+
+If you want to clone the repository and work with the source code then you'll need to run the following to install all gem dependencies and Arachni:
+
+    git clone git://github.com/Zapotek/arachni.git
+    cd arachni
+    rake install
+
+# Linux
+
+Linux users enjoy the privilege of a CDE package which is a compressed archive and contains a full preconfigured Linux environment in the form of a sandbox.
+
+## Self-contained CDE package
+
+CDE packages are self contained and thus alleviate the need for Ruby and other dependencies to be installed.<br/>
+You can download the latest CDE package from the [download](https://github.com/Zapotek/arachni/downloads) page and escape the dependency hell.<br/>
+
+## Auto-deploy WebUI add-on
+
+Linux users also enjoy a WebUI add-on which allows them to automatically setup and start a Dispatcher on remote SSH enabled hosts.
+
+This add-on deploys a stripped out CDE package that contains just enough code to run the Dispatcher.<br/>
+In case you find this stripped out version useful, that package is available for [download](https://github.com/Zapotek/arachni/downloads) --
+you'll be able to spot it by name.
+
+# Windows under Cygwin
+
+## Pre-configured installation
+
+None yet but they're on their way, keep an eye out for them in the [download](https://github.com/Zapotek/arachni/downloads) page.
+
+## Manual installation
+
 _(This guide is based on [this](http://blog.astyran.sg/2011/10/experimental-arachni-on-cygwin-windows.html) article.)_
 
 It is certainly possible to install Arachni under Cygwin for use in Windows environments albeit with a bit of effort.<br/>
@@ -21,7 +99,6 @@ First of all, [install or upgrade Cygwin](http://cygwin.com/setup.exe) and don't
 
 * libsqlite3-devel
 * libsql3_0
-* doxygen
 * libffi4
 * gcc4
 * gcc4-core

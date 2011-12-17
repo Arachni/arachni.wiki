@@ -9,13 +9,9 @@ h2. "News":http://trainofthought.segfault.gr/category/projects/arachni/
 
 Arachni news straight from the developer's (my) blog.
 
-h2. [[Known Issues | Known Issues]]
+h2. [[Installation guide | Installation]]
 
-Issues that you should be aware of when working with Arachni.
-
-h2. [[Cygwin installation (under Windows) | Cygwin]]
-
-A simple guide showing you how to install Arachni under Windows by leveraging Cygwin's features.
+Check-out the ways that you can install Arachni and pick the one that suits you best based on your platform and your needs.
 
 h2. [[User guide | User guide]]
 
@@ -31,3 +27,7 @@ If functionality that you need is missing from Arachni you'll be pleasantly surp
 h2. "Arachni Core":http://zapotek.github.com/arachni/
 
 If you want to take a look at Arachni's inner workings you can browse through the Yardoc generated "documentation":http://zapotek.github.com/arachni/.
+
+h2. [[Known Issues | Known Issues]]
+
+Issues that you should be aware of when working with Arachni.
