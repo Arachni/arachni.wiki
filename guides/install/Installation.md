@@ -35,15 +35,15 @@ by downloading and compiling the source code for [Ruby](http://www.ruby-lang.org
    * Pre-configured installation
    * Manual installation
 
-# *nix
+## *nix
 
-## Gem
+### Gem
 
 To install Arachni:
 
     gem install arachni
 
-## Source
+### Source
 
 If you want to clone the repository and work with the source code then you'll need to run the following to install all gem dependencies and Arachni:
 
@@ -51,16 +51,16 @@ If you want to clone the repository and work with the source code then you'll ne
     cd arachni
     rake install
 
-# Linux
+## Linux
 
 Linux users enjoy the privilege of a CDE package which is a compressed archive and contains a full preconfigured Linux environment in the form of a sandbox.
 
-## Self-contained CDE package
+### Self-contained CDE package
 
 CDE packages are self contained and thus alleviate the need for Ruby and other dependencies to be installed.<br/>
 You can download the latest CDE package from the [download](https://github.com/Zapotek/arachni/downloads) page and escape the dependency hell.<br/>
 
-## Auto-deploy WebUI add-on
+### Auto-deploy WebUI add-on
 
 Linux users also enjoy a WebUI add-on which allows them to automatically setup and start a Dispatcher on remote SSH enabled hosts.
 
@@ -68,13 +68,13 @@ This add-on deploys a stripped out CDE package that contains just enough code to
 In case you find this stripped out version useful, that package is available for [download](https://github.com/Zapotek/arachni/downloads) --
 you'll be able to spot it by name.
 
-# Windows under Cygwin
+## Windows under Cygwin
 
-## Pre-configured installation
+### Pre-configured installation
 
 None yet but they're on their way, keep an eye out for them in the [download](https://github.com/Zapotek/arachni/downloads) page.
 
-## Manual installation
+### Manual installation
 
 _(This guide is based on [this](http://blog.astyran.sg/2011/10/experimental-arachni-on-cygwin-windows.html) article.)_
 
@@ -93,7 +93,7 @@ If you spot [weird errors](http://blog.astyran.sg/2011/10/experimental-arachni-o
     * ```/bin/rebaseall -T /tmp/local.so.lst```
 * Exit ```ash```
 
-# Step 1 -- Installing Cygwin
+#### Step 1 -- Installing Cygwin
 
 First of all, [install or upgrade Cygwin](http://cygwin.com/setup.exe) and don't forget to select the following during the package review stage:
 
@@ -120,7 +120,7 @@ First of all, [install or upgrade Cygwin](http://cygwin.com/setup.exe) and don't
 
 Once you've got all that sorted, open up the Cygwin shell and...
 
-# Step 2 -- Installing Ruby dependencies
+#### Step 2 -- Installing Ruby dependencies
 
 **...install _libffi_:**
 
@@ -138,7 +138,7 @@ Download the latest version from [http://pyyaml.org/wiki/LibYAML](http://pyyaml.
     cd yaml-0.1.4
     ./configure --prefix=/usr && make && make install
 
-# Step 3 -- Installing Ruby
+#### Step 3 -- Installing Ruby
 
     cd
     tar -xvf ruby-1.9.3-p0.tar.gz
@@ -147,7 +147,7 @@ Download the latest version from [http://pyyaml.org/wiki/LibYAML](http://pyyaml.
     gem update --system
     gem install rake-compiler
 
-# Step 4 -- Taking care of Cygwin related edge cases
+#### Step 4 -- Taking care of Cygwin related edge cases
 
 An Arachni dependency (sys-proctable) doesn't resolve itself properly during installation so you'll need to install it manually:
 
@@ -157,7 +157,7 @@ An Arachni dependency (sys-proctable) doesn't resolve itself properly during ins
     gem build sys-proctable.gemspec
     gem install sys-proctable-0.9.1-x86-cygwin.gem
 
-# Step 5 -- Installing Arachni
+#### Step 5 -- Installing Arachni
 
     gem install arachni
 
