@@ -13,6 +13,10 @@ h2. [[Known Issues | Known Issues]]
 
 Issues that you should be aware of when working with Arachni.
 
+h2. [[Cygwin installation (under Windows) | Cygwin]]
+
+A simple guide showing you how to run Arachni under Windows by leveraging Cygwin's features.
+
 h2. [[User guide | User guide]]
 
 Take a look in the user's guide to learn how to best utilize Arachni to scan your websites and create useful reports.
