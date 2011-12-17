@@ -1,6 +1,6 @@
-This guide is based on [this](http://blog.astyran.sg/2011/10/experimental-arachni-on-cygwin-windows.html) article.
+_(This guide is based on [this](http://blog.astyran.sg/2011/10/experimental-arachni-on-cygwin-windows.html) article.)_
 
-It is certainly possible to install Arachni under Cygwin for use in Windows environments albeit with a bit of effort.
+It is certainly possible to install Arachni under Cygwin for use in Windows environments albeit with a bit of effort.<br/>
 The steps are simple enough but you'll have to keep yourself busy during the configuration and compilation of packages.
 
 **Please, do keep the following in mind:**
@@ -11,8 +11,8 @@ If you spot [weird errors](http://blog.astyran.sg/2011/10/experimental-arachni-o
     * ```find /usr/ -iname '*.so' > /tmp/local.so.lst```
 * Quit Cygwin
 * Run ```C:\cygwin\bin\ash.exe``` and enter the following commands:
-    * /bin/rebaseall
-    * /bin/rebaseall -T /tmp/local.so.lst
+    * ```/bin/rebaseall```
+    * ```/bin/rebaseall -T /tmp/local.so.lst```
 * Exit ```ash```
 
 # Step 1 -- Installing Cygwin
