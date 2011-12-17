@@ -68,7 +68,7 @@ This add-on deploys a stripped out CDE package that contains just enough code to
 In case you find this stripped out version useful, that package is available for [download](https://github.com/Zapotek/arachni/downloads) --
 you'll be able to spot it by name.
 
-## Windows under Cygwin
+## Windows -- under Cygwin
 
 ### Pre-configured installation
 
