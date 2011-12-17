@@ -15,7 +15,7 @@ Issues that you should be aware of when working with Arachni.
 
 h2. [[Cygwin installation (under Windows) | Cygwin]]
 
-A simple guide showing you how to run Arachni under Windows by leveraging Cygwin's features.
+A simple guide showing you how to install Arachni under Windows by leveraging Cygwin's features.
 
 h2. [[User guide | User guide]]
 
