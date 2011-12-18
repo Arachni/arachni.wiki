@@ -72,6 +72,14 @@ you'll be able to spot it by name.
 
 ## Windows -- under Cygwin
 
+Regardless of how you choose to setup Cygwin and install Arachni I'd like to stress out that this is an one-off thing.<br/>
+Once you have Cygwin running you can then update Arachni just like you would under any other \*nix system:
+
+    gem install arachni
+
+Moreover, the Cygwin package includes full dev (Git, Ruby 1.9.3, relevant compilers) dependencies so you can be on the cutting-edge
+by checking out the latest source code from the repo and installing it -- see above for instructions.
+
 ### Pre-configured installation
 
 None yet but they're on their way, keep an eye out for them in the [download](https://github.com/Zapotek/arachni/downloads) page.
