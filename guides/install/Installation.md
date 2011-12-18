@@ -25,6 +25,7 @@ _There's a good chance that you've already got these installed are they are requ
 As for Ruby, the prefered ways to install it is by either using [RVM](http://rvm.beginrescueend.com/) or
 by downloading and compiling the source code for [Ruby](http://www.ruby-lang.org/en/downloads/) manually.
 
+Packages per platform:
 * *nix
     * Gem
     * Source
