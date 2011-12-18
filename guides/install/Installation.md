@@ -97,6 +97,7 @@ If you spot [weird errors](http://blog.astyran.sg/2011/10/experimental-arachni-o
 
 First of all, [install or upgrade Cygwin](http://cygwin.com/setup.exe) and don't forget to select the following during the package review stage:
 
+* wget
 * libsqlite3-devel
 * libsql3_0
 * libffi4
@@ -131,9 +132,10 @@ Once you've got all that sorted, open up the Cygwin shell and...
 
 **...install _libyaml_:**
 
-Download the latest version from [http://pyyaml.org/wiki/LibYAML](http://pyyaml.org/wiki/LibYAML).
+Download the latest version from [http://pyyaml.org/wiki/LibYAML](http://pyyaml.org/wiki/LibYAML) (currently 0.1.4).
 
     cd
+    wget http://pyyaml.org/download/libyaml/yaml-0.1.4.tar.gz
     tar -xvf yaml-0.1.4.tar.gz
     cd yaml-0.1.4
     ./configure --prefix=/usr && make && make install
@@ -141,6 +143,7 @@ Download the latest version from [http://pyyaml.org/wiki/LibYAML](http://pyyaml.
 #### Step 3 -- Installing Ruby
 
     cd
+    wget http://ftp.ruby-lang.org/pub/ruby/1.9/ruby-1.9.3-p0.tar.gz
     tar -xvf ruby-1.9.3-p0.tar.gz
     cd ruby-1.9.3-p0
     ./configure --prefix=/usr && make && make install
