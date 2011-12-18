@@ -62,6 +62,14 @@ Linux users enjoy the privilege of a CDE package which is a compressed archive a
 CDE packages are self contained and thus alleviate the need for Ruby and other dependencies to be installed.<br/>
 You can download the latest CDE package from the [download](https://github.com/Zapotek/arachni/downloads) page and escape the dependency hell.<br/>
 
+Please keep in mind that CDE is a sandbox and as far as Arachni knows
+the filesystem's root directory ("/") is "cde-package/cde-root/".
+
+Thus, if you want to use any feature that expects a filepath, put the file under
+"cde-package/cde-root/" and specify the path as "/filename".
+
+This also means that all reports will be saved under "cde-package/cde-root/".
+
 ### Auto-deploy WebUI add-on
 
 Linux users also enjoy a WebUI add-on which allows them to automatically setup and start a Dispatcher on remote SSH enabled hosts.
