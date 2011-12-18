@@ -81,44 +81,14 @@ _(This guide is based on [this](http://blog.astyran.sg/2011/10/experimental-arac
 It is certainly possible to install Arachni under Cygwin for use in Windows environments albeit with a bit of effort.<br/>
 The steps are simple enough but you'll have to keep yourself busy during the configuration and compilation of packages.
 
-**Please, do keep the following in mind:**
-
-If you spot [weird errors](http://blog.astyran.sg/2011/10/experimental-arachni-on-cygwin-windows.html) at any point through the process, follow these steps:
-
-* In your Cygwin shell
-    * ```find /usr/ -iname '*.so' > /tmp/local.so.lst```
-* Quit Cygwin
-* Run ```C:\cygwin\bin\ash.exe``` and enter the following commands:
-    * ```/bin/rebaseall```
-    * ```/bin/rebaseall -T /tmp/local.so.lst```
-* Exit ```ash```
-
 #### Step 1 -- Installing Cygwin
 
-First of all, [install or upgrade Cygwin](http://cygwin.com/setup.exe) and don't forget to select the following during the package review stage:
+First of all, [download Cygwin's setup file](http://cygwin.com/setup.exe), open up a terminal, move to the directory of ```setup.exe``` and issue:
 
-* wget
-* libsqlite3-devel
-* libsql3_0
-* libffi4
-* gcc4
-* gcc4-core
-* gcc4-g++
-* git
-* libxml2-devel
-* make
-* openssl-devel
-* pkg-config
-* nano
-* libxslt
-* libxslt-devel
-* libopenssl098
-* tcltk
-* libxml2
-* libmpfr4
-* libcurl-devel
-* libcurl4
+    setup.exe -q -R c:\cygwin -P libsqlite3-devel,libsql3_0,libffi4,gcc4,gcc4-core,gcc4-g++,libxml2-devel,make,openssl-devel,pkg-config,git,nano,libxslt,libxslt-devel,libopenssl098,tcltk,libxml2,libmpfr4,libcurl-devel,libcurl,bash,mintty,wget
 
+Choose your prefered download mirror and the directory in which to save the
+downloaded packages for future reference, click next during package selection and wait for the setup to finish. <br/>
 Once you've got all that sorted, open up the Cygwin shell and...
 
 #### Step 2 -- Installing Ruby dependencies
@@ -147,6 +117,16 @@ Download the latest version from [http://pyyaml.org/wiki/LibYAML](http://pyyaml.
     tar -xvf ruby-1.9.3-p0.tar.gz
     cd ruby-1.9.3-p0
     ./configure --prefix=/usr && make && make install
+
+* In your Cygwin shell
+    * ```find /usr/ -iname '*.so' > /tmp/local.so.lst```
+* Quit Cygwin
+* Run ```C:\cygwin\bin\ash.exe``` and enter the following commands:
+    * ```/bin/rebaseall```
+    * ```/bin/rebaseall -T /tmp/local.so.lst```
+* Exit ```ash```
+* Re-open the Cygshell and continue...
+
     gem update --system
     gem install rake-compiler
 
