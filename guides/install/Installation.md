@@ -3,7 +3,7 @@ Arachni will run in any *nix environment (including Cygwin for Windows users) th
 These dependencies are:
 
 * libsqlite3-devel
-* libsql3_0
+* libsql3.0
 * libffi4
 * gcc4
 * gcc4-core
