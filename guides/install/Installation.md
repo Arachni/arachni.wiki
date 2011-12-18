@@ -117,16 +117,15 @@ Download the latest version from [http://pyyaml.org/wiki/LibYAML](http://pyyaml.
     tar -xvf ruby-1.9.3-p0.tar.gz
     cd ruby-1.9.3-p0
     ./configure --prefix=/usr && make && make install
+    find /usr/ -iname '*.so' > /tmp/local.so.lst
 
-* In your Cygwin shell
-    * ```find /usr/ -iname '*.so' > /tmp/local.so.lst```
-* Quit Cygwin
-* Run ```C:\cygwin\bin\ash.exe``` and enter the following commands:
-    * ```/bin/rebaseall```
-    * ```/bin/rebaseall -T /tmp/local.so.lst```
-* Exit ```ash```
-* Re-open the Cygshell and continue...
+Quit Cygwin, run ```C:\cygwin\bin\ash.exe``` and enter the following commands:
 
+    /bin/rebaseal
+    /bin/rebaseall -T /tmp/local.so.lst
+    exit
+
+Then, re-open the Cygshell and continue:
 
     gem update --system
     gem install rake-compiler
