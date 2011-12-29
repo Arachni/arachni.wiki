@@ -49,6 +49,6 @@ h2. [[Core API (Scripted scans) | Core-API]]
 
 A series of articles demonstrating how to use the Arachni core API to perform scripted or highly-customizable scans/audits.
 
-h2. [[RPC Server (Dispatcher) | RPC API]]
+h2. [[RPC API | RPC API]]
 
 Detailed documentation on using the RPC API to interact with the Arachni servers (Dispatcher/Instance) or write your own client.
