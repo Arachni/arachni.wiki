@@ -8,7 +8,7 @@ If you are interested in the full API you can browse through it "here":http://za
 In order to perform an audit you have to go through the following straightforward steps:
 # "Connect to an Arachni RPC Dispatch server":#dispatcher_connect
 # "Request an Arachni instance":#dispatch
-# "Retrieve framework components":#retrieve
+# "Retrieve framework components (Optional)":#retrieve
 ## "Modules":#retrieve_modules
 ## "Plugins":#retrieve_plugins
 # "Set the options you want":#options
@@ -108,6 +108,9 @@ instance = Arachni::RPC::Pure::Client.new(
 
 
 h2(#retrieve). "Retrieve framework components":#retrieve
+
+This is strictly optional and is only useful when you're developing an interface
+and want to show the user all available components -- or in similar situations.
 
 h3(#retrieve_modules). "Modules (framework.lsmod)":#retrieve_modules
 
