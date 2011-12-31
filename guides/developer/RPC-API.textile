@@ -107,7 +107,7 @@ instance = Arachni::RPC::Pure::Client.new(
 *In order to successfully authenticate yourself to the instance don't forget to include the authentication token.*
 
 
-h2(#retrieve). "Retrieve framework components":#retrieve
+h2(#retrieve). "Retrieve framework components (Optional)":#retrieve
 
 This is strictly optional and is only useful when you're developing an interface
 and want to show the user all available components -- or in similar situations.
