@@ -90,7 +90,7 @@ by checking out the latest source code from the repo and installing it -- see ab
 
 ### Pre-configured installation
 
-All you need to do is [download the self-extracting archive](http://downloads.segfault.gr/arachni/),
+All you need to do is [download the latest self-extracting archive](http://downloads.segfault.gr/arachni/),
 select a directory for it, open it up and then execute the <em>Cygwin</em> batch file.<br/>
 You will then be presented with a Bash shell, after that you'll be able to use Arachni as if you were on a Linux system.
 
