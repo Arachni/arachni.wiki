@@ -90,7 +90,9 @@ by checking out the latest source code from the repo and installing it -- see ab
 
 ### Pre-configured installation
 
-None yet but they're on their way, keep an eye out for them in the [download](https://github.com/Zapotek/arachni/downloads) page.
+All you need to do is [download the self-extracting archive](http://downloads.segfault.gr/arachni/),
+select a directory for it, open it up and then execute the <em>Cygwin</em> batch file.<br/>
+You will then be presented with a Bash shell, after that you'll be able to use Arachni as if you were on a Linux system.
 
 ### Manual installation
 
@@ -155,6 +157,7 @@ An Arachni dependency (sys-proctable) doesn't resolve itself properly during ins
     cd
     git clone git://github.com/djberg96/sys-proctable.git
     cd sys-proctable
+    rake install
     gem build sys-proctable.gemspec
     gem install sys-proctable-0.9.1-x86-cygwin.gem
 
