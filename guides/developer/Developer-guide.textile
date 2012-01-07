@@ -45,7 +45,11 @@ Each plug-in is passed the instance of the running framework to do with it what 
 Via the framework they have access to all Arachni subsystems and can alter or extend Arachni's behavior on the fly.
 Plug-ins run in parallel to the framework and are executed right before the scan process starts.
 
-h2. [[Core API (Scripted scans) | Core-API]]
+h2. [Core API](http://zapotek.github.com/arachni/)
+
+Automatically generated documentation.
+
+h2. [Scripted scans]
 
 A series of articles demonstrating how to use the Arachni core API to perform scripted or highly-customizable scans/audits.
 

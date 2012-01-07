@@ -11,5 +11,6 @@
     * [[ RPC Server (Dispatcher) | RPC-server]]
 * [[For developers | Developer-guide]]
     * [Coding guidelines](http://zapotek.github.com/arachni/file.HACKING.html)
-    * [[Core API (Scripted scans) | Core-API]]
+    * [Core API](http://zapotek.github.com/arachni/)
+    * [Scripted scans]
     * [[ RPC API | RPC-API]]

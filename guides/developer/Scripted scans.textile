@@ -1,4 +1,4 @@
-h1. Core API (Scripted scans)
+h1. Scripted scans
 
 h2. Version 0.4
 
