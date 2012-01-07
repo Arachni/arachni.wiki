@@ -98,7 +98,6 @@ You will then be presented with a Bash shell, after that you'll be able to use A
 
 _(This guide is based on [this](http://blog.astyran.sg/2011/10/experimental-arachni-on-cygwin-windows.html) article.)_
 
-It is certainly possible to install Arachni under Cygwin for use in Windows environments albeit with a bit of effort.<br/>
 The steps are simple enough but you'll have to keep yourself busy during the configuration and compilation of packages.
 
 #### Step 1 -- Installing Cygwin
