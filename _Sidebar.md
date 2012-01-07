@@ -12,5 +12,5 @@
 * [[For developers | Developer-guide]]
     * [Coding guidelines](http://zapotek.github.com/arachni/file.HACKING.html)
     * [Core API](http://zapotek.github.com/arachni/)
-    * [Scripted scans]
+    * [[Scripted scans | Scripted-scans]]
     * [[ RPC API | RPC-API]]
