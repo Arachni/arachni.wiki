@@ -15,3 +15,8 @@ you can imagine what happens after that.
 
 Both servers use the same RPC protocol, [Arachni-RPC](https://github.com/Arachni/arachni-rpc),
 but they, of course, have different [APIs](https://github.com/Zapotek/arachni/wiki/RPC-API).
+
+**Notice**
+<br/>
+The above is the simple version, in reality both the Instance and Dispatcher servers
+are much more elaborate systems; more about that in the [[High Performance Grid | HPG]] section.
