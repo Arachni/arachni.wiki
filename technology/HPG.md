@@ -78,4 +78,8 @@ For security reasons, each node must take care of that on its own and it does it
 Once a node has been marked as dead it's added to a zombie list which is also regularly pinged in hopes of a node coming back to life -- that's why it's called a _zombie list_.
 The zombie list is also maintained by each node individually.
 
+As you may have noticed, the design favors dead nodes in the peer-list rather than allowing nodes to be removed willy-nilly.<br/>
+An invalid URL in the list is no big deal as the truth will eventually come to light and the situation will be remedied,
+but for a node (that would have been useful) to be removed...now **that's** a problem.
+
 (more to come...)
