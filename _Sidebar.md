@@ -15,4 +15,5 @@
     * [[Scripted scans | Scripted-scans]]
     * [[ RPC API | RPC-API]]
 * [[Technology]]
-    * [[ High Performance Grid | HPG]]
+    * [[Distributed components (Dispatchers and Instances) | Distributed-components]]
+    * [[High Performance Grid | HPG]]
