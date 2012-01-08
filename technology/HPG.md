@@ -19,7 +19,8 @@ in order to get some really astonishing results.
 If properly configured (to be explained later) the HPG can achieve audit-times in
 the range of _time of traditional audit_/_n_, where _n_ = amount of nodes --
 essentially, we can hope for near perfect distribution.
-<br/>
+
+
 Keep these in mind:
 
 * By _audit-time_ I mean the total scan time minus the initial crawl-time.
