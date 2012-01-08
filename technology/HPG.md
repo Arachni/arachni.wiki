@@ -48,4 +48,7 @@ issue with CPU or RAM usage as both will be relatively low (and if you do please
 However, in the future with JS execution and DOM audits (which can be pretty resource intensive)
 the situation will be reconsidered.
 
+Bottom-line, the HPG will automatically filter out nodes with the same provided Pipe-IDs and only
+request instances from Dispatchers with different pipes.
+
 (more to come...)
