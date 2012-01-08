@@ -2,6 +2,11 @@ This page is dedicated to the technology that powers Arachni.<br/>
 Unfortunately this section will always be incomplete due to the size and
 complexity of Arachni but new content will be added whenever possible.
 
+## [[The Brains | The-Brains]]
+
+This section will showcase Arachni's analytical and meta-analytical skills,
+its ability to correlate and draw conclusions, its _brains_, so to speak.
+
 ## [[Distributed components (Dispatchers and Instances) | Distributed-components]]
 
 This section discusses how the client/server model Arachni has followed.<br/>

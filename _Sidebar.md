@@ -15,5 +15,6 @@
     * [[Scripted scans | Scripted-scans]]
     * [[ RPC API | RPC-API]]
 * [[Technology]]
+    * [[The Brains | The-Brains]]
     * [[Distributed components (Dispatchers and Instances) | Distributed-components]]
     * [[High Performance Grid | HPG]]
