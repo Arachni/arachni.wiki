@@ -130,4 +130,22 @@ we can spread the elements out in a significantly smoother fashion.
 <br/>
 We've just reached a pretty sweet ratio of complexity/effort/gain.
 
-(more to come...)
+## Distributing plug-ins
+
+Plug-ins are abstract by nature, that's why that component type was created in the first place.
+<br/>
+This makes it tricky to figure out how they should be spread out -- fortunately we can leave that decision to them.
+<br/>
+The framework needs to know just 2 things:
+
+* Should a plug-in be distributed (i.e. be run by all Instances)?
+* If so, how do we merge the results registered by all the different Instances?
+
+Like I said, we can leave these up to each plug-ins individually.
+Each plug-in responds to a class method called ```distributable?()``` (returns false by default)
+and if it returns ```true``` then ditto.
+
+Distributable plug-ins that have results to log must implement a class method ```merge()```
+which accepts an array of results and returns a merged structure.
+
+Simple enough really. :)
