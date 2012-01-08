@@ -71,6 +71,6 @@ Then, when the node starts up it announces itself to its neighbour and then grab
 At this stage it's time for the neighbour to announce the new node to all nodes in its peer list --
 this propagation is delegated to the neighbour because it's considered trusted since it was already a member of the grid.
 
-At this stage the Grid has reached convergence i.e. all nodes have equal knowledge which is the prefered state.
+Now the Grid has reached convergence i.e. all nodes have equal knowledge which is the prefered state.
 
 (more to come...)
