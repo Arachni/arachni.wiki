@@ -126,4 +126,8 @@ What we need to do is prop up the chunks a bit and adjust the element whitelists
 See, by calculating from **which** chunk to remove **which** redundant element
 we can spread the elements out in a significantly smoother fashion.
 
+**Tada!**
+<br/>
+We've just reached a pretty sweet ratio of complexity/effort/gain.
+
 (more to come...)
