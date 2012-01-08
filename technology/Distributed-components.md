@@ -2,7 +2,7 @@
 
 Let's start with the definitions:
 
-An **_Instance_** is a scanner server which can be operated via a remote procedure protocol -- simple enough.
+An **_Instance_** is a scanner server which can be operated via a remote procedure call protocol -- simple enough.
 
 A **_Dispatcher_** is a server which provides clients with _Instances_.
 Its main job is to maintain a pool of _Instances_ and whenever a clients issues
@@ -12,3 +12,6 @@ Just as importantly, it's responsible for never letting the pool deplete by repl
 
 The aforementioned connection details include the URL of the Instance (_host:port_) and its authentication token,
 you can imagine what happens after that.
+
+Both servers use the same RPC protocol, [Arachni-RPC](https://github.com/Arachni/arachni-rpc),
+but they, of course, have different [APIs](https://github.com/Zapotek/arachni/wiki/RPC-API).
