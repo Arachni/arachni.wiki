@@ -65,4 +65,10 @@ So these are the goals:
 * All nodes must have an accurate peer list -- node arrivals and departures need to be accounted for, especially arrivals
 * Each node must have its own copy of the peer list
 
+
+The way this is achieved is by assigning a neighbour to each new node as it is fired-up.<br/>
+Then, when the node starts up it announces itself to its neighbour and then grabs its neighbour's peer list.<br/>
+At this stage it's time for the neighbour to announce the new node to all nodes in its peer list --
+this propagation is delegated to the neighbour because it's considered trusted since it was already a member of the grid.
+
 (more to come...)
