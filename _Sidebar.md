@@ -14,3 +14,5 @@
     * [Core API](http://zapotek.github.com/arachni/_index.html)
     * [[Scripted scans | Scripted-scans]]
     * [[ RPC API | RPC-API]]
+* [[Technology]]
+    * [[ High Performance Grid | HPG]]

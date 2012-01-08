@@ -24,6 +24,11 @@ The developer's guide will walk you through creating your own modules, reports a
 
 If functionality that you need is missing from Arachni you'll be pleasantly surprised by how easy it is to remedy that situation yourself.
 
+h2. [[Technology]]
+
+This page is dedicated to the technology that powers Arachni.
+Unfortunately this section will always be incomplete due to the size and complexity of Arachni but new content will be added whenever possible.
+
 h2. "Arachni Core":http://zapotek.github.com/arachni/
 
 If you want to take a look at Arachni's inner workings you can browse through the Yardoc generated "documentation":http://zapotek.github.com/arachni/.
