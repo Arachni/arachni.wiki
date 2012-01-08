@@ -73,7 +73,7 @@ this propagation is delegated to the neighbour because it's considered trusted s
 
 Now the Grid has reached convergence i.e. all nodes have equal knowledge, which is the prefered state.
 
-In order for the peer list to be accurate the peers must be able to know if connectivity with a node that was part of the grid is lost.<br/>
+In order for the peer list to be accurate the peers must be able to know if connectivity with a node that was part of the grid has been lost.<br/>
 For security reasons, each node must take care of that on its own and it does it by pinging its peers at regular intervals.<br/>
 Once a node has been marked as dead it's added to a zombie list which is also regularly pinged in hopes of a node coming back to life -- that's why it's called a _zombie list_.
 The zombie list is also maintained by each node individually.
