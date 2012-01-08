@@ -1,3 +1,10 @@
 # Distributed components (Dispatchers and Instances)
 
-Coming soon...
+Let's start with the definitions:
+
+An **_Instance_** is a scanner server which can be operated via a remote procedure protocol -- simple enough.
+
+A **_Dispatcher_** is a server which provides clients with _Instances_, its main job is to maintain a pool of _Instances_
+and whenever a clients issues a _dispatch_ call to pop one from the pool and give its connection details to the client.
+<br/>
+Just as importantly, it's responsible for never letting the pool deplete by replenishing it after every _dispatch_ call.
