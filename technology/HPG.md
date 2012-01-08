@@ -65,7 +65,6 @@ So these are the goals:
 * All nodes must have an accurate peer list -- node arrivals and departures need to be accounted for, especially arrivals
 * Each node must have its own copy of the peer list
 
-
 The way this is achieved is by assigning a neighbour to each new node as it is fired-up.<br/>
 Then, when the node starts up it announces itself to its neighbour and then grabs its neighbour's peer list.<br/>
 At this stage it's time for the neighbour to announce the new node to all nodes in its peer list --
@@ -81,5 +80,48 @@ The zombie list is also maintained by each node individually.
 As you may have noticed, the design favors dead nodes in the peer-list rather than allowing nodes to be removed willy-nilly.<br/>
 An invalid URL in the list is no big deal as the truth will eventually come to light and the situation will be remedied,
 but for a node (that would have been useful) to be removed...now **that's** a problem.
+
+## Workload distribution
+
+This section will show how the workload is distributed during an HP scan.
+<br/>
+In order for the relevant information to make sense you'll need to know how Arachni performs an audit, let's get to it.
+<br/>
+Each module is responsible for a single check and it's passed a _page_ object which represents (drumroll) a webpage.
+The page object holds stuff like the HTTP response code, headers, body and parsed auditable elements (links, forms cookies and headers).
+<br/>
+This means that the quantum (and only, actually) entity a module can accept is a
+page (even though what it really audits is elemenets and their inputs) and the
+framework can be happy with either one or more pages.
+
+This also means that what we are able to destribute is pages, not individual elements.
+
+Unfortunately this forces us to be clever if we want to optimize distribution
+because elements cannot cross pages as that would not be an accurate representation of the actual website structure.
+
+So how do we make sure that the workload is fairly distributed?
+<br/>
+We take one of the biggest shortcommings of auditing (identical/redundant elements) and flip it on its ass.
+
+Let's back up a few steps now to see what a naive distribution would look like, starting from accumulating the required workload.
+<br/>
+First of all, let's say that we have 2 Instances to work with.
+The master Instance performs the initial crawl and records all the paths of the website i.e. a sitemap.
+<br/>
+A naive way of distributing the workload would be to split all discovered paths in 2 chunks and asign each chunk to each Instance.
+<br/>
+And to ensure that we don't waste time auditing the same stuff we would also create a whitelist of element digests and assign it to each Instance.
+
+That'd be cool, we'd have a reasonable performance gain and also avoid redundant audits.
+<br/>
+**But** we know that life isn't fair and that we're better than this...just
+because we assigned an equal amount of pages to each Instance that doesn't mean
+that the workload distribution is optimal or even fair becuase not all pages contain
+the same amount of auditable elements.
+
+What we need to do is prop up the chunks a bit and adjust the element whitelists.
+<br/>
+See, by calculating from **which** chunk to remove **which** redundant element
+we can spread the elements out in a significantly smoother fashion.
 
 (more to come...)
