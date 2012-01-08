@@ -110,7 +110,9 @@ The master Instance performs the initial crawl and records all the paths of the 
 <br/>
 A naive way of distributing the workload would be to split all discovered paths in 2 chunks and asign each chunk to each Instance.
 <br/>
-And to ensure that we don't waste time auditing the same stuff we would also create a whitelist of element digests and assign it to each Instance.
+And to ensure that we don't waste time auditing the same stuff we would also
+create a whitelist of element digests and assign it to each Instance so that Instance #2
+wouldn't be able to audit an element that already exists in a page of the chunk of Instance #1.
 
 That'd be cool, we'd have a reasonable performance gain and also avoid redundant audits.
 <br/>
