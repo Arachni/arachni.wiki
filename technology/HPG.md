@@ -51,4 +51,18 @@ the situation will be reconsidered.
 Bottom-line, the HPG will automatically filter out nodes with the same provided Pipe-IDs and only
 request instances from Dispatchers with different pipes.
 
+## The Grid
+
+Forget about Instances and scans and all that, this section will only discuss the Grid.<br/>
+The Grid is....well, a grid; a geographically dispersed network of interconnected nodes
+(doesn't really need to be geographically dispersed but it's a nice option now with the Cloud and all).
+
+What we want to achieve is to have a number of nodes with knowledge of the location of all the other nodes (their peers).
+Basically, we want all Dispatchers to know where are all the other Dispatchers and we want this to be as simple as possible to setup.
+
+So these are the goals:
+
+* All nodes must have an accurate peer list -- node arrivals and departures need to be accounted for, especially arrivals
+* Each node must have its own copy of the peer list
+
 (more to come...)
