@@ -27,4 +27,25 @@ Keep these in mind:
 * By _near perfect_ I mean that things are tricky and although perfect distribution
 may/can take place it currently is unfavorable to force it, you'll see -- this may change in future versions.
 
+Anyways, back to the point...
+
+**Rule #1** is that each node (and as a result each Instance) must have an
+independent bandwidth allowance towards target web application.
+<br/>
+The HPG works because it creates some sort of bandwidth aggregation
+(i.e. it combines the resources of multiple nodes) so if the nodes share
+the same resources then there's nothing to aggregate.
+
+Now, you may object:
+<br/>
+_Yes, but bandwidth isn't the only resource consumed by the system, CPU and RAM
+play a role too so even if 2 nodes share the same bandwidth it'd still behoove
+us to configure them into a Grid._
+
+That's true indeed but as the system stands right now you should never have an
+issue with CPU or RAM usage as both will be relatively low (and if you do please [let me know](https://github.com/Zapotek/arachni/issues)).
+
+However, in the future with JS execution and DOM audits (which can be pretty resource intensive)
+the situation will be reconsidered.
+
 (more to come...)
