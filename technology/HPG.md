@@ -21,6 +21,7 @@ the range of _time of traditional audit_/_n_, where _n_ = amount of nodes --
 essentially, we can hope for near perfect distribution.
 <br/>
 Keep these in mind:
+
 * By _audit-time_ I mean the total scan time minus the initial crawl-time.
 * By _near perfect_ I mean that things are tricky and although perfect distribution
 may/can take place it currently is unfavorable to force it, you'll see -- this may change in future versions.
