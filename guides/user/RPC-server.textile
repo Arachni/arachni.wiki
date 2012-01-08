@@ -141,4 +141,4 @@ Arachni - Web Application Security Scanner Framework
 
 ```
 
-You can write your own client using the [[RPC API | RPC API]].
+If you are interested in providing webappsec scanning services you can write your own client using the [[RPC API | RPC API]].
