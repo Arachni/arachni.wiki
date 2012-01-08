@@ -30,7 +30,7 @@ may/can take place it currently is unfavorable to force it, you'll see -- this m
 Anyways, back to the point...
 
 **Rule #1** is that each node (and as a result each Instance) must have an
-independent bandwidth allowance towards target web application.
+independent bandwidth allowance towards the target web application.
 <br/>
 The HPG works because it creates some sort of bandwidth aggregation
 (i.e. it combines the resources of multiple nodes) so if the nodes share
