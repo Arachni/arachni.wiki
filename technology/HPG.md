@@ -94,7 +94,7 @@ This means that the quantum (and only, actually) entity a module can accept is a
 page (even though what it really audits is elemenets and their inputs) and the
 framework can be happy with either one or more pages.
 
-This also means that what we are able to destribute is pages, not individual elements.
+This also means that what we are able to distribute is pages, not individual elements.
 
 Unfortunately this forces us to be clever if we want to optimize distribution
 because elements cannot cross pages as that would not be an accurate representation of the actual website structure.
