@@ -2,6 +2,17 @@ This page is dedicated to the technology that powers Arachni.<br/>
 Unfortunately this section will always be incomplete due to the size and
 complexity of Arachni but new content will be added whenever possible.
 
+## [[Distributed components (Dispatchers and Instances) | Distributed-components]]
+
+This section discusses how the client/server model Arachni has followed.<br/>
+It focuses on the Dispatcher and how it:
+
+* ensures Instance availability
+* provides access to Instances
+* ensures data confidentiality and authentication
+
+Some consideration is also given to scanner Instances although their job is pretty straightforward.
+
 ## [[High Performance Grid | HPG]]
 
 This section explains how the Grid works i.e. how:
