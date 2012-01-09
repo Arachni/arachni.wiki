@@ -60,4 +60,10 @@ screams **_FALSE POSITIVES!_**.
 But alas, a system that puts all its eggs in its tests wouldn't be able to even
 see that information, much less provide you with a useful insight.
 
+**Hint #2**: We not only do we need to monitor the environment during the scan
+but to also have access to the final scan results.
+
+**Hint #3**: We need a way to make our conslucions known to the user and modify
+the scan results or at least classify them in a useful manner.
+
 (Coming soon...)
