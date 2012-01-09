@@ -69,8 +69,8 @@ the scan results or at least classify them in a useful manner.
 Now how do we do that?
 <br/>
 **First of all**, we need to have a component type that can stay alive from
-start to finish and have access to every (most) system resources...wait a minute
-we do have one of those!
+start to finish and have access to every (most) system resources and be able to log its results...
+wait a minute we do have one of those!
 <br/>
 Plug-ins are abstract enough to allow this and powerfull enough to have access to everything.
 
@@ -78,5 +78,13 @@ Plug-ins are abstract enough to allow this and powerfull enough to have access t
 are received and be able to see them, we need to know when a module is being run,
 when an issue is being logged, etc.
 If we are to make informed decisions we need to have the information.
+
+Both of these 2 base-requirements are simple enough to implement. :)
+
+Once you've got that down you can add components that can actually reason.
+You'll be able to add individual thought processes as plug-able entities --
+sort of give the system a brain of its own.
+
+
 
 (Coming soon...)
