@@ -1,7 +1,7 @@
 h2. Version 0.4 (WebUI v0.3)
 
 The Web User Interface is basically a Sinatra app which acts as an Arachni-RPC client and connects to running Dispatchers.
-It can be a way to use Arachni via a pretty and simple interface or a way to go nuts and create your own High Performance Grid of Arachni scanners.
+It can be a way to use Arachni via a pretty and simple interface or a way to go nuts and create your own "High Performance Grid":https://github.com/Zapotek/arachni/wiki/HPG of Arachni scanners.
 
 # "Running":#running
 # "Configuration":#configuration
