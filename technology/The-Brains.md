@@ -107,4 +107,18 @@ incompetense by way of meta-analysis/meta-filtering.
 
 Fortunately for Arachni, it's being ruled by an obsessive perfectionist so we shall have none of that. ;)
 
+Now back to the point, you'll see these components refered to as 'metamodules',
+which is now an obsolete term as the _metamodule_ component type has been removed in favor of plain-old
+plug-ins are they are easier to manage and distribute across the [Grid](https://github.com/Zapotek/arachni/wiki/HPG).
+<br/>
+All plug-ins that perform any sort of _meta_ operation have the _meta_ tag and will reside
+under the appropriate sub-directory under _/plugins_.
+
+In case you're wondering, _meta_ comes from the Greek _μετά_ (meta) literally meaning _after_ or _beyond_.<br/>
+So an apt description of these plug-ins would be that they perform duties that go beyond the usual operations of scanners.
+They move one step further and try to add some reasoning to the mix or you could
+say that they perform analysis after all the information has been gathered so as
+to have the whole picture -- some of them run during the scan too so the latter
+description may not apply to all.
+
 (Coming soon...)
