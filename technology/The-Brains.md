@@ -114,7 +114,7 @@ plug-ins as they are easier to manage and distribute across the [Grid](https://g
 All plug-ins that perform any sort of _meta_ operation have the _meta_ tag and will reside
 under the appropriate sub-directory under _[/plugins](https://github.com/Zapotek/arachni/tree/experimental/plugins)_.
 
-All the meta-plugins will run silently in the backround like youu subconsious trying
+All meta-plugins run silently in the backround like your subconscious trying
 to make sense out of what going on...
 <br/>
 They'll monitor:
