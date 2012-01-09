@@ -56,5 +56,8 @@ vulnerability leads to another -- that's a useful tidbit of information to posse
 This will also allow us to identify weird patterns and hint to the existence of any
 weird webapp behavior that breaks any conceivable baseline -- at this point your brain
 screams **_FALSE POSITIVES!_**.
+<br/>
+But alas, a system that puts all its eggs in its tests wouldn't be able to even
+see that information, much less provide you with a useful insight.
 
 (Coming soon...)
