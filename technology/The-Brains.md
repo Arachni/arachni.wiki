@@ -109,7 +109,7 @@ Fortunately for Arachni, it's being ruled by an obsessive perfectionist so we sh
 
 Now back to the point, you'll see these components refered to as 'metamodules',
 which is now an obsolete term as the _metamodule_ component type has been removed in favor of plain-old
-plug-ins are they are easier to manage and distribute across the [Grid](https://github.com/Zapotek/arachni/wiki/HPG).
+plug-ins as they are easier to manage and distribute across the [Grid](https://github.com/Zapotek/arachni/wiki/HPG).
 <br/>
 All plug-ins that perform any sort of _meta_ operation have the _meta_ tag and will reside
 under the appropriate sub-directory under _[/plugins](https://github.com/Zapotek/arachni/tree/experimental/plugins)_.
