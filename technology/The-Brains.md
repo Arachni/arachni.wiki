@@ -103,7 +103,7 @@ and you can't beat that.
 **However**, there's a flip side to that coin.<br/>
 If used incorrectly this sort of system could be utilised to compensate stupidity.
 Of course the security cheks must be the first place to try to fix and not cover up
-incompetense by way of meta-analysis.
+incompetense by way of meta-analysis/meta-filtering.
 
 Fortunately for Arachni, it's being ruled by an obsessive perfectionist so we shall have none of that. ;)
 
