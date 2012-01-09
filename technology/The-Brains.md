@@ -66,4 +66,17 @@ but to also have access to the final scan results.
 **Hint #3**: We need a way to make our conslucions known to the user and modify
 the scan results or at least classify them in a useful manner.
 
+Now how do we do that?
+<br/>
+**First of all**, we need to have a component type that can stay alive from
+start to finish and have access to every (most) system resources...wait a minute
+we do have one of those!
+<br/>
+Plug-ins are abstract enough to allow this and powerfull enough to have access to everything.
+
+**Secondly**, we need to add a hell of a lot of hooks, we need to know when HTTP responses
+are received and be able to see them, we need to know when a module is being run,
+when an issue is being logged, etc.
+If we are to make informed decisions we need to have the information.
+
 (Coming soon...)
