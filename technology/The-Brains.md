@@ -112,7 +112,7 @@ which is now an obsolete term as the _metamodule_ component type has been remove
 plug-ins are they are easier to manage and distribute across the [Grid](https://github.com/Zapotek/arachni/wiki/HPG).
 <br/>
 All plug-ins that perform any sort of _meta_ operation have the _meta_ tag and will reside
-under the appropriate sub-directory under _/plugins_.
+under the appropriate sub-directory under _[/plugins](https://github.com/Zapotek/arachni/tree/experimental/plugins)_.
 
 In case you're wondering, _meta_ comes from the Greek _μετά_ (meta) literally meaning _after_ or _beyond_.<br/>
 So an apt description of these plug-ins would be that they perform duties that go beyond the usual operations of scanners.
