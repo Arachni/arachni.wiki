@@ -85,6 +85,17 @@ Once you've got that down you can add components that can actually reason.
 You'll be able to add individual thought processes as plug-able entities --
 sort of give the system a brain of its own.
 
+How cool is that?
+Everytime you notice a webapp behaving in a broken way and causing problems
+you'll be able to transfer that insight to the system by way of a simple component.
+<br/>
+Just because the web is broken that doesn't mean that our system must be hacked to pieces
+in order to cope with it.
 
+Eventually, you'll manage to transfer your personal experience (and expertise) to
+a piece of software.
+<br/>
+And the smartest the people who contribute are the smartest the system will be,
+and you can't beat that.
 
 (Coming soon...)
