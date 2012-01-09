@@ -1,3 +1,58 @@
 # The Brains
 
+The primary job of webappsec scanners is to perform security tests (duh!).
+Be it XSS, SQL Injection, Path Traversal or whatever...
+This means that focus is (and should be) shifted to these tests or the entities that perform them -- _modules_ in Arachni.
+Makes perfect sense, right?
+Your job is to look for specific vulnerabilities so you should put all your efforts in these tests.
+
+That's what most scanners do and that's what I were doing in the early days of Arachni.
+Thing is, that's the perfect way to develop tunnel vision and when an issue that trascends
+these checks appears you're left with not much to do.
+So you do all you can, adjust the tests...and eventually make them hacky, dirty or even break them.
+
+It's a great skill for a developer to think like a computer when developing algortihms or
+trimming the fat from code but what we're talking about here is a cognitive issue.
+
+When performing a time-delay attack it's not enough to know that it was succesful,
+you also **have to know** how the server was behaving during the audit --
+it may after all be a piece of crap and always take that long to response or you
+happened to target a page which does heavy-weight processing and needs some extra time
+to do its job or who knows....
+
+A human wouldn't even have to think about it, you'd press refresh a couple of times
+and the conclusion would have been instantly drawn.
+
+Now imagine how different every-site you visit is and from your experience contemplate
+how many of these little trick-situations may appear.
+
+**That** is the **#1** challenge.
+
+More than that, think how helpful it could be if you not only could identify and
+sidestep these traps but use them to draw useful conclusions about a web application's
+behavior and design.
+
+Your brain can do that no problem and as we'll see down the line it's surprisingly
+easy for a (well designed) scanner to do the same as well.
+
+How do we get there though? How do we design this in a clean, abstract and extendable/modular way?
+Well, quit thinking like a coder and break down how **you** as a human would reason in order to get to these conclusions.
+
+First of all, you sure as hell wouldn't only use a single piece of information like most scanners do.
+You wouldn't only pay attention to if a taint landed in the body of the response but to every single thing that takes place
+from the moment you press refresh until the DOM is ready and all JS has been executed.
+
+**Hint #1**: There is a varying amount of possible types of data to take into
+account so we need to be able to plug-in new logic as we see fit.
+
+More that than, we not only need to see what/how everything else is doing while
+a test is being performed but also the final big picture.
+
+We need to see how everything came together, that way we'll be able to see if one
+vulnerability leads to another -- that's a useful tidbit of information to posses.
+
+This will also allow us to identify weird patterns and hint to the existence any
+weird webapp behavior that breaks any conceivable baseline -- at this point your brain
+screams **_FALSE POSITIVES!_**.
+
 (Coming soon...)
