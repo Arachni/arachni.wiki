@@ -118,6 +118,7 @@ All the meta-plugins will run silently in the backround like youu subconsious tr
 to make sense out of what going on...
 <br/>
 They'll monitor:
+
 * response times and throttle the bandwidth usage accordingly in order
 to ensure that the scanner doesn't DoS the server and thus accidentally corrupt the scan results.
 * vulnerable inputs and try to figure out if the web application
