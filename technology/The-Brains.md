@@ -101,7 +101,7 @@ and you can't beat that.
 **That** is Arachni's brain; simple, elegant, abstract, modular, [open to everyone](https://github.com/Zapotek/arachni/tree/experimental/plugins/defaults/metamodules).
 
 **However**, there's a flip side to that coin.<br/>
-If used incorrectly this sort of system could be utilised to compensate stupidity.
+If used incorrectly this sort of system could be utilised to compensate for stupidity.
 Of course the security cheks must be the first place to try to fix and not cover up
 incompetense by way of meta-analysis/meta-filtering.
 
