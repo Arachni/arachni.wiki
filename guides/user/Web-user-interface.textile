@@ -80,8 +80,7 @@ h1(#usage). "Usage":#usage
 
 The WebUI can serve many purposes ranging from just a simple way to use Arachni to a Grid construction and management interface.
 
-You can use it to perform and monitor a single scan, hassle-free, via any web-browser enabled device or use it
-to setup a worldwide High Performance Grid of Arachni scanners ready to combine their resources in order to perform lightning fast audits.
+You can use it to perform and monitor a single scan, hassle-free, via any web-browser enabled device or use it to setup a worldwide High Performance Grid of Arachni scanners ready to combine their resources in order to perform lightning fast audits.
 
 With the latter being only slightly more difficult than the former.
 
