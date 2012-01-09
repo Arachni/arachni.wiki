@@ -128,7 +128,7 @@ is missing a central point of sanitization and let you know if it has been badly
 * etc.
 
 **But**, they will **never** remove a logged issue or alter the audit results,
-only merely classify them in a helpful way in order to save you some time and allow you to make
+only classify them in a helpful way in order to save you some time and allow you to make
 report reviews easier/faster -- the ultimate decision will always fall on the pentester, as it should.
 
 PS. In case you're wondering, _meta_ comes from the Greek _μετά_ (meta) literally meaning _after_ or _beyond_.<br/>
