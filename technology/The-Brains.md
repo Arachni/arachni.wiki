@@ -114,6 +114,22 @@ plug-ins as they are easier to manage and distribute across the [Grid](https://g
 All plug-ins that perform any sort of _meta_ operation have the _meta_ tag and will reside
 under the appropriate sub-directory under _[/plugins](https://github.com/Zapotek/arachni/tree/experimental/plugins)_.
 
+All the meta-plugins will run silently in the backround like youu subconsious trying
+to make sense out of what going on...
+<br/>
+They'll monitor:
+* response times and throttle the bandwidth usage accordingly in order
+to ensure that the scanner doesn't DoS the server and thus accidentally corrupt the scan results.
+* vulnerable inputs and try to figure out if the web application
+is missing a central point of sanitization and let you know if it has been badly designed.
+* and remedy issues logged by modules that can be fooled by broken behavior (like bad custom 404 responses)
+* issues that may require manual verification and flag the accordingly
+* etc.
+
+**But**, they will **never** remove a logged issue or alter the audit results,
+only merely classify them in a helpful way in order to save you some time and allow you to make
+report reviews easier/faster -- the ultimate decision will always fall on the pentester, as it should.
+
 PS. In case you're wondering, _meta_ comes from the Greek _μετά_ (meta) literally meaning _after_ or _beyond_.<br/>
 So an apt description of these plug-ins would be that they perform duties that go beyond the usual operations of scanners.
 They move one step further and try to add some reasoning to the mix or you could
