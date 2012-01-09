@@ -41,8 +41,8 @@ How do we get there though? How do we design this in a clean, abstract and exten
 Well, quit thinking like a coder and break down how **you** as a human would reason in order to get to these conclusions.
 
 First of all, you sure as hell wouldn't only use a single piece of information like most scanners do.
-You wouldn't only pay attention to if a taint landed in the body of the response but to every single thing that takes place
-from the moment you press refresh until the DOM is ready and all JS has been executed.
+You wouldn't only pay attention to whether a taint landed in the body of the response but to every single thing that takes place
+from the moment you press _submit_ until the DOM is ready and all JS has been executed.
 
 **Hint #1**: There is a varying amount of possible types of data to take into
 account so we need to be able to plug-in new logic as we see fit.
