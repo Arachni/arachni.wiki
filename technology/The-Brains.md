@@ -120,5 +120,3 @@ They move one step further and try to add some reasoning to the mix or you could
 say that they perform analysis after all the information has been gathered so as
 to have the whole picture -- some of them run during the scan too so the latter
 description may not apply to all.
-
-(Coming soon...)
