@@ -3,7 +3,9 @@
 The primary job of webappsec scanners is to perform security tests (duh!).
 Be it XSS, SQL Injection, Path Traversal or whatever...
 This means that focus is (and should be) shifted to these tests or the entities that perform them -- _modules_ in Arachni.
+<br/>
 Makes perfect sense, right?
+<br/>
 Your job is to look for specific vulnerabilities so you should put all your efforts in these tests.
 
 That's what most scanners do and that's what I were doing in the early days of Arachni.
