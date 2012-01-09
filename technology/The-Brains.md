@@ -30,7 +30,7 @@ how many of these little trick-situations may appear.
 
 **That** is the **#1** challenge.
 
-More than that, think how helpful it could be if you not only could identify and
+More than that, think how helpful it could be if you could not only identify and
 sidestep these traps but use them to draw useful conclusions about a web application's
 behavior and design.
 
