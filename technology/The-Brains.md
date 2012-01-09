@@ -53,7 +53,7 @@ a test is being performed but also the final big picture.
 We need to see how everything came together, that way we'll be able to see if one
 vulnerability leads to another -- that's a useful tidbit of information to posses.
 
-This will also allow us to identify weird patterns and hint to the existence any
+This will also allow us to identify weird patterns and hint to the existence of any
 weird webapp behavior that breaks any conceivable baseline -- at this point your brain
 screams **_FALSE POSITIVES!_**.
 
