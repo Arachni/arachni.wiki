@@ -124,7 +124,7 @@ to ensure that the scanner doesn't DoS the server and thus accidentally corrupt 
 * vulnerable inputs and try to figure out if the web application
 is missing a central point of sanitization and let you know if it has been badly designed.
 * and remedy issues logged by modules that can be fooled by broken behavior (like bad custom 404 responses)
-* issues that may require manual verification and flag the accordingly
+* issues that may require manual verification and flag them accordingly
 * etc.
 
 **But**, they will **never** remove a logged issue or alter the audit results,
