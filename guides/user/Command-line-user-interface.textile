@@ -768,6 +768,7 @@ h3(#mods). "Modules ==(--mods/-m)==":#mods
 *Multiple invocations?*: no
 
 Tells Arachni which modules to load.
+Modules are referenced by their filename without the '.rb' extension, use '--lsmod' to see all.
 You can specify the modules to load as comma separated values (without spaces) or '*' to load all modules.
 You can prevent modules from loading by prefixing their name with a dash (-).
 
@@ -1020,6 +1021,7 @@ h3(#report). "Report ==(--report)==":#report
 *Multiple invocations?*: yes
 
 Tells Arachni which report component to use.
+Reports are referenced by their filename without the '.rb' extension, use '--lsrep' to see all.
 
 h4(#report_example). "Example":#report_example
 
@@ -1140,6 +1142,7 @@ h3(#plugin). "Plugin ==(--plugin)==":#plugin
 *Multiple invocations?*: yes
 
 Tells Arachni which plugin components to run.
+Plugins are referenced by their filename without the '.rb' extension, use '--lsplug' to see all.
 
 h4(#plugin_example). "Example":#plugin_example
 
@@ -1315,7 +1318,7 @@ h2(#cli_help_output). "CLI Help Output":#cli_help_output
 
 <pre><code>
 $ arachni -h
-Arachni - Web Application Security Scanner Framework v0.4 [0.2.5]
+Arachni - Web Application Security Scanner Framework v0.4.1 [0.2.5]
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
                                       <zapotek@segfault.gr>
                (With the support of the community and the Arachni Team.)
@@ -1337,7 +1340,7 @@ Arachni - Web Application Security Scanner Framework v0.4 [0.2.5]
     -v                          be verbose
 
     --debug                     show what is happening internally
-                                  (You should give it a shot sometime ;) )
+                                  (You should give it a shot sometime ;)
 
     --only-positives            echo positive results *only*
 
@@ -1452,7 +1455,8 @@ Arachni - Web Application Security Scanner Framework v0.4 [0.2.5]
 
     -m <modname,modname..>
     --mods=<modname,modname..>  comma separated list of modules to deploy
-                                  (Use '*' as a module name to deploy all modules or inside module names like so:
+                                  (Modules are referenced by their filename without the '.rb' extension, use '--lsmod' to see all.
+                                   Use '*' as a module name to deploy all modules or inside module names like so:
                                       xss_*   to load all xss modules
                                       sqli_*  to load all sql injection modules
                                       etc.
@@ -1475,6 +1479,7 @@ Arachni - Web Application Security Scanner Framework v0.4 [0.2.5]
     --report='<report>:<optname>=<val>,<optname2>=<val2>,...'
 
                                   <report>: the name of the report as displayed by '--lsrep'
+                                    (Reports are referenced by their filename without the '.rb' extension, use '--lsrep' to see all.)
                                     (Default: stdout)
                                     (Can be used multiple times.)
 
@@ -1486,6 +1491,7 @@ Arachni - Web Application Security Scanner Framework v0.4 [0.2.5]
     --plugin='<plugin>:<optname>=<val>,<optname2>=<val2>,...'
 
                                   <plugin>: the name of the plugin as displayed by '--lsplug'
+                                    (Plugins are referenced by their filename without the '.rb' extension, use '--lsplug' to see all.)
                                     (Can be used multiple times.)
 
 
@@ -1497,6 +1503,5 @@ Arachni - Web Application Security Scanner Framework v0.4 [0.2.5]
 
     --proxy-type=<type>           proxy type can be http, http_1_0, socks4, socks5, socks4a
                                     (Default: http)
-
 
  </code></pre>
