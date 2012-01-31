@@ -9,7 +9,7 @@ its ability to correlate and draw conclusions, its _brains_, so to speak.
 
 ## [[Distributed components (Dispatchers and Instances) | Distributed-components]]
 
-This section discusses how the client/server model Arachni has followed.<br/>
+This section discusses how the client/server model Arachni has followed is structured.<br/>
 It focuses on the Dispatcher and how it:
 
 * ensures Instance availability
