@@ -43,7 +43,7 @@ play a role too so even if 2 nodes share the same bandwidth it'd still behoove
 us to configure them into a Grid._
 
 That's true indeed but as the system stands right now you should never have an
-issue with CPU or RAM usage as both will be relatively low (and if you do please [let me know](https://github.com/Zapotek/arachni/issues)).
+issue with CPU or RAM usage as both will be relatively low (and if you do please [let me know](https://github.com/Arachni/arachni/issues)).
 
 However, in the future with JS execution and DOM audits (which can be pretty resource intensive)
 the situation will be reconsidered.

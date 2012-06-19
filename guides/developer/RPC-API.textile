@@ -3,7 +3,7 @@ h2. Version 0.4
 First of all, you should take a look at the <a href="https://github.com/Arachni/arachni-rpc">Arachni-RPC</a> protocol itself, especially its <a href="https://github.com/Arachni/arachni-rpc/wiki">design specification</a>.
 To provide functional examples of RPC interaction, I'll be using the <a href="https://github.com/Arachni/arachni-rpc-pure">pure Ruby client implementation</a> of the Arachni-RPC protocol.
 
-If you are interested in the full API you can browse through it "here":http://zapotek.github.com/arachni/Arachni/RPC/Server.html -- the accessible classes are Dispatcher, Instance and Framework.
+If you are interested in the full API you can browse through it "here":http://arachni.github.com/arachni/Arachni/RPC/Server.html -- the accessible classes are Dispatcher, Instance and Framework.
 
 In order to perform an audit you have to go through the following straightforward steps:
 # "Connect to an Arachni RPC Dispatch server":#dispatcher_connect
@@ -48,8 +48,8 @@ Arachni - Web Application Security Scanner Framework
                                       <zapotek@segfault.gr>
                (With the support of the community and the Arachni Team.)
 
-       Website:       http://github.com/Zapotek/arachni
-       Documentation: http://github.com/Zapotek/arachni/wiki
+       Website:       http://github.com/Arachni/arachni
+       Documentation: http://github.com/Arachni/arachni/wiki
 
 
 Arachni - Web Application Security Scanner Framework v0.4 [0.2.5]
@@ -57,8 +57,8 @@ Arachni - Web Application Security Scanner Framework v0.4 [0.2.5]
                                       <zapotek@segfault.gr>
                (With the support of the community and the Arachni Team.)
 
-       Website:       http://github.com/Zapotek/arachni
-       Documentation: http://github.com/Zapotek/arachni/wiki
+       Website:       http://github.com/Arachni/arachni
+       Documentation: http://github.com/Arachni/arachni/wiki
 
 
 I, [2011-12-15T08:20:23.095885 #25157]  INFO -- System: RPC Server started.
@@ -430,7 +430,7 @@ A handful of progress data can be requested by calling the "framework.progress_d
 method.
 
 This will include messages, statistics, discovered issues, status etc.
-See: "http://zapotek.github.com/arachni/Arachni/RPC/Server/Framework.html#progress_data-instance_method":http://zapotek.github.com/arachni/Arachni/RPC/Server/Framework.html#progress_data-instance_method
+See: "http://arachni.github.com/arachni/Arachni/RPC/Server/Framework.html#progress_data-instance_method":http://arachni.github.com/arachni/Arachni/RPC/Server/Framework.html#progress_data-instance_method
 
 ```ruby
 while( instance.call( "framework.busy?" ) )

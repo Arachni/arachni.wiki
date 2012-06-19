@@ -163,8 +163,8 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
                                       <zapotek@segfault.gr>
                (With the support of the community and the Arachni Team.)
 
-       Website:       http://github.com/Zapotek/arachni
-       Documentation: http://github.com/Zapotek/arachni/wiki
+       Website:       http://github.com/Arachni/arachni
+       Documentation: http://github.com/Arachni/arachni/wiki
 
 
  [*] Initing...
@@ -194,8 +194,8 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
                                       <zapotek@segfault.gr>
                (With the support of the community and the Arachni Team.)
 
-       Website:       http://github.com/Zapotek/arachni
-       Documentation: http://github.com/Zapotek/arachni/wiki
+       Website:       http://github.com/Arachni/arachni
+       Documentation: http://github.com/Arachni/arachni/wiki
 
 
  [*] Initing...
@@ -471,8 +471,8 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
                                       <zapotek@segfault.gr>
                (With the support of the community and the Arachni Team.)
 
-       Website:       http://github.com/Zapotek/arachni
-       Documentation: http://github.com/Zapotek/arachni/wiki
+       Website:       http://github.com/Arachni/arachni
+       Documentation: http://github.com/Arachni/arachni/wiki
 
 
  [~] No audit options were specified.
@@ -484,7 +484,7 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
  [+] Web Application Security Report - Arachni Framework
 
  [~] Report generated on: 2010-11-24 14:43:53 +0000
- [~] Report false positives: http://github.com/Zapotek/arachni/issues
+ [~] Report false positives: http://github.com/Arachni/arachni/issues
 
  [+] System settings:
  [~] ---------------
@@ -677,8 +677,8 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
                                       <zapotek@segfault.gr>
                (With the support of the community and the Arachni Team.)
 
-       Website:       http://github.com/Zapotek/arachni
-       Documentation: http://github.com/Zapotek/arachni/wiki
+       Website:       http://github.com/Arachni/arachni
+       Documentation: http://github.com/Arachni/arachni/wiki
 
 
  [~] Available modules:
@@ -739,8 +739,8 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
                                       <zapotek@segfault.gr>
                (With the support of the community and the Arachni Team.)
 
-       Website:       http://github.com/Zapotek/arachni
-       Documentation: http://github.com/Zapotek/arachni/wiki
+       Website:       http://github.com/Arachni/arachni
+       Documentation: http://github.com/Arachni/arachni/wiki
 
 
  [~] Available modules:
@@ -810,8 +810,8 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
                                       <zapotek@segfault.gr>
                (With the support of the community and the Arachni Team.)
 
-       Website:       http://github.com/Zapotek/arachni
-       Documentation: http://github.com/Zapotek/arachni/wiki
+       Website:       http://github.com/Arachni/arachni
+       Documentation: http://github.com/Arachni/arachni/wiki
 
 
  [~] Available reports:
@@ -927,8 +927,8 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
                                       <zapotek@segfault.gr>
                (With the support of the community and the Arachni Team.)
 
-       Website:       http://github.com/Zapotek/arachni
-       Documentation: http://github.com/Zapotek/arachni/wiki
+       Website:       http://github.com/Arachni/arachni
+       Documentation: http://github.com/Arachni/arachni/wiki
 
 
 
@@ -937,7 +937,7 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
  [+] Web Application Security Report - Arachni Framework
 
  [~] Report generated on: 2010-11-24 14:53:42 +0000
- [~] Report false positives: http://github.com/Zapotek/arachni/issues
+ [~] Report false positives: http://github.com/Arachni/arachni/issues
 
  [+] System settings:
  [~] ---------------
@@ -1005,8 +1005,8 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
                                       <zapotek@segfault.gr>
                (With the support of the community and the Arachni Team.)
 
-       Website:       http://github.com/Zapotek/arachni
-       Documentation: http://github.com/Zapotek/arachni/wiki
+       Website:       http://github.com/Arachni/arachni
+       Documentation: http://github.com/Arachni/arachni/wiki
 
 
 
@@ -1033,8 +1033,8 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
                                       <zapotek@segfault.gr>
                (With the support of the community and the Arachni Team.)
 
-       Website:       http://github.com/Zapotek/arachni
-       Documentation: http://github.com/Zapotek/arachni/wiki
+       Website:       http://github.com/Arachni/arachni
+       Documentation: http://github.com/Arachni/arachni/wiki
 
 
  [~] No audit options were specified.
@@ -1083,8 +1083,8 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
                                       <zapotek@segfault.gr>
                (With the support of the community and the Arachni Team.)
 
-       Website:       http://github.com/Zapotek/arachni
-       Documentation: http://github.com/Zapotek/arachni/wiki
+       Website:       http://github.com/Arachni/arachni
+       Documentation: http://github.com/Arachni/arachni/wiki
 
 
  [~] Available plugins:
@@ -1157,8 +1157,8 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
                                       <zapotek@segfault.gr>
                (With the support of the community and the Arachni Team.)
 
-       Website:       http://github.com/Zapotek/arachni
-       Documentation: http://github.com/Zapotek/arachni/wiki
+       Website:       http://github.com/Arachni/arachni
+       Documentation: http://github.com/Arachni/arachni/wiki
 
 
  [~] No audit options were specified.
@@ -1214,7 +1214,7 @@ Arachni - Web Application Security Scanner Framework v0.2.1 [0.2]
  [+] Web Application Security Report - Arachni Framework
 
  [~] Report generated on: 2010-11-24 15:11:50 +0000
- [~] Report false positives: http://github.com/Zapotek/arachni/issues
+ [~] Report false positives: http://github.com/Arachni/arachni/issues
 
  [+] System settings:
  [~] ---------------
@@ -1323,8 +1323,8 @@ Arachni - Web Application Security Scanner Framework v0.4.1 [0.2.5]
                                       <zapotek@segfault.gr>
                (With the support of the community and the Arachni Team.)
 
-       Website:       http://arachni.segfault.gr - http://github.com/Zapotek/arachni
-       Documentation: http://github.com/Zapotek/arachni/wiki
+       Website:       http://arachni.segfault.gr - http://github.com/Arachni/arachni
+       Documentation: http://github.com/Arachni/arachni/wiki
 
 
   Usage:  arachni [options] url

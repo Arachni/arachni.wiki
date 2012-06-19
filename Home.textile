@@ -3,7 +3,7 @@ Welcome to the Arachni wiki.
 Here you will find all the documentation you need.
 _However, if you think that something is missing contact me and I will update the wiki._
 
-!http://zapotek.github.com/arachni/logo.png(Arachni logo)!
+!http://arachni.github.com/arachni/logo.png(Arachni logo)!
 
 h2. "News":http://trainofthought.segfault.gr/category/projects/arachni/
 
@@ -29,9 +29,9 @@ h2. [[Technology]]
 This page is dedicated to the technology that powers Arachni.
 Unfortunately this section will always be incomplete due to the size and complexity of Arachni but new content will be added whenever possible.
 
-h2. "Arachni Core":http://zapotek.github.com/arachni/
+h2. "Arachni Core":http://arachni.github.com/arachni/
 
-If you want to take a look at Arachni's inner workings you can browse through the Yardoc generated "documentation":http://zapotek.github.com/arachni/.
+If you want to take a look at Arachni's inner workings you can browse through the Yardoc generated "documentation":http://arachni.github.com/arachni/.
 
 h2. [[Known Issues | Known Issues]]
 

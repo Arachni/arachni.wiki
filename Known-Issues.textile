@@ -17,7 +17,7 @@ You may have:
 * Killed the web server under audit.
 * Been caught by a DoS protection mechanism forcing the server to stop responding to protect itself.
 
-Either case, you should lower the "_==--http-req-limit==_":https://github.com/Zapotek/arachni/wiki/Command-line-user-interface#http-req-limit or disable "_==--http-harvest-last==_":https://github.com/Zapotek/arachni/wiki/Command-line-user-interface#http-harvest-last or both.
+Either case, you should lower the "_==--http-req-limit==_":https://github.com/Arachni/arachni/wiki/Command-line-user-interface#http-req-limit or disable "_==--http-harvest-last==_":https://github.com/Arachni/arachni/wiki/Command-line-user-interface#http-harvest-last or both.
 
 If the problem still persists you're probably auditing a very slow web server which is not a good idea since it will almost certainly interfere with the accuracy of the scan results.
 
@@ -52,7 +52,7 @@ This is usually not so, for example:
 * http://drupal.org/cgi-bin
 * http://drupal.org/cgi-bin/
 
-So make sure that a false positive actually *is* a false positive before "reporting":http://github.com/Zapotek/arachni/issues it.
+So make sure that a false positive actually *is* a false positive before "reporting":http://github.com/Arachni/arachni/issues it.
 
 
 h2(#arachni_v0_1). "Arachni v0.1":#arachni_v0_1

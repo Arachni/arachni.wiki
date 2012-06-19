@@ -1,7 +1,7 @@
 h2. Version 0.4 (WebUI v0.3)
 
 The Web User Interface is basically a Sinatra app which acts as an Arachni-RPC client and connects to running Dispatchers.
-It can be a way to use Arachni via a pretty and simple interface or a way to go nuts and create your own "High Performance Grid":https://github.com/Zapotek/arachni/wiki/HPG of Arachni scanners.
+It can be a way to use Arachni via a pretty and simple interface or a way to go nuts and create your own "High Performance Grid":https://github.com/Arachni/arachni/wiki/HPG of Arachni scanners.
 
 # "Running":#running
 # "Configuration":#configuration
@@ -47,8 +47,8 @@ Arachni - Web Application Security Scanner Framework
                                       <zapotek@segfault.gr>
                (With the support of the community and the Arachni Team.)
 
-       Website:       http://arachni.segfault.gr - http://github.com/Zapotek/arachni
-       Documentation: http://github.com/Zapotek/arachni/wiki
+       Website:       http://arachni.segfault.gr - http://github.com/Arachni/arachni
+       Documentation: http://github.com/Arachni/arachni/wiki
 
   Usage:  arachni_web [options]
 
@@ -93,7 +93,7 @@ h3(#usage_start-a-scan_single). "Single":#usage_start-a-scan_single
 
 A single scan can be performed easily enough, you just select a Dispatcher, enter the URL of your target and hit 'Launch Scan', as can be seen in the following picture.
 
-<img src='http://zapotek.github.com/arachni/wiki/images/simple_scan.png'/>
+<img src='http://arachni.github.com/arachni/wiki/images/simple_scan.png'/>
 
 h3(#usage_start-a-scan_hpg). "High Performance":#usage_start-a-scan_hpg
 
@@ -102,11 +102,11 @@ The master instance will perform the crawl and then calculate and distribute the
 This allows scan-time to be severely decreased, by as much as <i>n</i> times less under ideal circumstances, where <i>n</i> equals the number of running instances.
 
 Once you have set up a Grid (i.e. configured at least 2 Dispatchers to have each other as neighbours) the "Start a scan" screen will change to this:
-<img src='http://zapotek.github.com/arachni/wiki/images/hpg_scan_checkbox.png'/>
+<img src='http://arachni.github.com/arachni/wiki/images/hpg_scan_checkbox.png'/>
 
 The appended "[HP]" sign next to a Dispatcher's name means that the Dispatcher is part of a Grid and can be used in <i>High Performance</i> mode.
 And should you decide to click that scary checkbox, you shall face the following:
-<img src='http://zapotek.github.com/arachni/wiki/images/hpg_scan_opts.png'/>
+<img src='http://arachni.github.com/arachni/wiki/images/hpg_scan_opts.png'/>
 
 As you can see, there are a couple of criteria you can set in order to control distribution and avoid overhead or wasted resources:
 <pre>Use a maximum of <i>x</i> slave instances with at least <i>z</i> pages per instance.</pre>
@@ -119,24 +119,24 @@ The <i>Modules</i> and <i>Plug-ins</i> pages are pretty self-explanatory, they s
 
 h2(#usage_settings). "Settings":#usage_settings
 
-Nothing special, these options have the same effects as their <a href="https://github.com/Zapotek/arachni/wiki/Command-line-user-interface">CLI</a> counterparts.
+Nothing special, these options have the same effects as their <a href="https://github.com/Arachni/arachni/wiki/Command-line-user-interface">CLI</a> counterparts.
 
 h2(#usage_reports). "Reports":#usage_reports
 
 This page contains a list of audit reports along with the option to convert them to a fair amount of different formats.
 For example:
-<img src='http://zapotek.github.com/arachni/wiki/images/reports.png'/>
+<img src='http://arachni.github.com/arachni/wiki/images/reports.png'/>
 
 h2(#usage_add-ons). "Add-ons":#usage_add-ons
 
 The WebUI has modular components which are named Add-ons, these add extra functionality to the interface in an abstract manner.
 
-<img src='http://zapotek.github.com/arachni/wiki/images/addons.png'/>
+<img src='http://arachni.github.com/arachni/wiki/images/addons.png'/>
 
 h3(#usage_add-ons_auto-deploy). "Auto-deploy":#usage_add-ons_auto-deploy
 
 The Auto-deploy add-on makes deploying Dispatchers on GNU/Linux systems a breeze, the only requirement is SSH access.
-<img src='http://zapotek.github.com/arachni/wiki/images/addons_autodeploy.png'/>
+<img src='http://arachni.github.com/arachni/wiki/images/addons_autodeploy.png'/>
 
 The way this works is:
 
@@ -145,7 +145,7 @@ The way this works is:
 * It uploads the SSL primitives (keys and certs) specified in <i>/conf/webui.yaml</i> -- if applicable -- via SCP.
 
 If everything goes well the deployment will be saved and you'll see something akin to:
-<img src='http://zapotek.github.com/arachni/wiki/images/addons_autodeploy_saved.png'/>
+<img src='http://arachni.github.com/arachni/wiki/images/addons_autodeploy_saved.png'/>
 
 [1] CDE packages are self-contained and require no installation of system nor Ruby dependencies.
 
@@ -158,12 +158,12 @@ h2(#usage_dispatchers). "Dispatchers":#usage_dispatchers
 This page allows you to inspect the resource consumption and progress of your running scans.
 
 The following screenshot shows a high performance scan using just a couple of instances:
-<img src='http://zapotek.github.com/arachni/wiki/images/dispatchers.png'/>
+<img src='http://arachni.github.com/arachni/wiki/images/dispatchers.png'/>
 
 h2(#usage_log). "Log":#usage_log
 
 Not much to add to this, the name says it all:
-<img src='http://zapotek.github.com/arachni/wiki/images/log.png'/>
+<img src='http://arachni.github.com/arachni/wiki/images/log.png'/>
 
 
 h1(#shutdown). "Shutdown":#shutdown

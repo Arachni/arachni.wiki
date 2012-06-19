@@ -49,7 +49,7 @@ To install Arachni:
 
 If you want to clone the repository and work with the source code then you'll need to run the following to install all gem dependencies and Arachni:
 
-    git clone git://github.com/Zapotek/arachni.git
+    git clone git://github.com/Arachni/arachni.git
     cd arachni
     rake install
 
@@ -60,7 +60,7 @@ Linux users enjoy the privilege of a CDE package which is a compressed archive a
 ### Self-contained CDE package
 
 CDE packages are self contained and thus alleviate the need for Ruby and other dependencies to be installed.<br/>
-You can download the latest CDE package from the [download](https://github.com/Zapotek/arachni/downloads) page and escape the dependency hell.<br/>
+You can download the latest CDE package from the [download](https://github.com/Arachni/arachni/downloads) page and escape the dependency hell.<br/>
 
 Please keep in mind that CDE is a sandbox and as far as Arachni knows
 the filesystem's root directory ("/") is "cde-package/cde-root/".
@@ -75,7 +75,7 @@ This also means that all reports will be saved under "cde-package/cde-root/".
 Linux users also enjoy a WebUI add-on which allows them to automatically setup and start a Dispatcher on remote SSH enabled hosts.
 
 This add-on deploys a stripped out CDE package that contains just enough code to run the Dispatcher.<br/>
-In case you find this stripped out version useful, that package is available for [download](https://github.com/Zapotek/arachni/downloads) --
+In case you find this stripped out version useful, that package is available for [download](https://github.com/Arachni/arachni/downloads) --
 you'll be able to spot it by name.
 
 ## Windows -- under Cygwin

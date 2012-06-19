@@ -98,7 +98,7 @@ a piece of software.
 And the smartest the people who contribute are the smartest the system will be,
 and you can't beat that.
 
-**That** is Arachni's brain; simple, elegant, abstract, modular, [open to everyone](https://github.com/Zapotek/arachni/tree/experimental/plugins/defaults/metamodules).
+**That** is Arachni's brain; simple, elegant, abstract, modular, [open to everyone](https://github.com/Arachni/arachni/tree/experimental/plugins/defaults/metamodules).
 
 **However**, there's a flip side to that coin.<br/>
 If used incorrectly this sort of system could be utilised to compensate for stupidity.
@@ -109,10 +109,10 @@ Fortunately for Arachni, it's being ruled by an obsessive perfectionist so we sh
 
 Now back to the point, you'll see these components refered to as 'metamodules',
 which is now an obsolete term as the _metamodule_ component type has been removed in favor of plain-old
-plug-ins as they are easier to manage and distribute across the [Grid](https://github.com/Zapotek/arachni/wiki/HPG).
+plug-ins as they are easier to manage and distribute across the [Grid](https://github.com/Arachni/arachni/wiki/HPG).
 <br/>
 All plug-ins that perform any sort of _meta_ operation have the _meta_ tag and will reside
-under the appropriate sub-directory under _[/plugins](https://github.com/Zapotek/arachni/tree/experimental/plugins)_.
+under the appropriate sub-directory under _[/plugins](https://github.com/Arachni/arachni/tree/experimental/plugins)_.
 
 All meta-plugins run silently in the backround like your subconscious trying
 to make sense out of what going on...

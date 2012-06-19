@@ -5,7 +5,7 @@ Welcome to the Developer's guide.
 This document will guide you through the stages of Module and Report development and teach you how to develop your own Modules and Reports in just a few minutes.
 
 
-h2. "Coding guidelines":http://zapotek.github.com/arachni/file.HACKING.html
+h2. "Coding guidelines":http://arachni.github.com/arachni/file.HACKING.html
 
 This should be your first stop for module development, it will give you the skinny on hacking aroung with the framework.
 If that's not enough to get you started there's no need to worry, the next chapters will explain the process in detail.
@@ -45,7 +45,7 @@ Each plug-in is passed the instance of the running framework to do with it what 
 Via the framework they have access to all Arachni subsystems and can alter or extend Arachni's behavior on the fly.
 Plug-ins run in parallel to the framework and are executed right before the scan process starts.
 
-h2. "Core API":http://zapotek.github.com/arachni/_index.html
+h2. "Core API":http://arachni.github.com/arachni/_index.html
 
 Automatically generated documentation.
 

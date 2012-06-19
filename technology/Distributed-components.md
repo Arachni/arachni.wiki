@@ -14,7 +14,7 @@ The aforementioned connection details include the URL of the Instance (_host:por
 you can imagine what happens after that.
 
 Both servers use the same RPC protocol, [Arachni-RPC](https://github.com/Arachni/arachni-rpc),
-but they, of course, have different [APIs](https://github.com/Zapotek/arachni/wiki/RPC-API).
+but they, of course, have different [APIs](https://github.com/Arachni/arachni/wiki/RPC-API).
 
 **Notice**
 <br/>
