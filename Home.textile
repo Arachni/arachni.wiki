@@ -7,7 +7,7 @@ _However, if you think that something is missing contact me and I will update th
 
 h2. "News":http://arachni-scanner.com/blog
 
-Arachni news straight from the projec's blog.
+Arachni news straight from the project's blog.
 
 h2. [[Installation guide | Installation]]
 
