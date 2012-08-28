@@ -5,7 +5,7 @@ The following are issues that you should be aware of when working with Arachni.
     1.  [Blind attacks](#blind-attacks)
     2.  [Pages with custom 404 (Not Found) pages / URL rewrite](#custom-404)
 
-## [Inactivity during HTTP response harvests](#inactivity)
+## <a id="inactivity" href="#inactivity">Inactivity during HTTP response harvests</a>
 
 In rare occasions Arachni may stop responding during HTTP harvests.
 
