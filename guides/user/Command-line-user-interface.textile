@@ -97,6 +97,7 @@ h3. Command reference
 ## "Include ==(--include/-i)==":#include
 ## "Redundant ==(--redundant)==":#redundant
 ## "Audo-redundant ==(--auto-redundant)==":#auto-redundant
+##* "Example":#auto-redundant_example
 ## "Follow subdomains ==(-f/--follow-subdomains)==":#follow-subdomains
 ## "Depth limit ==(--depth)==":#depth
 ## "Link count limit ==(--link-count)==":#link-count
