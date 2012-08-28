@@ -1,12 +1,11 @@
 The following are issues that you should be aware of when working with Arachni.
 
 1.  [Inactivity during HTTP response harvests](#inactivity)
-2.  [False positives](#false_positives)
-    1.  [Blind attacks](#blind_attacks)
-    2.  [Pages with custom 404 (Not Found) pages / URL rewrite](#custom_404)
+2.  [False positives](#false-positives)
+    1.  [Blind attacks](#blind-attacks)
+    2.  [Pages with custom 404 (Not Found) pages / URL rewrite](#custom-404)
 
-[Inactivity during HTTP response harvests](#inactivity)
--------------------------------------------------------
+## [Inactivity during HTTP response harvests](#inactivity)
 
 In rare occasions Arachni may stop responding during HTTP harvests.
 
@@ -18,14 +17,13 @@ You may have:
 * Been caught by a DoS protection mechanism forcing the server to stop
     responding to protect itself.
 
-Either case, you should lower the [HTTP request concurrency](https://github.com/Arachni/arachni/wiki/Command-line-user-interface#http-req-limit).
+Either case, you should lower the [HTTP request concurrency](https://github.com/Arachni/arachni/wiki/Command-line-user-interface#wiki-http-req-limit).
 
 If the problem still persists you’re probably auditing a very slow web
 server which is not a good idea since it will almost certainly interfere
 with the accuracy of the scan results.
 
-## <a id="false_positives" href="#false_positives">False positives</a>
------------------------------------
+## <a id="false-positives" href="#false-positives">False positives</a>
 
 Arachni is pretty much false-positive-proof, however situations may
 emerge where a vulnerability may appear as a false positive.
@@ -33,7 +31,7 @@ Thankfully, 99% of the time it isn’t.
 
 There are 2 cases you should keep an eye on.
 
-### [Blind attacks](#blind_attacks)
+### <a id="blind-attacks" href="#blind-attacks">Blind attacks</a>
 
 Blind attacks mostly rely on timing/delay attacks, meaning that the
 existence of a vulnerability is asserted based on the response time of a
@@ -45,7 +43,7 @@ However, suspected false positives will still be reported as they
 usually mean that something is wrong on the server-side other than what
 Arachni was initially looking for.
 
-### [Pages with custom 404 (Not Found) pages / URL rewrite](#custom_404)
+### <a id="custom-404" href="#custom-404">Pages with custom 404 (Not Found) pages / URL rewrite</a>
 
 This mainly affects Recon modules that look for files and directories on
 the server.
