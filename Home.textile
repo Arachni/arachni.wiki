@@ -5,9 +5,9 @@ _However, if you think that something is missing contact me and I will update th
 
 !http://arachni.github.com/arachni/logo.png(Arachni logo)!
 
-h2. "News":http://trainofthought.segfault.gr/category/projects/arachni/
+h2. "News":http://arachni-scanner.com/blog
 
-Arachni news straight from the developer's (my) blog.
+Arachni news straight from the projec's blog.
 
 h2. [[Installation guide | Installation]]
 
@@ -29,9 +29,9 @@ h2. [[Technology]]
 This page is dedicated to the technology that powers Arachni.
 Unfortunately this section will always be incomplete due to the size and complexity of Arachni but new content will be added whenever possible.
 
-h2. "Arachni Core":http://arachni.github.com/arachni/
+h2. "Arachni Core":http://rubydoc.info/github/Arachni/arachni
 
-If you want to take a look at Arachni's inner workings you can browse through the Yardoc generated "documentation":http://arachni.github.com/arachni/.
+If you want to take a look at Arachni's inner workings you can browse through the Yardoc generated "documentation":http://rubydoc.info/github/Arachni/arachni.
 
 h2. [[Known Issues | Known Issues]]
 
