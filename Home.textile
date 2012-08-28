@@ -9,7 +9,7 @@ h2. "News":http://arachni-scanner.com/blog
 
 Arachni news straight from the project's blog.
 
-h2. [[Installation guide | Installation]]
+h2. "Download/Installation guide":http://arachni-scanner.com/latest
 
 Check-out the ways that you can install Arachni and pick the one that suits you best based on your platform and your needs.
 
