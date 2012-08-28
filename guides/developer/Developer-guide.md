@@ -65,16 +65,10 @@ alter or extend Arachni’s behavior on the fly.
 Plug-ins run in parallel to the framework and are executed right before
 the scan process starts.
 
-[Core API](http://arachni.github.com/arachni/_index.html)
+[Core API](http://rubydoc.info/github/Arachni/arachni)
 ---------------------------------------------------------
 
-Automatically generated documentation.
-
-[[Scripted scans | Scripted-scans ]]
-------------------------------------
-
-A series of articles demonstrating how to use the Arachni core API to
-perform scripted or highly-customizable scans/audits.
+Automatically generated documentation of the Arachni code-base.
 
 [[RPC API | RPC API]]
 ---------------------
