@@ -49,7 +49,7 @@ straightforward steps:
 9.  [Shutdown the server](#shutdown)
 10. [Cancelling the scan](#cancel)
 
-### <a id="example" href="#example">A minimalistic example</a>
+### <a href="#example">A minimalistic example</a>
 
 Setting up the test environment
 -------------------------------
