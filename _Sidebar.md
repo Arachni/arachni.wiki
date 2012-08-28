@@ -12,7 +12,6 @@
 * [[For developers | Developer-guide]]
     * [Coding guidelines](http://arachni.github.com/arachni/file.HACKING.html)
     * [Core API](http://arachni.github.com/arachni/_index.html)
-    * [[Scripted scans | Scripted-scans]]
     * [[ RPC API | RPC-API]]
 * [[Technology]]
     * [[The Brains | The-Brains]]
