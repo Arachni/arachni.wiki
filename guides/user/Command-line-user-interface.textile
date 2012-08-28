@@ -377,7 +377,9 @@ Cookies, as a string, to be sent to the web application.
 
 h4(#cookie-string_example). "Example":#cookie-string_example
 
-```--cookie-string='userid=19;sessionid=deadbeefbabe'```
+```
+--cookie-string='userid=19;sessionid=deadbeefbabe'
+```
 
 h3(#user-agent). "User agent ==(--user-agent)==":#user-agent
 
