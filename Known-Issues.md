@@ -24,7 +24,7 @@ If the problem still persists you’re probably auditing a very slow web
 server which is not a good idea since it will almost certainly interfere
 with the accuracy of the scan results.
 
-[False positives](#false_positives)
+## <a id="false_positives" href="#false_positives">False positives</a>
 -----------------------------------
 
 Arachni is pretty much false-positive-proof, however situations may
