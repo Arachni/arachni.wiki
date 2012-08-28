@@ -4,7 +4,6 @@ The following are issues that you should be aware of when working with Arachni.
 2.  [False positives](#false_positives)
     1.  [Blind attacks](#blind_attacks)
     2.  [Pages with custom 404 (Not Found) pages / URL rewrite](#custom_404)
-3.  [Arachni v0.1](#arachni_v0_1)
 
 [Inactivity during HTTP response harvests](#inactivity)
 -------------------------------------------------------
@@ -73,13 +72,3 @@ This is usually not so, for example:
 
 So make sure that a false positive actually **is** a false positive
 before [reporting](http://github.com/Arachni/arachni/issues) it.
-
-[Arachni v0.1](#arachni_v0_1)
------------------------------
-
-There was an unforseen bug with Arachni v0.1 causing it to mis-configure
-its paths due to dashes (“-”) in the folder name, as created by GitHub’s
-“Download” page.
-
-If you downloaded Arachni v0.1 you should delete it and checkout the
-latest copy from the repository or download a newer version/tag.
