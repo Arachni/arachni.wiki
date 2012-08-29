@@ -26,7 +26,7 @@ that satisfies the following dependencies:
 * libyaml-devel
 * yaml
 
-**Packages per platform:**
+**Per-platform instructions:**
 
 * [*nix](#nix)
     * [Gem](#nix-gem)
