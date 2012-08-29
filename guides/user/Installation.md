@@ -39,7 +39,7 @@ that satisfies the following dependencies:
 
 ## <a id="nix" href="#nix">*nix</a>
 
-To work with the source of install the Gem you'll need the aforementioned dependencies.
+To work with the source or install the Gem you'll need the aforementioned dependencies.
 
 Users of Debian-based distributions can run the following to install them:
 
