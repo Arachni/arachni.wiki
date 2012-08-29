@@ -11,7 +11,7 @@ update the wiki.*
 
 Arachni news straight from the project’s blog.
 
-[Download/Installation guide](http://arachni-scanner.com/latest)
+[[Installation instructions | Installation]]
 ----------------------------------------------------------------
 
 Check-out the ways that you can install Arachni and pick the one that
