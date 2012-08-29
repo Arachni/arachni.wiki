@@ -3,7 +3,7 @@
 -------------
 
 * [[Home]]
-* [[Installation guide | Installation]]
+* [[Installation instructions | Installation]]
 * [[For users | User-guide]]
     * [[ Command Line Interface | Command-line-user-interface]]
     * [[ Web User Interface | Web-user-interface]]
