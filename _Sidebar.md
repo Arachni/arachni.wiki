@@ -5,6 +5,7 @@
 * [[Home]]
 * [[Installation instructions | Installation]]
 * [[For users | User-guide]]
+    * [[Executables]]
     * [[ Command Line Interface | Command-line-user-interface]]
     * [[ Web User Interface | Web-user-interface]]
     * [[ RPC Client | RPC-client]]
