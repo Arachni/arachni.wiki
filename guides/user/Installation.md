@@ -97,15 +97,8 @@ Choose your preferred download mirror and the directory in which to save the
 downloaded packages for future use, click next during package selection
 and wait for the setup to finish.
 
-Once that's done, open up the Cygwin shell and run:
+Once that's done, paste this into a _Run_ prompt:
 
-    git clone git://github.com/djberg96/sys-proctable.git
-    cd sys-proctable
-    mkdir -p /usr/lib/ruby/site_ruby/1.9.1/sys
-    rake install
-    gem build sys-proctable.gemspec
-    gem install sys-proctable-0.9.1-x86-cygwin.gem # adjust the version number
-
-    gem install arachni
+    c:\cygwin\bin\bash.exe -c "PATH=/usr/bin; cd; git clone git://github.com/djberg96/sys-proctable.git; cd sys-proctable; mkdir -p /usr/lib/ruby/site_ruby/1.9.1/sys; rake install; gem build sys-proctable.gemspec; gem install ./sys-proctable-*-x86-cygwin.gem; gem install arachni"
 
 And you're good to go. :)
