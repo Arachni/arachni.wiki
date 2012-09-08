@@ -1,4 +1,4 @@
-# Pages <small>[<a href="wiki/_pages">all</a>]</small>
+**Pages** <small>[<a href="wiki/_pages">all</a>]</small>
 
 -------------
 
