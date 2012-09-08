@@ -1,4 +1,4 @@
-**Pages**
+## Pages <small><a href="_pages">all</a></small>
 
 -------------
 
