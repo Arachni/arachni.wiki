@@ -1,9 +1,5 @@
 Welcome to the Arachni wiki.
 
-Here you will find all the documentation you need.<br/>
-*However, if you think that something is missing contact me and I will
-update the wiki.*
-
 ![Arachni logo](http://arachni.github.com/arachni/logo.png "Arachni logo")
 
 [News](http://arachni-scanner.com/blog)
