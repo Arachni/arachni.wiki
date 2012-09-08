@@ -42,7 +42,7 @@ To load all _xss_ modules using a wildcard:
 
 To load all _audit_ modules using a wildcard:
 
-<pre><code>$ arachni http://example.net --modules=audit*</code></pre>
+<pre><code>$ arachni http://example.net --modules=audit/*</code></pre>
 
 To exclude only the _csrf_ module:
 
