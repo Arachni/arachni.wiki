@@ -79,7 +79,7 @@ alter or extend Arachni’s behavior on the fly.
 Plug-ins run in parallel to the framework (and each other) and are executed right before
 the scan starts.
 
-### [RPCD Handlers](http://support.arachni-scanner.com/kb/writing-rpcd_handlers/)
+### [RPCD Handlers](http://support.arachni-scanner.com/kb/writing-rpcd-handlers/)
 
 RPCD Handlers are server-side components which have direct access to their parent
 Dispatcher and whose API can be exposed via the regular RPC interface.
