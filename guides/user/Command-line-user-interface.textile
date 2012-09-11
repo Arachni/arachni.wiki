@@ -75,6 +75,7 @@ h3. Command reference
 ## "Debug mode ==(--debug)==":#debug
 ## "Only positives ==(--only-positives)==":#only-positives
 ## "HTTP request limit ==(--http-req-limit)==":#http-req-limit
+## "HTTP request timeout ==(--http-timeout)==":#http-timeout
 ## "Cookie jar ==(--cookie-jar)==":#cookie-jar
 ## "Cookie string ==(--cookie-string)==":#cookie-string
 ## "User agent ==(--user-agent)==":#user-agent
@@ -381,6 +382,14 @@ Limit how many concurrent HTTP request are sent.
 *Note*: If your scan seems unresponsive try lowering the limit.
 *Warning*: Given enough bandwidth and a high limit it could cause a DoS.
            Be careful when setting this option too high, don't kill your server.
+
+h3(#http-timeout). "HTTP timeout ==(--http-timeout)==":#http-timeout
+
+*Expects*: integer (milliseconds)
+*Default*: 50000
+*Multiple invocations?*: no
+
+Limit how long the HTTP client should wait for a response from the server.
 
 h3(#cookie-jar). "Cookie jar ==(--cookie-jar)==":#cookie-jar
 
@@ -2250,6 +2259,8 @@ Arachni - Web Application Security Scanner Framework v0.4.1dev
                                   (Default: 20)
                                   (Be careful not to kill your server.)
                                   (*NOTE*: If your scan seems unresponsive try lowering the limit.)
+
+    --http-timeout=<integer>    HTTP request timeout in milliseconds.
 
     --cookie-jar=<filepath>     Netscape HTTP cookie file, use curl to create it.
 
