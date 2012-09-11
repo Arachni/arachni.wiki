@@ -44,7 +44,7 @@ requirements.
 Path extractors are used by the spider and their only job is to extract and return
 a list of paths from the provided HTML document.
 
-### [Modules](http://support.arachni-scanner.com/kb/writing-modules/introduction)
+### [Modules](http://support.arachni-scanner.com/kb/writing-modules/)
 
 Modules are the most important type of component in the framework.<br/>
 They assess and log vulnerabilities or other entities of interest during
@@ -59,7 +59,7 @@ perform discovery related operations like checking for certain patterns in
 the page body or look for interesting files and directories on the server.
 
 
-### Reports
+### [Reports](http://support.arachni-scanner.com/kb/writing-reports/)
 
 Reports are used to export the results of the audit in a desired format or fashion.
 
@@ -68,7 +68,7 @@ there are no restrictions as to their exact behavior; meaning that anyone can
 develop a report component that saves the scan results to a database, transmits
 them over the wire, etc.
 
-### [Plugins](http://support.arachni-scanner.com/kb/writing-plugins/introduction)
+### [Plugins](http://support.arachni-scanner.com/kb/writing-plugins/)
 
 Unlike the two previous types of components plug-ins are demi-gods.<br/>
 Each plug-in is passed the instance of the running framework to do with
@@ -79,7 +79,7 @@ alter or extend Arachni’s behavior on the fly.
 Plug-ins run in parallel to the framework (and each other) and are executed right before
 the scan starts.
 
-### [RPCD Handlers](http://support.arachni-scanner.com/kb/rpc-api/writting-dispatcher-rpcd-handlers)
+### [RPCD Handlers](http://support.arachni-scanner.com/kb/writing-rpcd_handlers/)
 
 RPCD Handlers are server-side components which have direct access to their parent
 Dispatcher and whose API can be exposed via the regular RPC interface.
