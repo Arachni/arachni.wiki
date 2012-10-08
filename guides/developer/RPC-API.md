@@ -3,7 +3,7 @@ Version 0.4.1
 
 First of all, you should take a look at the
 <a href="https://github.com/Arachni/arachni-rpc">Arachni-RPC</a>
-protocol itself especially its
+protocol itself, especially its
 <a href="https://github.com/Arachni/arachni-rpc/wiki">design specification</a>.
 
 To provide functional examples of RPC interaction, I"ll be using the
