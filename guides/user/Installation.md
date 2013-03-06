@@ -49,7 +49,7 @@ Users of Debian-based distributions can run the following to install them:
 
 To install Arachni:
 
-    sudo gem install arachni
+    gem install arachni # Use sudo if you get permission errors.
 
 ### <a id="nix-source" href="#nix-source">Source</a>
 
@@ -57,9 +57,9 @@ If you want to clone the repository and work with the source code then you'll ne
 
     git clone git://github.com/Arachni/arachni.git
     cd arachni
-    sudo gem install bundler
-    bundle install    # to resolve possible dev dependencies
-    sudo rake install # to install to PATH
+    gem install bundler # Use sudo if you get permission errors.
+    bundle install      # To resolve possible dev dependencies.
+    rake install        # To install to PATH, use sudo if you get permission errors.
 
 ## <a id="linux" href="#linux">Linux</a>
 
@@ -96,4 +96,4 @@ move to the directory of ```setup.exe``` and run the following command:
 Choose your preferred download mirror, click next during package selection and
 wait for the setup to finish and then hit enter and run the following command:
 
-    c:\cygwin\bin\bash.exe -c "PATH=/usr/bin; mkdir -p /home/%username%; cd /home/arachni/; git clone git://github.com/djberg96/sys-proctable.git; cd sys-proctable; mkdir -p /usr/lib/ruby/site_ruby/1.9.1/sys; rake install; gem build sys-proctable.gemspec; gem install ./sys-proctable-*-x86-cygwin.gem; gem install arachni"
+    c:\cygwin\bin\bash.exe -c "PATH=/usr/bin; mkdir -p /home/%username% && cd /home/%username% && git clone git://github.com/djberg96/sys-proctable.git && cd sys-proctable && mkdir -p /usr/lib/ruby/site_ruby/1.9.1/sys && rake install && gem build sys-proctable.gemspec && gem install ./sys-proctable-*-x86-cygwin.gem && gem install arachni"

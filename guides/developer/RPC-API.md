@@ -3,7 +3,7 @@ Version 0.4.1
 
 First of all, you should take a look at the
 <a href="https://github.com/Arachni/arachni-rpc">Arachni-RPC</a>
-protocol itself especially its
+protocol itself, especially its
 <a href="https://github.com/Arachni/arachni-rpc/wiki">design specification</a>.
 
 To provide functional examples of RPC interaction, I"ll be using the
@@ -57,6 +57,7 @@ Setting up the test environment
 First of all, we"ll need to run an Arachni RPC Dispatcher to have
 something to work and play with.
 
+```
     $ arachni_rpcd
     Arachni - Web Application Security Scanner Framework v0.4.1dev
        Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
@@ -90,6 +91,7 @@ something to work and play with.
     I, [2012-08-28T05:29:39.419214 #24001]  INFO -- System: RPC Server started.
     I, [2012-08-28T05:29:39.419314 #24001]  INFO -- System: Listening on localhost:54160
     [...lots of similar output...]
+```
 
 This is what happens when no options have been set; the default port is _7331_.
 
@@ -98,7 +100,9 @@ This is what happens when no options have been set; the default port is _7331_.
 
 First of all, install the Arachni-RPC Pure client:
 
-    gem install arachni-rpc-pure
+```
+gem install arachni-rpc-pure
+```
 
 Simple as:
 
@@ -152,6 +156,7 @@ instance.call( 'framework.lsmod' )
 
 Which will return something like:
 
+```
     [
         [ 0] {
                    :name => "Code injection",
@@ -241,6 +246,7 @@ Which will return something like:
         },
         [...and many more...]
     ]
+```
 
 ### <a id="retrieve_plugins" href="#retrieve_plugins">Plugins (framework.lsplug)</a>
 
@@ -250,6 +256,7 @@ To retrieve all available plugins
 instance.call( 'framework.lsplug' )
 ```
 
+```
     [
         [ 0] {
                    :name => "Resolver",
@@ -279,6 +286,7 @@ instance.call( 'framework.lsplug' )
         },
         [...and many more...]
     ]
+```
 
 <a id="options" href="#options">Set the options you want</a>
 ------------------------------------
@@ -311,6 +319,7 @@ You can use any of the available options that will be presented later in the ```
 **Default**: <n/a>
 
 To set the URL of the site you want to audit:
+
 ```ruby
 p instance.call( 'opts.url=', 'http://demo.testfire.net' )
 #=> "http://demo.testfire.net"
@@ -424,7 +433,7 @@ p instance.call( 'opts.link_count_limit=', 1 )
 #=> 1
 ```
 
-## #<a id="options_exclude_cookies" href="#options_exclude_cookies">Exclude cookies (opts.exclude_cookies=)</a>
+###<a id="options_exclude_cookies" href="#options_exclude_cookies">Exclude cookies (opts.exclude_cookies=)</a>
 
 **Expects**: Array of Strings <br/>
 **Default**: []
@@ -578,12 +587,10 @@ instance.call( "framework.run" )
 
 ### [Get the progress while busy](#run_busy)
 
-A handful of progress data can be requested by calling the
-```framework.progress_data``` method.
+A handful of progress data can be requested by calling the ```framework.progress_data``` method.
 
 This will include messages, statistics, discovered issues, status etc.<br/>
-See:
-[http://arachni.github.com/arachni/Arachni/RPC/Server/Framework.html#progress_data-instance_method](http://arachni.github.com/arachni/Arachni/RPC/Server/Framework.html#progress_data-instance_method)
+See: [Framework#progress_data](http://rubydoc.info/github/Arachni/arachni/Arachni/RPC/Server/Framework.html#progress_data-instance_method)
 
 ```ruby
 while instance.call( "framework.busy?" )
@@ -705,7 +712,7 @@ begin
         # 'link_count_limit' => 1, # uncomment this line for a quick scan
     }
 
-                                        # instance.call( 'modules.load', ['xss'] )
+    # instance.call( 'modules.load', ['xss'] )
     instance.call( 'modules.load_all' ) # comment this line and uncomment the above line for a quick scan
     instance.call( 'opts.set', opts )
     instance.call( 'framework.run' )
