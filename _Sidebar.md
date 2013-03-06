@@ -14,6 +14,7 @@
     * [Coding guidelines](http://rubydoc.info/github/Arachni/arachni/file/HACKING.md)
     * [Core API documentation](http://rubydoc.info/github/Arachni/arachni)
     * [[ RPC API | RPC-API]]
+    * [[ Development environment | Development-environment]]
 * [[Technology]]
     * [[The Brains | The-Brains]]
     * [[Distributed components (Dispatchers and Instances) | Distributed-components]]
