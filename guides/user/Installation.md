@@ -21,8 +21,8 @@ that satisfies the following dependencies:
 * libopenssl098
 * libxml2
 * libmpfr4
-* libcurl-devel
-* libcurl4
+* libcurl-devel (< 4.29.0)
+* libcurl4 (< 4.29.0)
 * libyaml-devel
 * yaml
 
