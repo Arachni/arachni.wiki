@@ -108,7 +108,7 @@ in your gems path._
         * [Example](#exclude-page_example)
     * [Include (--include/-i)](#include)
     * [Redundant (--redundant)](#redundant)
-    * [Audo-redundant (--auto-redundant)](#auto-redundant)
+    * [Auto-redundant (--auto-redundant)](#auto-redundant)
         * [Example](#auto-redundant_example)
     * [Follow subdomains (-f/--follow-subdomains)](#follow-subdomains)
     * [Depth limit (--depth)](#depth)
