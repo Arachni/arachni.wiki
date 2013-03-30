@@ -76,7 +76,7 @@ in your gems path._
 
 [Command Line Interface help output](#cli_help_output)
 
-* "General":#general
+* [General](#general)
     * [Version (--version)](#version)
     * [Verbosity (-v)](#verbosity)
         * [Example](#verbosity_example)
