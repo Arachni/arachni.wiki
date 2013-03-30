@@ -520,9 +520,7 @@ Allows you to specify custom headers in the form of key-value pairs.
 
 <h4 id='custom-header_example'><a href='#custom-header_example'>Example</a></h4>
 
-
-``` --custom-header='field_name=field value'```
-
+    --custom-header='field_name=field value'
 
 
 <h3 id='authed-by'><a href='#authed-by'>Authorized by (--authed-by)</a></h3>
