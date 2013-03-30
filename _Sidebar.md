@@ -7,7 +7,7 @@
 * [[For users | User-guide]]
     * [[Executables]]
     * [[ Command Line Interface | Command-line-user-interface]]
-    * [[ Web User Interface | Web-user-interface]]
+    * [Web User Interface](https://github.com/Arachni/arachni-ui-web/wiki)
     * [[ RPC Client | RPC-client]]
     * [[ RPC Server (Dispatcher) | RPC-server]]
 * [[For developers | Developer-guide]]
