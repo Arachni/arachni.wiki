@@ -11,7 +11,7 @@ description of their functionality.
 
 An overview of the command-line user interface.
 
-##  [[Web user interface]]
+##  [Web user interface](https://github.com/Arachni/arachni-ui-web/wiki)
 
 An overview of the Web user interface.
 
