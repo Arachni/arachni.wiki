@@ -3,9 +3,9 @@
 The primary job of webappsec scanners is to perform security tests (duh!).
 Be it XSS, SQL Injection, Path Traversal or whatever...
 This means that focus is (and should be) shifted to these tests or the entities that perform them -- _modules_ in Arachni.
-<br/>
+
 Makes perfect sense, right?
-<br/>
+
 Your job is to look for specific vulnerabilities so you should put all your efforts in these tests.
 
 That's what most scanners do and that's what I were doing in the early days of Arachni.
@@ -56,7 +56,7 @@ vulnerability leads to another -- that's a useful tidbit of information to posse
 This will also allow us to identify weird patterns and hint to the existence of any
 weird webapp behavior that breaks any conceivable baseline -- at this point your brain
 screams **_FALSE POSITIVES!_**.
-<br/>
+
 But alas, a system that puts all its eggs in its tests wouldn't be able to even
 see that information, much less provide you with a useful insight.
 
@@ -67,11 +67,11 @@ but to also have access to the final scan results.
 the scan results or at least classify them in a useful manner.
 
 Now how do we do that?
-<br/>
+
 **First of all**, we need to have a component type that can stay alive from
 start to finish and have access to every (most) system resources and be able to log its results...
 wait a minute we do have one of those!
-<br/>
+
 Plug-ins are abstract enough to allow this and powerfull enough to have access to everything.
 
 **Secondly**, we need to add a hell of a lot of hooks, we need to know when HTTP responses
@@ -88,13 +88,13 @@ sort of give the system a brain of its own.
 How cool is that?
 Everytime you notice a webapp behaving in a broken way and causing problems
 you'll be able to transfer that insight to the system by way of a simple component.
-<br/>
+
 Just because the web is broken that doesn't mean that our system must be hacked to pieces
 in order to cope with it.
 
 Eventually, you'll manage to transfer your personal experience (and expertise) to
 a piece of software.
-<br/>
+
 And the smartest the people who contribute are the smartest the system will be,
 and you can't beat that.
 
@@ -110,19 +110,19 @@ Fortunately for Arachni, it's being ruled by an obsessive perfectionist so we sh
 Now back to the point, you'll see these components refered to as 'metamodules',
 which is now an obsolete term as the _metamodule_ component type has been removed in favor of plain-old
 plug-ins as they are easier to manage and distribute across the [Grid](https://github.com/Arachni/arachni/wiki/HPG).
-<br/>
+
 All plug-ins that perform any sort of _meta_ operation have the _meta_ tag and will reside
 under the appropriate sub-directory under _[/plugins](https://github.com/Arachni/arachni/tree/experimental/plugins)_.
 
 All meta-plugins run silently in the backround like your subconscious trying
 to make sense out of what going on...
-<br/>
+
 They'll monitor:
 
 * response times and throttle the bandwidth usage accordingly in order
-to ensure that the scanner doesn't DoS the server and thus accidentally corrupt the scan results.
+    to ensure that the scanner doesn't DoS the server and thus accidentally corrupt the scan results.
 * vulnerable inputs and try to figure out if the web application
-is missing a central point of sanitization and let you know if it has been badly designed.
+    is missing a central point of sanitization and let you know if it has been badly designed.
 * and remedy issues logged by modules that can be fooled by broken behavior (like bad custom 404 responses)
 * issues that may require manual verification and flag them accordingly
 * etc.
