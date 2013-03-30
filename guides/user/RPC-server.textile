@@ -1,7 +1,7 @@
 
 h1. RPC Server (Dispatcher)
 
-h2. Version 0.4
+h2. Version 0.4.2
 
 # "Simple setup":#simple
 # "High Performance Grid setup":#grid
@@ -76,13 +76,13 @@ h3(#help). "Help output":#help
 The help output of the RPC server if fairly straightforward:
 
 ```
-Arachni - Web Application Security Scanner Framework
-       Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
-                                      <zapotek@segfault.gr>
-               (With the support of the community and the Arachni Team.)
+Arachni - Web Application Security Scanner Framework v1.0dev
+   Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
 
-       Website:       http://github.com/Arachni/arachni
-       Documentation: http://github.com/Arachni/arachni/wiki
+           (With the support of the community and the Arachni Team.)
+
+   Website:       http://arachni-scanner.com
+   Documentation: http://arachni-scanner.com/wiki
 
 
   Usage:  arachni_rpcd [options]
@@ -138,7 +138,7 @@ Arachni - Web Application Security Scanner Framework
                                     (Used to verify this node to other servers.)
 
     --ssl-ca     <file>         location of the CA certificate (.pem)
-
 ```
 
-If you are interested in providing webappsec scanning services you can write your own client using the [[RPC API | RPC API]].
+If you are interested in providing webappsec scanning services you can write
+your own client using the [[RPC API | RPC API]].
