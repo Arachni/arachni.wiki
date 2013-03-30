@@ -589,7 +589,7 @@ This option allows you to save your current running configuration, all the optio
 <h4 id='save-profile_example'><a href='#save-profile_example'>Example</a></h4>
 
 
-```arachni -pv --modules=xss http://site.com/ --save-profile=myprofile```
+    arachni -pv --modules=xss http://site.com/ --save-profile=myprofile
 
 
 
