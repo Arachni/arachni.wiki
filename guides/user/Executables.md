@@ -12,8 +12,6 @@ description of their functionality.
 * [arachni_test](#arachni_test)
 * [arachni_update](#arachni_update)
 * [arachni_web](#arachni_web)
-* [arachni_web_autostart](#arachni_web_autostart)
-
 
 ## <a id="arachni" href="#arachni">arachni</a>
 
@@ -61,7 +59,3 @@ Installs the latest Arachni Gem under the custom environment of the package.
 ## <a id="arachni_web" href="#arachni_web">arachni_web</a>
 
 Starts the [[WebUI | Web-user-interface]].
-
-## <a id="arachni_web_autostart" href="#arachni_web_autostart">arachni_web_autostart</a>
-
-Starts a [[Dispatcher | RPC-Server]] and the [[WebUI | Web-user-interface]] server.
