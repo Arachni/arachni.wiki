@@ -58,4 +58,4 @@ Installs the latest Arachni Gem under the custom environment of the package.
 
 ## <a id="arachni_web" href="#arachni_web">arachni_web</a>
 
-Starts the [[WebUI | Web-user-interface]].
+Starts the [Web User Interface](https://github.com/Arachni/arachni-ui-web).
