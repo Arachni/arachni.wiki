@@ -193,6 +193,7 @@ _Don't worry about the rest of the parameters right now._
 Arachni's output messages are classified into several categories, each of them prefixed with a different colored symbol:
 
 * `[*]` are status messages.
+* `[~]` are informational messages.
 * `[+]` are "ok" messages - positive matches.
 * `[v]` are verbose messages.
 * `[!]` are debug messages.
@@ -237,12 +238,12 @@ Arachni - Web Application Security Scanner Framework v0.4.2
  [*] XSS: Analyzing response #8...
  [+] XSS: In form var 'txtSearch' ( http://testfire.net/search.aspx )
 ```
-
-
-*Verbose mode enabled*
+**Verbose mode enabled**
 
 See the extra information in this example.
-"[v]" messages are verbose messages.
+
+`[v]` messages are verbose messages.
+
 In this case the verbose messages give information about the inputs that discovered the XSS vulnerability.
 
 
