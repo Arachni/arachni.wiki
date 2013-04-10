@@ -10,7 +10,6 @@ description of their functionality.
 * [arachni_script](#arachni_script)
 * [arachni_shell](#arachni_shell)
 * [arachni_test](#arachni_test)
-* [arachni_update](#arachni_update)
 * [arachni_web](#arachni_web)
 
 ## <a id="arachni" href="#arachni">arachni</a>
@@ -51,10 +50,6 @@ Starts a ```bash``` shell under the environment of the package.
 ## <a id="arachni_test" href="#arachni_test">arachni_test (For self-contained packages)</a>
 
 Runs the whole test suite.
-
-## <a id="arachni_update" href="#arachni_update">arachni_update (For self-contained packages)</a>
-
-Installs the latest Arachni Gem under the custom environment of the package.
 
 ## <a id="arachni_web" href="#arachni_web">arachni_web</a>
 
