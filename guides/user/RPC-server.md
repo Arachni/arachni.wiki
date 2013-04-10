@@ -53,8 +53,6 @@ The above setup assumes that each Dispatcher is on a machine with independent ba
     arachni_rpcd --pipe-id="Pipe 2" --nickname="My second Dispatcher" --port=1111 --neighbour=localhost:7331
     arachni_rpcd --pipe-id="Pipe 3" --nickname="My third Dispatcher" --port=2222 --neighbour=localhost:1111
 
-etc.
-
 ### <a id="security" href="#security">Security considerations</a>
 
 **This is very important, you should read it thoroughly.**
