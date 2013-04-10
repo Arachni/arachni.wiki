@@ -2,7 +2,8 @@
 
 ## Instance 
 
-An **_Instance_** is a scanner server which can be operated via a remote procedure call protocol -- simple enough.
+An **_Instance_** is a scanner server which can be operated via a [[Remote Procedure Call | RPC-API]]
+protocol.
 
 ## [[Dispatcher | RPC-Server]]
 
