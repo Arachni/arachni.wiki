@@ -12,7 +12,7 @@ Just as importantly, it's responsible for never letting the pool deplete by repl
 Setting up Dispatchers across multiple machines allows you to spread out the workload
 of many scans across multiple nodes.
 
-_For connection instructions see the [RPC-API] documentation._
+_For connection instructions see the [[RPC-API]] documentation._
 
 ## Version 0.4.2
 
