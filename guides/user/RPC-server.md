@@ -1,5 +1,11 @@
 # RPC Server (Dispatcher)
 
+Dispatchers are remote agents which provide you with scanner Instances, those Instances
+are the entities that actually perform the scans.
+
+Setting up Dispatchers across multiple machines allows you to spread out the workload
+of many scans across multiple nodes.
+
 ## Version 0.4.2
 
 * [Simple setup](#simple)
