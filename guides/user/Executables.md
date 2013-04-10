@@ -2,6 +2,8 @@
 Arachni provides a handful of executable files, this page will provide a brief
 description of their functionality.
 
+_Some of those executables are provided by the self-contained packages._
+
 * [arachni](#arachni)
 * [arachni_console](#arachni_console)
 * [arachni_rpc](#arachni_rpc)
