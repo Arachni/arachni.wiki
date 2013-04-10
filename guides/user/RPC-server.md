@@ -13,7 +13,7 @@ Setting up Dispatchers across multiple machines allows you to spread out the wor
 of many scans across multiple nodes.
 
 _If you are interested in providing webappsec scanning services you can write
-your own client using the [[RPC-API]]._
+your own client using the [[RPC API]]._
 
 ## Version 0.4.2
 
