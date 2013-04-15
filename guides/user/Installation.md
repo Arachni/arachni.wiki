@@ -85,12 +85,12 @@ If you want to clone the repository and work with the source code then you'll ne
 ## <a id="linux" href="#linux">Linux</a>
 
 Linux users can download the latest self-contained archive for their system from the
-website's [download](http://arachni-scanner.com/latest#linux) page.
+website's [download](http://arachni-scanner.com/latest#Linux) page.
 
 ## <a id="osx" href="#osx">Mac OSX</a>
 
 OSX users can download the latest self-contained archive for their system from the
-website's [download](http://arachni-scanner.com/latest#osx) page.
+website's [download](http://arachni-scanner.com/latest#Mac-OSX) page.
 
 ## <a id="windows" href="#windows">Windows -- under Cygwin</a>
 
@@ -100,7 +100,7 @@ Prefer Linux or OSX instead.
 
 ### <a id="windows-preconfigured" href="#windows-preconfigured">Pre-configured installation</a>
 
-All you need to do is download the [latest self-extracting archive](http://arachni-scanner.com/latest#windows),
+All you need to do is download the [latest self-extracting archive](http://arachni-scanner.com/latest#Windows),
 run it, select a directory under which to extract it, open it up and then
 execute the <em>Cygwin</em> batch file.
 
