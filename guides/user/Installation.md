@@ -25,17 +25,26 @@ that satisfies the following dependencies:
 * libyaml
 
 **Per-platform instructions:**
-
+* [Linux](#linux)
+* [OSX](#osx)
 * [*nix](#nix)
     * [Build scripts](#nix-build-scripts)
     * [Sourced based](#nix-source-based)
         * [Gem](#nix-gem)
         * [Source](#nix-source)
-* [Linux](#linux)
-* [OSX](#osx)
 * [Windows -- under Cygwin](#windows)
     * [Pre-configured installation](#windows-preconfigured)
     * [Manual installation](#windows-manual)
+
+## <a id="linux" href="#linux">Linux</a>
+
+Linux users can download the latest self-contained archive for their system from the
+website's [download](http://arachni-scanner.com/latest#Linux) page.
+
+## <a id="osx" href="#osx">Mac OSX</a>
+
+OSX users can download the latest self-contained archive for their system from the
+website's [download](http://arachni-scanner.com/latest#Mac-OSX) page.
 
 ## <a id="nix" href="#nix">*nix</a>
 
@@ -79,16 +88,6 @@ If you want to clone the repository and work with the source code then you'll ne
     gem install bundler # Use sudo if you get permission errors.
     bundle install      # To resolve possible dev dependencies.
     rake install        # To install to PATH, use sudo if you get permission errors.
-
-## <a id="linux" href="#linux">Linux</a>
-
-Linux users can download the latest self-contained archive for their system from the
-website's [download](http://arachni-scanner.com/latest#Linux) page.
-
-## <a id="osx" href="#osx">Mac OSX</a>
-
-OSX users can download the latest self-contained archive for their system from the
-website's [download](http://arachni-scanner.com/latest#Mac-OSX) page.
 
 ## <a id="windows" href="#windows">Windows -- under Cygwin</a>
 
