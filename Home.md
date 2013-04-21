@@ -1,5 +1,3 @@
-![Arachni logo](http://arachni.github.com/arachni/logo.png "Arachni logo")
-
 ## [News](http://arachni-scanner.com/blog)
 
 Arachni news straight from the project’s blog.
