@@ -15,7 +15,7 @@ Go over the list for Framework **first**, WebUI second.
   * No pulling from dev git repos.
 2. `rake` -- To make sure all tests pass.
 3. `git flow release start v<version>`
-4. Bump version number:
+4. Bump version numbers.
   * **Framework**
       * `lib/version`
   * **WebUI**
@@ -24,7 +24,7 @@ Go over the list for Framework **first**, WebUI second.
   * `CHANGELOG.md`
 5. Remove any dev-only, debugging, whatever code.
 6. `rake` -- Make sure we didn't break anything.
-7. Merge with `master`
+7. Merge into `master`.
   * **Framework**
       * `git flow release finish -n v<version>` -- `-n` tells git-flow not to tag.
   * **WebUI**
