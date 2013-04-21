@@ -30,11 +30,11 @@ Go over the list for Framework **first**, WebUI second.
   * **WebUI**
       * `git flow release finish v<version>`
 8. `rake` -- Make sure the merge back to ```master``` didn't break anything.
-9. `git push`
-10. Release
+9. Release
   * **Framework**
       * `rake release` -- To tag, push the code and push the Gem.
   * **WebUI**
+      * `git push`
       *  Build and push self-contained packages.
 
 # Anounce
