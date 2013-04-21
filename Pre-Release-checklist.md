@@ -32,3 +32,9 @@ Go over the list for Framework **first**, WebUI second.
       * `rake release` -- To tag, push the code and push the Gem.
   * WebUI
       *  Build and push self-contained packages.
+
+# Anounce
+
+  * Blog post
+  * Twitter
+  * Usual mailing lists
