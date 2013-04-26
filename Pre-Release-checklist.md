@@ -1,12 +1,5 @@
 This page serves as a pre-release check-list in order to make sure that there are no mishaps or left-over development-related code when releasing new versions.
 
-# Documentation
-
-Make sure that:
-
-1. The branches of the Wiki repos for the new versions are merged back into master.
-2. The [knowledge base](http://support.arachni-scanner.com/kb) is up to date.
-
 # Framework and WebUI
 
 Go over the list for Framework **first**, WebUI second.
@@ -36,6 +29,13 @@ Go over the list for Framework **first**, WebUI second.
   * **WebUI**
       * `git push`
       *  Build and push self-contained packages.
+
+# Documentation
+
+Make sure that:
+
+1. The branches of the Wiki repos for the new versions are merged back into master.
+2. The [knowledge base](http://support.arachni-scanner.com/kb) is up to date.
 
 # Anounce
 
