@@ -1,7 +1,5 @@
 **Pages** <small>[<a href="wiki/_pages">all</a>]</small>
 
--------------
-
 * [[Home]]
 * [[Installation instructions | Installation]]
 * [[For users | User-guide]]
