@@ -22,6 +22,7 @@ Go over the list for Framework **first**, WebUI second.
       * `git flow release finish -n v<version>` -- `-n` tells git-flow not to tag.
   * **WebUI**
       * `git flow release finish v<version>`
+  * `git checkout master`
 8. `rake` -- Make sure the merge back to ```master``` didn't break anything.
 9. Release
   * **Framework**
