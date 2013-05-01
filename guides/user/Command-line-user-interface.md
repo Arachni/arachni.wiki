@@ -292,7 +292,7 @@ Arachni - Web Application Security Scanner Framework v0.4.2
 ```
 
 
-<h3 id='debug'><a href='debug'>Debug mode (--debug)</a></h3>
+<h3 id='debug'><a href='#debug'>Debug mode (--debug)</a></h3>
 
 **Expects**: `<n/a>`
 
