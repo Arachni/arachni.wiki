@@ -60,7 +60,10 @@ Runs the whole test suite.
 
 Starts the [Web User Interface](https://github.com/Arachni/arachni-ui-web).
 
-## <a id="arachni_web" href="#arachni_web_import">arachni_web_import</a> (Package only)
+## <a id="arachni_web_import" href="#arachni_web_import">arachni_web_import</a> (Package only)
+
+Imports the database and configuration of an older package to a new one in order to ease the
+transitioning between different versions/packages.
 
 ## <a id="arachni_web_create_user" href="#arachni_web_create_user">arachni_web_create_user</a> (Package only)
 
