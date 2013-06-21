@@ -13,6 +13,7 @@ _Some of those executables are provided by the self-contained packages._
 * [arachni_shell](#arachni_shell) (Package only)
 * [arachni_test](#arachni_test) (Package only)
 * [arachni_web](#arachni_web) (Package only)
+* [arachni_web_import](#arachni_web_import) (Package only)
 * [arachni_web_create_user](#arachni_web_create_user) (Package only)
 * [arachni_web_change_password](#arachni_web_change_password) (Package only)
 
@@ -58,6 +59,8 @@ Runs the whole test suite.
 ## <a id="arachni_web" href="#arachni_web">arachni_web</a> (Package only)
 
 Starts the [Web User Interface](https://github.com/Arachni/arachni-ui-web).
+
+## <a id="arachni_web" href="#arachni_web_import">arachni_web_import</a> (Package only)
 
 ## <a id="arachni_web_create_user" href="#arachni_web_create_user">arachni_web_create_user</a> (Package only)
 
