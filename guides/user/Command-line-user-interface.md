@@ -2494,7 +2494,7 @@ Tells Arachni what protocol to use to connect and comunicate with the proxy serv
 
 ```
 $ arachni -h
-Arachni - Web Application Security Scanner Framework v0.4.2
+Arachni - Web Application Security Scanner Framework v0.4.3
    Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
 
            (With the support of the community and the Arachni Team.)
