@@ -1,4 +1,4 @@
-## Version 0.4.2
+## Version 0.4.3
 
 First of all, you should take a look at the [Arachni-RPC](https://github.com/Arachni/arachni-rpc)
 protocol itself, especially its [design specification](https://github.com/Arachni/arachni-rpc/wiki).
