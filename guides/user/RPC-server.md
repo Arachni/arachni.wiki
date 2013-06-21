@@ -76,6 +76,9 @@ identifier used to distinguish between the different paths to the target web app
 This allows the system to identify independent bandwidth lines to the target in order to split the
 workload in a way that will aggregate the collective bandwidth.
 
+Line aggregation only takes effect when performing multi-Instance scans and the `:grid_mode`
+option has been explicitely set to `:aggregate` (see [Instance#scan](http://rubydoc.info/github/Arachni/arachni/Arachni/RPC/Server/Instance#scan-instance_method)).
+
 ##### <a id="setup-grid-line-aggregation-example" href="#setup-grid-line-aggregation-example">Example</a>
 
 Starting the first Dispatcher:
