@@ -2,7 +2,7 @@
 Arachni provides a handful of executable files, this page will provide a brief
 description of their functionality.
 
-_Some of those executables are provided by the self-contained packages._
+_Some of those executables are only available via the self-contained packages._
 
 * [arachni](#arachni)
 * [arachni_multi](#arachni_multi)
