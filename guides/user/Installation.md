@@ -1,4 +1,4 @@
-# Installation instructions -- v0.4.2
+# Installation instructions -- v0.4.3
 
 Arachni will run in any *nix environment that satisfies the following dependencies:
 
