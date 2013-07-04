@@ -1,4 +1,4 @@
-## [News](http://arachni-scanner.com/blog)
+## [News](http://www.arachni-scanner.com/blog)
 
 Arachni news straight from the project’s blog.
 
