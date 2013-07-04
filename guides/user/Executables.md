@@ -27,6 +27,8 @@ See the relevant [[reference | Command-line-user-interface]] for more details.
 Spawns and controls an RPC Instance in order to provide easy access to features
 which are only available over RPC, like multi-Instance scans.
 
+Essentially the same as [arachni_rpc](#arachni_rpc) but without requiring a [[Dispatcher | RPC-Server]].
+
 ## <a id="arachni_rpc" href="#arachni_rpc">arachni_rpc</a>
 
 Provides a command-line RPC client for a [[Dispatcher | RPC-Server]]. Allows you to run a scan remotely.<br/>
