@@ -16,7 +16,7 @@ The following will build and setup a self-contained environment for you:
 
     ARACHNI_BUILD_ENV=development wget -O - https://raw.github.com/Arachni/build-scripts/master/bootstrap.sh | bash
 
-The ```ARACHNI_BUILD_ENV=development``` env tells the build-scripts to preserve
+The ```ARACHNI_BUILD_ENV=development``` variable tells the build-scripts to preserve
 development headers of all the libraries it installs so that you'll be able to
 install more gems inside that env if need be.
 (If you don't plan on installing extra gems you can leave the ```ARACHNI_BUILD_ENV```
@@ -30,5 +30,13 @@ Finally, if you are using RVM, put this in your ```.rvmrc``` file:
     # Get us into the package env
     source /home/<username>/arachni-build-dir/arachni/system/setenv
 
-If not using RVM, you'll have to run the last line manually when working from the
+    # The setenv script sets this to 'production', so unset it.
+    unset RAILS_ENV
+
+    # Unset custom log directories to avoid storing the logs inside the package env.
+    unset ARACHNI_FRAMEWORK_LOGDIR
+    unset ARACHNI_WEBUI_LOGDIR
+
+
+If not using RVM, you'll have to run the above (except for the first line) manually when working from the
 terminal while developing Arachni.
