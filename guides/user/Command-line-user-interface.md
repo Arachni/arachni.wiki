@@ -929,7 +929,7 @@ However, some extra cautious websites may invalidate/block the session upon rece
 
 This is very unlikely but it's better to err on the side of caution.
 
-<h3 id='exclude-vector'><a href='#exclude-vector'>Exclude cookie (--exclude-vector)</a></h3>
+<h3 id='exclude-vector'><a href='#exclude-vector'>Exclude vector (--exclude-vector)</a></h3>
 
 **Expects**: `input name`
 
