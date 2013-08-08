@@ -429,7 +429,7 @@ This will suppress all messages except for positive matches -- vulnerabilities.
 
 **Expects**: `integer`
 
-**Default**: `60`
+**Default**: `20`
 
 **Multiple invocations?**: `no`
 
