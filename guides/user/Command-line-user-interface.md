@@ -1140,7 +1140,7 @@ Path:   /home/zapotek/builds/arachni/gems/gems/arachni-0.4.1dev/modules/audit/xs
 
 
 
-<h3 id='modules'><a href='#modules-modules'>Modules (--modules/-m)</a></h3>
+<h3 id='modules-modules'><a href='#modules-modules'>Modules (--modules/-m)</a></h3>
 
 **Expects**: `modname,modname,... OR '*'`
 
