@@ -1,4 +1,4 @@
-## Version 0.4.3
+## Version 0.4.6
 
 There are a lot of options, customizations and tweaks you can use but fear not and don't let yourself be overwhelmed.
 
@@ -71,6 +71,10 @@ You can use it like so:
 
 _If you installed the Gem then you'll have to look for the "profiles" directory
 in your gems path._
+
+#### More resources
+
+For more resources you can consult the [articles](http://support.arachni-scanner.com/kb/general-use) in the [knowledge base](http://support.arachni-scanner.com/kb/).
 
 ### Command reference
 
