@@ -862,8 +862,9 @@ It specifies how many redirects the crawler should follow.
 **Multiple invocations?**: `yes`
 
 
-Allows you to extend the scope of the audit by supplementing the paths discovered by the crawler with the paths in the file.
-The file must contains one path per line.
+Allows you to extend the scope of the crawl by seeding the crawler with the paths within the given file.
+
+_The file must contains one path per line._
 
 <h3 id='restrict-paths'><a href='#restrict-paths'>Restrict paths (--restrict-paths)</a></h3>
 
