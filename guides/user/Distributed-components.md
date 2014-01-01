@@ -1,5 +1,3 @@
-# Distributed components (Dispatchers and Instances)
-
 ## Instance 
 
 An **_Instance_** is a scanner server which can be operated via a [[Remote Procedure Call | RPC-API]]

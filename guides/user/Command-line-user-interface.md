@@ -136,7 +136,7 @@ in the [knowledge base](http://support.arachni-scanner.com/kb/).
 * [Modules](#modules)
     * [List modules (--lsmod)](#lsmod)
         * [Example](#lsmod_example)
-    * [Modules (--modules/-m)](#modules)
+    * [Modules (--modules/-m)](#modules-modules)
         * [Example](#mods_example)
 * [Reports](#reports)
     * [List reports (--lsrep)](#lsrep)
@@ -435,7 +435,7 @@ This will suppress all messages except for positive matches -- vulnerabilities.
 
 **Expects**: `integer`
 
-**Default**: `60`
+**Default**: `20`
 
 **Multiple invocations?**: `no`
 
@@ -881,8 +881,9 @@ It specifies how many redirects the crawler should follow.
 **Multiple invocations?**: `yes`
 
 
-Allows you to extend the scope of the audit by supplementing the paths discovered by the crawler with the paths in the file.
-The file must contains one path per line.
+Allows you to extend the scope of the crawl by seeding the crawler with the paths within the given file.
+
+_The file must contains one path per line._
 
 <h3 id='restrict-paths'><a href='#restrict-paths'>Restrict paths (--restrict-paths)</a></h3>
 
@@ -948,7 +949,7 @@ However, some extra cautious websites may invalidate/block the session upon rece
 
 This is very unlikely but it's better to err on the side of caution.
 
-<h3 id='exclude-vector'><a href='#exclude-vector'>Exclude cookie (--exclude-vector)</a></h3>
+<h3 id='exclude-vector'><a href='#exclude-vector'>Exclude vector (--exclude-vector)</a></h3>
 
 **Expects**: `input name`
 
@@ -1159,7 +1160,7 @@ Path:   /home/zapotek/builds/arachni/gems/gems/arachni-0.4.1dev/modules/audit/xs
 
 
 
-<h3 id='modules'><a href='#modules'>Modules (--modules/-m)</a></h3>
+<h3 id='modules-modules'><a href='#modules-modules'>Modules (--modules/-m)</a></h3>
 
 **Expects**: `modname,modname,... OR '*'`
 
