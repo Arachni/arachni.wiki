@@ -865,7 +865,7 @@ It specifies how many links the crawler should follow.
 
 **Expects**: `integer`
 
-**Default**: `infinite`
+**Default**: `20`
 
 **Multiple invocations?**: `no`
 
