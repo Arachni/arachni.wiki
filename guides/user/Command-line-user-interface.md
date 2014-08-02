@@ -74,7 +74,7 @@ in the [knowledge base](http://support.arachni-scanner.com/kb/).
     * [Only positives (--only-positives)](#only-positives)
 * [HTTP](#http)
     * [User agent (--http-user-agent)](#http-user-agent)
-    * [Request concurrency (--http-request-concurrency)](#http-req-limit)
+    * [Request concurrency (--http-request-concurrency)](#http-request-concurrency)
     * [HTTP request queue size (--http-queue-size)](#http-queue-size)
     * [HTTP request timeout (--http-timeout)](#http-timeout)
     * [HTTPS only (--https-only)](#https-only)
