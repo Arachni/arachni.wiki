@@ -35,6 +35,8 @@ Arachni will run in any *nix environment that satisfies the following dependenci
 * Ruby 1.9.3 or higher (preferrably 2.1.2).
 * libcurl with OpenSSL support.
 * C/C++ compilers and GNU make in order to build the necessary extensions.
+* Optionally [PhantomJS](https://phantomjs.googlecode.com/files/phantomjs-1.9.2-linux-x86_64.tar.bz2)
+  to enable support for browser analysis of pages.
 
 <em>This is about installing the [Arachni Framework](https://github.com/Arachni/arachni)
 only and does not include the [WebUI](https://github.com/Arachni/arachni-ui-web).</em>
