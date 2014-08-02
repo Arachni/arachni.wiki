@@ -77,7 +77,7 @@ in the [knowledge base](http://support.arachni-scanner.com/kb/).
     * [Request concurrency (--http-request-concurrency)](#http-request-concurrency)
     * [Request timeout (--http-request-timeout)](#http-request-timeout)
     * [Request redirect limit (--http-request-redirect-limit)](#http-request-redirect-limit)
-    * [Request queue size (--http-queue-size)](#http-queue-size)
+    * [Request queue size (--http-request-queue-size)](#http-request-queue-size)
     * [HTTPS only (--https-only)](#https-only)
     * [Cookie jar (--cookie-jar)](#cookie-jar)
     * [Cookie string (--cookie-string)](#cookie-string)
