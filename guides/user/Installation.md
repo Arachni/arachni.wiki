@@ -1,6 +1,7 @@
-# Installation instructions -- v0.4.3
+# Installation instructions -- v1.0
 
 **Per-platform instructions:**
+
 * [Linux](#linux)
 * [OSX](#osx)
 * [*nix](#nix)
@@ -31,24 +32,9 @@ all its dependencies.
 
 Arachni will run in any *nix environment that satisfies the following dependencies:
 
-* ruby1.9.3
-* libffi4
-* gcc4
-* gcc4-core
-* gcc4-g++
-* libxml2-devel
-* make
-* openssl-devel
-* pkg-config
-* libxslt
-* libxslt-devel
-* libopenssl098
-* libxml2
-* libmpfr4
-* libcurl-devel (< 4.29.0)
-* libcurl4 (< 4.29.0)
-* libyaml-devel
-* libyaml
+* Ruby 1.9.3 or higher (preferrably 2.1.2).
+* libcurl with OpenSSL support.
+* C/C++ compilers and GNU make in order to build the necessary extensions.
 
 <em>This is about installing the [Arachni Framework](https://github.com/Arachni/arachni)
 only and does not include the [WebUI](https://github.com/Arachni/arachni-ui-web).</em>
