@@ -49,8 +49,7 @@ approach instead.
 
 Users of Debian-based distributions can run the following to install them:
 
-    sudo apt-get install build-essential libxml2-dev libxslt1-dev libcurl4-openssl-dev libsqlite3-dev libyaml-dev zlib1g-dev ruby1.9.1-dev ruby1.9.1
-
+    sudo apt-get install build-essential curl libcurl3 libcurl4-openssl-dev ruby
 
 #### <a id="nix-gem" href="#nix-gem">Gem</a>
 
