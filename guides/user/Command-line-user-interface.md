@@ -81,9 +81,9 @@ in the [knowledge base](http://support.arachni-scanner.com/kb/).
     * [Request header (--http-request-header)](#http-request-header)
         * [Example](#http-request-header_example)
     * [Response max size (--http-response-max-size)](#http-response-max-size)
-    * [HTTPS only (--https-only)](#https-only)
-    * [Cookie jar (--cookie-jar)](#cookie-jar)
-    * [Cookie string (--cookie-string)](#cookie-string)
+    * [Cookie-jar (--http-cookie-jar)](#http-cookie-jar)
+    * [Cookie string (--http-cookie-string)](#http-cookie-string)
+        * [Example](#http-cookie-string_example)
     * [Login check URL (--login-check-url)](#login-check-url)
     * [Login check pattern (--login-check-pattern)](#login-check-pattern)
 * [Profiles](#profiles)
@@ -107,6 +107,7 @@ in the [knowledge base](http://support.arachni-scanner.com/kb/).
     * [Link count limit (--link-count)](#link-count)
     * [Extend paths (--extend-paths)](#extend-paths)
     * [Restrict paths (--restrict-paths)](#restrict-paths)
+    * [HTTPS only (--https-only)](#https-only)
 * [Auditor](#auditor)
     * [Audit links (--audit-links/-g)](#audit-links)
     * [Audit forms (--audit-forms/-p)](#audit-forms)
@@ -446,22 +447,9 @@ Allows you to specify custom request headers in the form of key-value pairs.
 
 Limits the size of response bodies the client accepts. Essentially, the client will not download bodies of responses which have a `Content-Length` larger than the specified value.
 
-<h3 id='https-only'><a href='#https-only'>HTTP timeout (--https-only)</a></h3>
+<h3 id='http-cookie-jar'><a href='#http-cookie-jar'>Cookie jar (--http-cookie-jar)</a></h3>
 
-**Expects**: `<n/a>`
-
-**Default**: `disabled`
-
-**Multiple invocations?**: `no`
-
-
-Forces the system to only follow HTTPS URLs.
-
-_(Target URL must be an HTTPS one as well.)_
-
-<h3 id='cookie-jar'><a href='#cookie-jar'>Cookie jar (--cookie-jar)</a></h3>
-
-**Expects**: `cookiejar file`
+**Expects**: `filepath`
 
 **Default**: `disabled`
 
@@ -473,11 +461,9 @@ If you want to audit restricted parts of a website that are accessible only to l
 
 There's a number of ways to do that, I've found that Firebug's export cookie feature works best.
 
-You should also take a look at the `--exclude-cookie` option discussed later.
+**Note**: If you don't feel comfortable setting your own cookie-jar, you can use the `proxy` or `autologin` plugins to login to the web application.
 
-**Note**: If you don't feel comfortable setting your own cookie-jar you can use the Proxy or AutoLogin plugin to login to the web application.
-
-<h3 id='cookie-string'><a href='#cookie-string'>Cookie string (--cookie-string)</a></h3>
+<h3 id='http-cookie-string'><a href='#http-cookie-string'>Cookie string (--http-cookie-string)</a></h3>
 
 **Expects**: `string`
 
@@ -488,7 +474,7 @@ You should also take a look at the `--exclude-cookie` option discussed later.
 
 Cookies, as a string, to be sent to the web application.
 
-<h4 id='cookie-string_example'><a href='#cookie-string_example'>Example</a></h4>
+<h4 id='http-cookie-string_example'><a href='#http-cookie-string_example'>Example</a></h4>
 
     --cookie-string='userid=19;sessionid=deadbeefbabe'
 
@@ -813,6 +799,18 @@ _The file must contains one path per line._
 
 Uses the paths contained in file instead of performing a crawl.
 
+<h3 id='https-only'><a href='#https-only'>HTTPS only (--https-only)</a></h3>
+
+**Expects**: `<n/a>`
+
+**Default**: `disabled`
+
+**Multiple invocations?**: `no`
+
+
+Forces the system to only follow HTTPS URLs.
+
+_(Target URL must be an HTTPS one as well.)_
 
 <h2 id='auditor'><a href='#auditor'>Auditor</a></h2>
 
