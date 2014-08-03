@@ -109,7 +109,7 @@ in the [knowledge base](http://support.arachni-scanner.com/kb/).
     * [Extend paths (--scope-extend-paths)](#scope-extend-paths)
     * [Restrict paths (--scope-restrict-paths)](#scope-restrict-paths)
     * [URL rewrite (--scope-url-rewrite)](#scope-url-rewrite)
-    * [HTTPS only (--https-only)](#https-only)
+    * [HTTPS only (--scope-https-only)](#scope-https-only)
 * [Auditor](#auditor)
     * [Audit links (--audit-links/-g)](#audit-links)
     * [Audit forms (--audit-forms/-p)](#audit-forms)
@@ -776,7 +776,7 @@ This option limits how deep into each page's DOM structure the scan should go.
 
 **Note**: DOM levels are counted as stacked interactions with the page's interface.
 
-<h3 id='https-only'><a href='#https-only'>HTTPS only (--https-only)</a></h3>
+<h3 id='scope-https-only'><a href='#scope-https-only'>HTTPS only (--scope-https-only)</a></h3>
 
 **Expects**: `<n/a>`
 
@@ -787,7 +787,7 @@ This option limits how deep into each page's DOM structure the scan should go.
 
 Forces the system to only follow HTTPS URLs.
 
-_(Target URL must be an HTTPS one as well.)_
+**Note**: The target URL must be an HTTPS one as well.
 
 <h2 id='auditor'><a href='#auditor'>Auditor</a></h2>
 
