@@ -1440,12 +1440,12 @@ Platforms
 
 
 Session
-      --login-check-url URL   URL to use to verify that the scanner is still logged in to the web application.
-                                (Requires 'login-check-pattern'.)
+      --session-check-url URL   URL to use to verify that the scanner is still logged in to the web application.
+                                (Requires 'session-check-pattern'.)
 
-      --login-check-pattern PATTERN
-                              Pattern used against the body of the 'login-check-url' to verify that the scanner is still logged in to the web application.
-                                (Requires 'login-check-url'.)
+      --session-check-pattern PATTERN
+                              Pattern used against the body of the 'session-check-url' to verify that the scanner is still logged in to the web application.
+                                (Requires 'session-check-url'.)
 
 
 Profiles
