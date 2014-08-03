@@ -130,7 +130,7 @@ in the [knowledge base](http://support.arachni-scanner.com/kb/).
         * [Example](#plugin_example)
 * [Platforms](#platforms)
     * [List (--platforms-list)](#platforms-list)
-    * [Disable fingerprinting (--no-fingerprinting)](#no-fingerprinting)
+    * [Disable fingerprinting (--platforms-no-fingerprinting)](#platforms-no-fingerprinting)
     * [Configure (--platforms)](#platforms-platforms)
         * [Example](#platforms-platforms_example)
 * [Session](#session)
@@ -996,7 +996,7 @@ arachni http://testfire.net --scope-page-limit=1 --checks=xss \
 
 Lists all available platforms.
 
-<h3 id='no-fingerprinting'><a href='#no-fingerprinting'>Disable fingerprinting (--no-fingerprinting)</a></h3>
+<h3 id='platforms-no-fingerprinting'><a href='#platforms-no-fingerprinting'>Disable fingerprinting (--platforms-no-fingerprinting)</a></h3>
 
 **Expects**: `<n/a>`
 
