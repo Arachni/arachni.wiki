@@ -139,6 +139,13 @@ in the [knowledge base](http://support.arachni-scanner.com/kb/).
 * [Profiles](#profiles)
     * [Save (--profile-save-filepath)](#profile-save-filepath)
     * [Load (--profile-load-filepath)](#profile-load-filepath)
+* [Browser cluster](#browser-cluster)
+    * [Pool size (--browser-cluster-pool-size)](#browser-cluster-pool-size)
+    * [Job timeout (--browser-cluster-job-timeout)](#browser-cluster-job-timeout)
+    * [Worker time to live (--browser-cluster-worker-time-to-live)](#browser-cluster-worker-time-to-live)
+    * [Ignore images (--browser-cluster-ignore-images)](#browser-cluster-ignore-images)
+    * [Screen width (--browser-cluster-screen-width)](#browser-cluster-screen-width)
+    * [Screen height (--browser-cluster-screen-height)](#browser-cluster-screen-height)
 
 <h2 id='generic'><a href='#generic'>Generic</a></h2>
 
