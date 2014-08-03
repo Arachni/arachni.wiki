@@ -146,6 +146,8 @@ in the [knowledge base](http://support.arachni-scanner.com/kb/).
     * [Ignore images (--browser-cluster-ignore-images)](#browser-cluster-ignore-images)
     * [Screen width (--browser-cluster-screen-width)](#browser-cluster-screen-width)
     * [Screen height (--browser-cluster-screen-height)](#browser-cluster-screen-height)
+* [Report](#report)
+    * [Save path (--report-save-path)](#report-save-path)
 
 <h2 id='generic'><a href='#generic'>Generic</a></h2>
 
@@ -1136,6 +1138,56 @@ Sets the browsers' screen width.
 Sets the browsers' screen height.
 
 **Note**: Can be used to test responsive and mobile applications.
+
+<h2 id='report'><a href='#report'>Report</a></h2>
+
+<h3 id='report-save-path'><a href='#report-save-path'>Save path (--report-save-path)</a></h3>
+
+**Expects**: `string`
+
+**Default**: `.`
+
+**Multiple invocations?**: `no`
+
+Directory or file path where to store the scan report.
+
+**Note**: You can use the generated file to create reports in several formats with the `arachni_reporter` executable.
+
+<h2 id='snapshot'><a href='#snapshot'>Snapshot</a></h2>
+
+<h3 id='snapshot-save-path'><a href='#snapshot-save-path'>Save path (--snapshot-save-path)</a></h3>
+
+**Expects**: `string`
+
+**Default**: `.`
+
+**Multiple invocations?**: `no`
+
+Directory or file path where to store the snapshot of a suspended scan.
+
+**Note**: You can use the generated file to resume the scan with the `arachni_restore` executable.
+
+<h2 id='timeout'><a href='#timeout'>Timeout</a></h2>
+
+<h3 id='timeout-timeout'><a href='#timeout-timeout'>Timeout (--timeout)</a></h3>
+
+**Expects**: `hours:minutes:seconds`
+
+**Default**: `infinite`
+
+**Multiple invocations?**: `no`
+
+Maximum amount of time to allow the scan to run.
+
+<h3 id='timeout-suspend'><a href='#timeout-suspend'>Suspend (--timeout-suspend)</a></h3>
+
+**Expects**: `<n/a>`
+
+**Default**: `disabled`
+
+**Multiple invocations?**: `no`
+
+If enabled, the scan will be suspended when the `--timeout` is reached, instead of being aborted.
 
 
 <h2 id='cli_help_output'><a href='#cli_help_output'>CLI Help Output</a></h2>
