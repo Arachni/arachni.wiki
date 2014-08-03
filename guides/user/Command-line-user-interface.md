@@ -106,8 +106,8 @@ in the [knowledge base](http://support.arachni-scanner.com/kb/).
         * [Example](#scope-auto-redundant_example)
     * [Directory depth limit (--scope-directory-depth-limit)](#scope-directory-depth-limit)
     * [Page limit (--scope-page-limit)](#scope-page-limit)
-    * [Extend paths (--extend-paths)](#extend-paths)
-    * [Restrict paths (--restrict-paths)](#restrict-paths)
+    * [Extend paths (--scope-extend-paths)](#scope-extend-paths)
+    * [Restrict paths (--scope-restrict-paths)](#scope-restrict-paths)
     * [HTTPS only (--https-only)](#https-only)
 * [Auditor](#auditor)
     * [Audit links (--audit-links/-g)](#audit-links)
@@ -722,29 +722,31 @@ This option limits how deep into the site structure the scan should go.
 
 This option limits how many pages should be included in the scan.
 
-<h3 id='extend-paths'><a href='#extend-paths'>Extend paths (--extend-paths)</a></h3>
+<h3 id='scope-extend-paths'><a href='#scope-extend-paths'>Extend paths (--scope-extend-paths)</a></h3>
 
-**Expects**: `file`
-
-**Default**: `disabled`
-
-**Multiple invocations?**: `yes`
-
-
-Allows you to extend the scope of the crawl by seeding the crawler with the paths within the given file.
-
-_The file must contains one path per line._
-
-<h3 id='restrict-paths'><a href='#restrict-paths'>Restrict paths (--restrict-paths)</a></h3>
-
-**Expects**: `file`
+**Expects**: `filepath`
 
 **Default**: `disabled`
 
 **Multiple invocations?**: `yes`
 
 
-Uses the paths contained in file instead of performing a crawl.
+Allows you to extend the scope of the scan by seeding the system with the paths contained within the given file.
+
+**Note**: The file must contains one path per line.
+
+<h3 id='scope-restrict-paths'><a href='#scope-restrict-paths'>Restrict paths (--scope-restrict-paths)</a></h3>
+
+**Expects**: `filepath`
+
+**Default**: `disabled`
+
+**Multiple invocations?**: `yes`
+
+
+Uses the paths contained within the given file instead of performing a crawl.
+
+**Note**: The file must contains one path per line.
 
 <h3 id='https-only'><a href='#https-only'>HTTPS only (--https-only)</a></h3>
 
