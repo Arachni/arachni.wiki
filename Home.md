@@ -26,7 +26,3 @@ yourself.
 
 If you want to take a look at Arachni’s inner workings you can browse
 through the Yardoc generated [documentation](http://rubydoc.info/github/Arachni/arachni).
-
-## [[Known Issues | Known Issues]]
-
-Issues that you should be aware of when working with Arachni.
