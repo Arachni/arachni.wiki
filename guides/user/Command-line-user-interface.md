@@ -148,6 +148,11 @@ in the [knowledge base](http://support.arachni-scanner.com/kb/).
     * [Screen height (--browser-cluster-screen-height)](#browser-cluster-screen-height)
 * [Report](#report)
     * [Save path (--report-save-path)](#report-save-path)
+* [Snapshot](#snapshot)
+    * [Save path (--snapshot-save-path)](#snapshot-save-path)
+* [Timeout](#timeout)
+    * [Timeout (--timeout)](#timeout)
+    * [Suspend (--timeout-suspend)](#timeout-suspend)
 
 <h2 id='generic'><a href='#generic'>Generic</a></h2>
 
