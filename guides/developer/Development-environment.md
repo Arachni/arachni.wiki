@@ -1,6 +1,5 @@
 # Setting up a development environment
 
-
 In order to ensure that what you'll be experiencing during development will be
 what the end-user will experience in terms of stability, performance and
 compatibility, the preferred way to setup a development environment is
