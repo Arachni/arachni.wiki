@@ -958,7 +958,7 @@ The above will load all checks except for the `backup_files` and `xss` ones.
 
 Lists all available plugins.
 
-<h3 id='plugin'><a href='#plugin'>Plugin (--plugin)</a></h3>
+<h3 id='plugin'><a href='#plugin'>Load (--plugin)</a></h3>
 
 **Expects**: `string`
 
