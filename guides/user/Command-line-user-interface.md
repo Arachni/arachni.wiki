@@ -13,6 +13,10 @@ In order to see everything Arachni has to offer execute:
 
     arachni -h
 
+#### Control screen
+
+To see a control screen via which you can inspect an issue summary and perform actions like pausing/resuming, aborting, suspending etc., press `Enter` while the scan is running.
+
 #### Examples
 
 You can simply run Arachni like so:
