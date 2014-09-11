@@ -50,7 +50,7 @@ approach instead.
 
 Users of Debian-based distributions can run the following to install them:
 
-    sudo apt-get install build-essential curl libcurl3 libcurl4-openssl-dev ruby
+    sudo apt-get install build-essential curl libcurl3 libcurl4-openssl-dev ruby ruby-dev
 
 #### <a name="nix-gem" href="#nix-gem">Gem</a>
 
