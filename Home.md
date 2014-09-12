@@ -14,14 +14,7 @@ scan your websites and create useful reports.
 
 ## [[Developer guide | Developer guide]]
 
-Interested in contributing to the project? Great!
-
-The developer’s guide will walk you through creating your own modules,
-reports and plugins.
-
-If functionality that you need is missing from Arachni you’ll be
-pleasantly surprised by how easy it is to remedy that situation
-yourself.
+Interested in integrating your systems with Arachni? Check out this section.
 
 ## [Arachni Core](http://rubydoc.info/github/Arachni/arachni)
 
