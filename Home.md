@@ -14,7 +14,8 @@ scan your websites and create useful reports.
 
 ## [[Developer guide | Developer guide]]
 
-Interested in contributing to the project? Great!\
+Interested in contributing to the project? Great!
+
 The developer’s guide will walk you through creating your own modules,
 reports and plugins.
 
