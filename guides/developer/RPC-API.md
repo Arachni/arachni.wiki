@@ -33,7 +33,7 @@ First of all, we need to run a Dispatcher:
 ```
 $ arachni_rpcd
 Arachni - Web Application Security Scanner Framework v1.0
-   Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
+   Author: Tasos "Zapotek" Laskos <tasos.laskos@arachni-scanner.com>
 
            (With the support of the community and the Arachni Team.)
 
