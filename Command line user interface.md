@@ -372,7 +372,13 @@ This will suppress all messages except for for the ones denoting sucess -- usual
 
 <h2 name='scope'><a href='#scope'>Scope</a></h2>
 
-* `pattern` refers to valid Ruby regular expressions without being enclosed by `/`.
+`pattern` refers to valid Ruby regular expressions without being enclosed by `/`.
+
+Examples:
+
+* `exclude-me`: Excludes any string that includes the `exclude-me` substring.
+* `exclude.*me`: Excludes any string that includes `exclude`, followed by any content, and then `me`.
+* `\/gallery\/winter\/`: Excludes any string that includes the `/gallery/winter/` substring -- slashes need to be escaped.
 
 <h3 name='scope-include-pattern'><a href='#scope-include-pattern'>Include (--scope-include-pattern)</a></h3>
 
