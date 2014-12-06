@@ -879,7 +879,7 @@ Sets the protocol for the specified proxy server.
 
 Sets a value for inputs whose name matches the pattern.
 
-<h3 name='input-values-from-file'><a href='#input-values-from-file'>Value (--input-values-from-file)</a></h3>
+<h3 name='input-values-ile'><a href='#input-values-file'>Values file (--input-values-file)</a></h3>
 
 **Expects**: `filepath`
 
