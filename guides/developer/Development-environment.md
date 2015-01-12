@@ -35,4 +35,5 @@ Place the following into an `.env` file:
     unset ARACHNI_FRAMEWORK_LOGDIR
     unset ARACHNI_WEBUI_LOGDIR
 
-And then, from your working directory, run `source .env`
+And then, from your working directory, run `source .env`.
+_This will need to be called from each new shell prior to working with Arachni._
