@@ -99,7 +99,8 @@ in the [knowledge base](http://support.arachni-scanner.com/kb/).
     * [Headers (--audit-headers)](#audit-headers)
     * [Link template (--audit-link-template)](#audit-link-template)
       * [Example](#audit-link-template_example)
-    * [With both methods (--with-both-meth)](#fuzz-methods)
+    * [Parameter names (--audit-parameter-names)](#audit-parameter-names)
+    * [With both methods (--audit-with-both-methods)](#audit-with-both-methods)
     * [Exclude vector (--audit-exclude-vector)](#audit-exclude-vector)
     * [Include vector (--audit-include-vector)](#audit-include-vector)
 * [HTTP](#http)
@@ -554,7 +555,7 @@ The above will rewrite the URL `http://test.com/articles/some-stuff/23` as `http
 
 **Expects**: `integer`
 
-**Default**: `infinite`
+**Default**: `5`
 
 **Multiple invocations?**: `no`
 
@@ -656,6 +657,17 @@ To extract the `input1` and `input2` inputs from: `http://test.com/input1/value1
   
 Use: `/input1\/(?<input1>\w+)\/input2\/(?<input2>\w+)/`
 
+<h3 name='audit-parameter-names'><a href='#audit-parameter-names'>Parameter names (--audit-parameter-names)</a></h3>
+
+**Expects**: `<n/a>`
+
+**Default**: `disabled`
+
+**Multiple invocations?**: `no`
+
+
+If enabled, the system will inject payloads into parameter names instead of just values.
+
 <h3 name='audit-with-both-methods'><a href='#audit-with-both-methods'>With both methods (--audit-with-both-methods)</a></h3>
 
 **Expects**: `<n/a>`
@@ -724,7 +736,7 @@ Be careful when setting this option too high, don't kill your server.
 
 **Expects**: `integer (milliseconds)`
 
-**Default**: `50000`
+**Default**: `10000`
 
 **Multiple invocations?**: `no`
 
@@ -774,7 +786,7 @@ Allows you to specify custom request headers in the form of key-value pairs.
 
 **Expects**: `integer`
 
-**Default**: `infinite`
+**Default**: `500000`
 
 **Multiple invocations?**: `no`
 
