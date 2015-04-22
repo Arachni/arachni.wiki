@@ -100,6 +100,7 @@ in the [knowledge base](http://support.arachni-scanner.com/kb/).
     * [Link template (--audit-link-template)](#audit-link-template)
       * [Example](#audit-link-template_example)
     * [Parameter names (--audit-parameter-names)](#audit-parameter-names)
+    * [With extra parameter (--audit-with-extra-parameter)](#audit-with-extra-parameter)
     * [With both methods (--audit-with-both-methods)](#audit-with-both-methods)
     * [Exclude vector (--audit-exclude-vector)](#audit-exclude-vector)
     * [Include vector (--audit-include-vector)](#audit-include-vector)
@@ -667,6 +668,17 @@ Use: `/input1\/(?<input1>\w+)\/input2\/(?<input2>\w+)/`
 
 
 If enabled, the system will inject payloads into parameter names instead of just values.
+
+<h3 name='audit-with-extra-parameter'><a href='#audit-with-extra-parameter'>With extra parameter (--audit-with-extra-parameter)</a></h3>
+
+**Expects**: `<n/a>`
+
+**Default**: `disabled`
+
+**Multiple invocations?**: `no`
+
+
+If enabled, the system will add an extra parameter to all vectors and audit it as well.
 
 <h3 name='audit-with-both-methods'><a href='#audit-with-both-methods'>With both methods (--audit-with-both-methods)</a></h3>
 
