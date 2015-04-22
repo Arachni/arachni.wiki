@@ -121,6 +121,16 @@ in the [knowledge base](http://support.arachni-scanner.com/kb/).
     * [Proxy (--http-proxy)](#http-proxy)
     * [Proxy authentication (--http-proxy-authentication)](#http-proxy-authentication)
     * [Proxy type (--http-proxy-type)](#http-proxy-type)
+    * [SSL verify peer (--http-ssl-verify-peer)](#http-ssl-verify-peer)
+    * [SSL verify host (--http-ssl-verify-host)](#http-ssl-verify-host)
+    * [SSL certificate (--http-ssl-certificate)](#http-ssl-certificate)
+    * [SSL certificate type (--http-ssl-certificate-type)](#http-ssl-certificate-type)
+    * [SSL key (--http-ssl-key)](#http-ssl-key)
+    * [SSL key type (--http-ssl-key-type)](#http-ssl-key-type)
+    * [SSL key password (--http-ssl-key-password)](#http-ssl-key-password)
+    * [SSL CA (--http-ssl-ca)](#http-ssl-ca)
+    * [SSL CA directory (--http-ssl-ca-directory)](#http-ssl-ca-directory)
+    * [SSL version (--http-ssl-version)](#http-ssl-version)
 * [Input](#input)
     * [Value (--input-value)](#input-value)
     * [Values file (--input-values-file)](#input-values-file)
@@ -890,6 +900,116 @@ Sets authentication credentials for the specified proxy server.
 
 
 Sets the protocol for the specified proxy server.
+
+<h3 name='http-ssl-verify-peer'><a href='#http-ssl-verify-peer'>SSL verify peer (--http-ssl-verify-peer)</a></h3>
+
+**Expects**: `n/a`
+
+**Default**: `disabled`
+
+**Multiple invocations?**: `no`
+
+
+Verify SSL peer.
+
+<h3 name='http-ssl-verify-host'><a href='#http-ssl-verify-host'>SSL verify host (--http-ssl-verify-host)</a></h3>
+
+**Expects**: `n/a`
+
+**Default**: `disabled`
+
+**Multiple invocations?**: `no`
+
+
+Verify SSL host.
+
+<h3 name='http-ssl-certificate'><a href='#http-ssl-certificate'>SSL certificate (--http-ssl-certificate)</a></h3>
+
+**Expects**: `filepath`
+
+**Default**: `disabled`
+
+**Multiple invocations?**: `no`
+
+
+SSL certificate to use.
+
+<h3 name='http-ssl-certificate-type'><a href='#http-ssl-certificate-type'>SSL certificate type  (--http-ssl-certificate-type)</a></h3>
+
+**Expects**: `pem,der`
+
+**Default**: `pem`
+
+**Multiple invocations?**: `no`
+
+
+SSL certificate type.
+
+<h3 name='http-ssl-key'><a href='#http-ssl-key'>SSL key (--http-ssl-key)</a></h3>
+
+**Expects**: `filepath`
+
+**Default**: `disabled`
+
+**Multiple invocations?**: `no`
+
+
+SSL private key to use.
+
+<h3 name='http-ssl-key-type'><a href='#http-ssl-key-type'>SSL key type (--http-ssl-key-type)</a></h3>
+
+**Expects**: `pem,der`
+
+**Default**: `pem`
+
+**Multiple invocations?**: `no`
+
+
+SSL private key type.
+
+<h3 name='http-ssl-key-password'><a href='#http-ssl-key-password'>SSL key password (--http-ssl-key-password)</a></h3>
+
+**Expects**: `string`
+
+**Default**: `disabled`
+
+**Multiple invocations?**: `no`
+
+
+Password for the SSL private key.
+
+<h3 name='http-ssl-ca'><a href='#http-ssl-ca'>SSL CA (--http-ssl-ca)</a></h3>
+
+**Expects**: `filepath`
+
+**Default**: `disabled`
+
+**Multiple invocations?**: `no`
+
+
+File holding one or more certificates with which to verify the peer.
+
+<h3 name='http-ssl-ca-directory'><a href='#http-ssl-ca-directory'>SSL CA directory (--http-ssl-ca-directory)</a></h3>
+
+**Expects**: `path`
+
+**Default**: `disabled`
+
+**Multiple invocations?**: `no`
+
+
+Directory holding multiple certificate files with which to verify the peer.
+
+<h3 name='http-ssl-version'><a href='#http-ssl-version'>SSL version (--http-ssl-version)</a></h3>
+
+**Expects**: `TLSv1,TLSv1_0,TLSv1_1,TLSv1_2,SSLv2,SSLv3`
+
+**Default**: `auto`
+
+**Multiple invocations?**: `no`
+
+
+SSL version to use.
 
 <h2 name='input'><a href='#input'>Input</a></h2>
 
