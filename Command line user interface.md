@@ -1,4 +1,4 @@
-## Version 1.0
+## Version 1.1
 
 There are a lot of options, customizations and tweaks you can use but fear not and don't let yourself be overwhelmed.
 This guide will walk you through each and every one of them and teach you how to use them in order to make your scans as efficient as possible.
