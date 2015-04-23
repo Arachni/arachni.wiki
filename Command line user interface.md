@@ -116,8 +116,9 @@ in the [knowledge base](http://support.arachni-scanner.com/kb/).
     * [Cookie-jar (--http-cookie-jar)](#http-cookie-jar)
     * [Cookie string (--http-cookie-string)](#http-cookie-string)
         * [Example](#http-cookie-string_example)
-    * [Authentication username (--http-authentication-username)](#http-authentication-username)
-    * [Authentication password (--http-authentication-password)](#http-authentication-password)
+    * [Authentication](#http-authentication)
+        * [Username (--http-authentication-username)](#http-authentication-username)
+        * [Password (--http-authentication-password)](#http-authentication-password)
     * [Proxy (--http-proxy)](#http-proxy)
     * [Proxy authentication (--http-proxy-authentication)](#http-proxy-authentication)
     * [Proxy type (--http-proxy-type)](#http-proxy-type)
@@ -846,7 +847,22 @@ Cookies, as a string, to be sent to the web application.
 
     --http-cookie-string='userid=19;sessionid=deadbeefbabe'
 
-<h3 name='http-authentication-username'><a href='#http-authentication-username'>Authentication username (--http-authentication-username)</a></h3>
+
+<h3 name='http-authentication'><a href='#http-authentication'>Authentication</a></h3>
+
+The HTTP authentication type is detected automatically, all that is necessary is specifying
+the <a href='#http-authentication-username'>username</a> and <a href='#http-authentication-password'>password</a>.
+
+The only situation where that's not the case is when using Kerberos. In that case a ticket needs
+to be acquired via `kinit` and no username nor password need to be specified in the scan configuration.
+
+If you are using the official packages, this can be accomplished like so:
+
+    ./bin/arachni_shell -c 'kinit user@host.com'
+
+After acquiring the Kerberos ticket you can perform the scan wthout any extra authentication configuration.
+
+<h4 name='http-authentication-username'><a href='#http-authentication-username'>Username (--http-authentication-username)</a></h4>
 
 **Expects**: `string`
 
@@ -857,7 +873,7 @@ Cookies, as a string, to be sent to the web application.
 
 Username to use for HTTP authentication.
 
-<h3 name='http-authentication-password'><a href='#http-authentication-password'>Authentication password (--http-authentication-password)</a></h3>
+<h4 name='http-authentication-password'><a href='#http-authentication-password'>Password (--http-authentication-password)</a></h4>
 
 **Expects**: `string`
 
