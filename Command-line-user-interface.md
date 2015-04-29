@@ -35,7 +35,7 @@ The results of the scan will be saved in the the file `test.com.afr`.
 
 The Arachni Framework Report (`.afr`) file can later be used to create reports in several formats, like so:
 
-    arachni_reporter test.com.afr --report=html:outfile=my_report.html
+    arachni_reporter test.com.afr --reporter=html:outfile=my_report.html.zip
 
 To see all available reporter components run:
 
