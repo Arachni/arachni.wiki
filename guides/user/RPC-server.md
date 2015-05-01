@@ -1,4 +1,4 @@
-# Dispatcher -- v1.0
+# Dispatcher -- v1.1
 
 Dispatchers are remote agents which provide you with scanner _Instances_ -- _Instances_
 are the entities that actually perform the scans.
@@ -128,7 +128,7 @@ Sufficient authN/authZ can be achieved by either:
 The help output of the RPC server if fairly straightforward:
 
 ```
-Arachni - Web Application Security Scanner Framework v1.0
+Arachni - Web Application Security Scanner Framework v1.1
    Author: Tasos "Zapotek" Laskos <tasos.laskos@gmail.com>
 
            (With the support of the community and the Arachni Team.)

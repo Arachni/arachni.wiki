@@ -1,4 +1,4 @@
-## Version 1.0
+## Version 1.1
 
 ### Protocol
 
@@ -32,7 +32,7 @@ First of all, we need to run a Dispatcher:
 
 ```
 $ arachni_rpcd
-Arachni - Web Application Security Scanner Framework v1.0
+Arachni - Web Application Security Scanner Framework v1.1
    Author: Tasos "Zapotek" Laskos <tasos.laskos@arachni-scanner.com>
 
            (With the support of the community and the Arachni Team.)
