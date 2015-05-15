@@ -843,6 +843,9 @@ There's a number of ways to do that, I've found that Firebug's export cookie fea
 
 Cookies, as a string, to be sent to the web application.
 
+**Warning**: Missing cookie information like `domain` and `path` will be filled in based on the target URL.
+If you are not familiar with the implications, it's better to use a <a href="#http-cookie-jar">cookie-jar</a> instead.
+
 <h4 name='http-cookie-string_example'><a href='#http-cookie-string_example'>Example</a></h4>
 
     --http-cookie-string='userid=19;sessionid=deadbeefbabe'
