@@ -1803,7 +1803,7 @@ Browser cluster
 
       --browser-cluster-job-timeout SECONDS
                               Maximum allowed time for each job.
-                                (Default: 120)
+                                (Default: 15)
 
       --browser-cluster-worker-time-to-live LIMIT
                               Re-spawn the browser of each worker every LIMIT jobs.
