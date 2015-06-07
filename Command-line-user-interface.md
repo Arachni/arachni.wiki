@@ -1274,7 +1274,7 @@ Sometimes it is necesary to wait for an element for a page whose URL does not in
 In this case, in order to wait for an element with an ID attribute of `myElement` when the URL has no hash (`#`) part:
 
 ```
---browser-cluster-wait-for-element='^((?!#).)*$:#showText'
+--browser-cluster-wait-for-element='^((?!#).)*$:#myElement'
 ```
 
 <h3 name='browser-cluster-pool-size'><a href='#browser-cluster-pool-size'>Pool size (--browser-cluster-pool-size)</a></h3>
