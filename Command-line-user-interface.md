@@ -1,4 +1,4 @@
-## Version 1.1
+## Version 1.2
 
 There are a lot of options, customizations and tweaks you can use but fear not and don't let yourself be overwhelmed.
 This guide will walk you through each and every one of them and teach you how to use them in order to make your scans as efficient as possible.
@@ -1369,7 +1369,7 @@ If enabled, the scan will be suspended when the `--timeout` is reached, instead 
 
 ```
 $ arachni -h
-Arachni - Web Application Security Scanner Framework v1.1
+Arachni - Web Application Security Scanner Framework v1.2
    Author: Tasos "Zapotek" Laskos <tasos.laskos@arachni-scanner.com>
 
            (With the support of the community and the Arachni Team.)
@@ -1541,7 +1541,7 @@ HTTP
                               Maximum amount of requests to keep in the queue.
                                 Bigger size means better scheduling and better performance,
                                 smaller means less RAM consumption.
-                                (Default: 500)
+                                (Default: 100)
                                
       --http-request-header NAME=VALUE
                               Specify custom headers to be included in the HTTP requests.
@@ -1665,6 +1665,9 @@ Profiles
                                
 
 Browser cluster
+      --browser-cluster-wait-for-element PATTERN:CSS
+                              Wait for element matching CSS to appear when visiting a page whose URL matches the PATTERN.
+                               
       --browser-cluster-pool-size SIZE
                               Amount of browser workers to keep in the pool and put to work.
                                 (Default: 6)
@@ -1704,135 +1707,6 @@ Timeout
       --timeout HOURS:MINUTES:SECONDS
                               Stop the scan after the given duration is exceeded.
                                
-      --timeout-suspend       Suspend after the timeout.
-                                You can use the generated file to resume the scan with the 'arachni_restore' executable.
-        (Default: inf)
-
-      --http-cookie-jar COOKIE_JAR_FILE
-                              Netscape-styled HTTP cookiejar file.
-
-      --http-cookie-string COOKIE
-                              Cookie representation as an 'Cookie' HTTP request header.
-
-      --http-authentication-username USERNAME
-                              Username for HTTP authentication.
-
-      --http-authentication-password PASSWORD
-                              Password for HTTP authentication.
-
-      --http-proxy ADDRESS:PORT
-                              Proxy to use.
-
-      --http-proxy-authentication USERNAME:PASSWORD
-                              Proxy authentication credentials.
-
-      --http-proxy-type http,http_1_0,socks4,socks5,socks4a
-                              Proxy type.
-                                (Default: auto)
-
-
-Checks
-      --checks-list [PATTERN] List available checks based on the provided pattern.
-                                (If no pattern is provided all checks will be listed.)
-
-      --checks CHECK,CHECK2,...
-                              Comma separated list of checks to load.
-                                    Checks are referenced by their filename without the '.rb' extension, use '--checks-list' to list all.
-                                    Use '*' as a check name to load all checks or as a wildcard, like so:
-                                        xss*   to load all XSS checks
-                                        sqli*  to load all SQL injection checks
-                                        etc.
-
-                                    You can exclude checks by prefixing their name with a minus sign:
-                                        --checks=*,-backup_files,-xss
-                                    The above will load all checks except for the 'backup_files' and 'xss' checks.
-
-                                    Or mix and match:
-                                        -xss*   to unload all XSS checks.
-
-
-Plugins
-      --plugins-list [PATTERN]
-                              List available plugins based on the provided pattern.
-                                (If no pattern is provided all plugins will be listed.)
-
-      --plugin 'PLUGIN:OPTION=VALUE,OPTION2=VALUE2'
-                              PLUGIN is the name of the plugin as displayed by '--plugins-list'.
-                                (Plugins are referenced by their filename without the '.rb' extension, use '--plugins-list' to list all.)
-                                (Can be used multiple times.)
-
-
-Platforms
-      --platforms-list        List available platforms.
-
-      --platforms-no-fingerprinting
-                              Disable platform fingerprinting.
-                                (By default, the system will try to identify the deployed server-side platforms automatically
-                                in order to avoid sending irrelevant payloads.)
-
-      --platforms PLATFORM,PLATFORM2,...
-                              Comma separated list of platforms (by shortname) to audit.
-                                (The given platforms will be used *in addition* to fingerprinting. In order to restrict the audit to
-                                these platforms enable the '--platforms-no-fingerprinting' option.)
-
-
-Session
-      --session-check-url URL URL to use to verify that the scanner is still logged in to the web application.
-                                (Requires 'session-check-pattern'.)
-
-      --session-check-pattern PATTERN
-                              Pattern used against the body of the 'session-check-url' to verify that the scanner is still logged in to the web application.
-                                (Requires 'session-check-url'.)
-
-
-Profiles
-      --profile-save-filepath FILEPATH
-                              Save the current configuration profile/options to FILEPATH.
-
-      --profile-load-filepath FILEPATH
-                              Load a configuration profile from FILEPATH.
-
-
-Browser cluster
-      --browser-cluster-pool-size SIZE
-                              Amount of browser workers to keep in the pool and put to work.
-                                (Default: 6)
-
-      --browser-cluster-job-timeout SECONDS
-                              Maximum allowed time for each job.
-                                (Default: 120)
-
-      --browser-cluster-worker-time-to-live LIMIT
-                              Re-spawn the browser of each worker every LIMIT jobs.
-                                (Default: 100)
-
-      --browser-cluster-ignore-images
-                              Do not load images.
-
-      --browser-cluster-screen-width
-                              Browser screen width.
-                                (Default: 1600)
-
-      --browser-cluster-screen-height
-                              Browser screen height.
-                                (Default: 1200)
-
-
-Report
-      --report-save-path PATH Directory or file path where to store the scan report.
-                                You can use the generated file to create reports in several formats with the 'arachni_reporter' executable.
-
-
-Snapshot
-      --snapshot-save-path PATH
-                              Directory or file path where to store the snapshot of a suspended scan.
-                                You can use the generated file to resume the scan with the 'arachni_restore' executable.
-
-
-Timeout
-      --timeout HOURS:MINUTES:SECONDS
-                              Stop the scan after the given duration is exceeded.
-
       --timeout-suspend       Suspend after the timeout.
                                 You can use the generated file to resume the scan with the 'arachni_restore' executable.
 ```
