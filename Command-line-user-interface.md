@@ -781,7 +781,7 @@ Limits the amount of redirects the client should follow for each request.
 
 **Expects**: `integer`
 
-**Default**: `500`
+**Default**: `100`
 
 **Multiple invocations?**: `no`
 
