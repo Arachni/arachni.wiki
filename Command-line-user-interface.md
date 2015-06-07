@@ -158,6 +158,7 @@ in the [knowledge base](http://support.arachni-scanner.com/kb/).
     * [Load (--profile-load-filepath)](#profile-load-filepath)
 * [Browser cluster](#browser-cluster)
     * [Wait for element (--browser-cluster-wait-for-element)](#browser-cluster-wait-for-element)
+        * [Example](#browser-cluster-wait-for-element_example)
     * [Pool size (--browser-cluster-pool-size)](#browser-cluster-pool-size)
     * [Job timeout (--browser-cluster-job-timeout)](#browser-cluster-job-timeout)
     * [Worker time to live (--browser-cluster-worker-time-to-live)](#browser-cluster-worker-time-to-live)
