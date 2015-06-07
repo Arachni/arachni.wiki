@@ -1292,7 +1292,7 @@ Amount of browser workers (process) to maintain in the pool.
 
 **Expects**: `integer`
 
-**Default**: `120`
+**Default**: `25`
 
 **Multiple invocations?**: `no`
 
@@ -1704,7 +1704,7 @@ Browser cluster
                                
       --browser-cluster-job-timeout SECONDS
                               Maximum allowed time for each job.
-                                (Default: 15)
+                                (Default: 25)
                                
       --browser-cluster-worker-time-to-live LIMIT
                               Re-spawn the browser of each worker every LIMIT jobs.
