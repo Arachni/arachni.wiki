@@ -157,6 +157,7 @@ in the [knowledge base](http://support.arachni-scanner.com/kb/).
     * [Save (--profile-save-filepath)](#profile-save-filepath)
     * [Load (--profile-load-filepath)](#profile-load-filepath)
 * [Browser cluster](#browser-cluster)
+    * [Wait for element (--browser-cluster-wait-for-element)](#browser-cluster-wait-for-element)
     * [Pool size (--browser-cluster-pool-size)](#browser-cluster-pool-size)
     * [Job timeout (--browser-cluster-job-timeout)](#browser-cluster-job-timeout)
     * [Worker time to live (--browser-cluster-worker-time-to-live)](#browser-cluster-worker-time-to-live)
@@ -1247,6 +1248,34 @@ This option allows you to load and run a saved profile.
 **Note**: This option does not impede your ability to specify more options or resave the profile.
 
 <h2 name='browser-cluster'><a href='#browser-cluster'>Browser cluster</a></h2>
+
+<h3 name='browser-cluster-wait-for-element'><a href='#browser-cluster-wait-for-element'>Wait for element (--browser-cluster-wait-for-element)</a></h3>
+
+**Expects**: `PATTERN:CSS`
+
+**Default**: `disabled`
+
+**Multiple invocations?**: `yes`
+
+Wait for element matching the `CSS` selector to appear when visiting a page whose URL matches the `PATTERN`.
+
+**Note**: There is no special timeout setting for this operation, the global <a href='#browser-cluster-job-timeout'>browser cluster job timeout</a> option will be enforced.
+
+<h4 name='browser-cluster-wait-for-element_example'><a href='#browser-cluster-wait-for-element_example'>Example</a></h4>
+
+To wait for an element with an ID attribute of `myElement` to appear when visiting a page whose URL includes the string `withElement` (like: `http://test.com/blah#withElement`):
+
+```
+--browser-cluster-wait-for-element='withElement:#myElement'
+```
+
+Sometimes it is necesary to wait for an element for a page whose URL does not include a string. This is common for client-side MVC frameworks when the seed URL includes no route in the fragment section.
+
+In this case, in order to wait for an element with an ID attribute of `myElement` when the URL has no hash (`#`) part:
+
+```
+--browser-cluster-wait-for-element='^((?!#).)*$:#showText'
+```
 
 <h3 name='browser-cluster-pool-size'><a href='#browser-cluster-pool-size'>Pool size (--browser-cluster-pool-size)</a></h3>
 
