@@ -32,7 +32,7 @@ all its dependencies.
 
 Arachni will run in any *nix environment that satisfies the following dependencies:
 
-* Ruby 1.9.3 or higher (preferrably 2.1.2).
+* Ruby 2.0.0 or higher (preferably 2.2).
 * libcurl with OpenSSL support.
 * C/C++ compilers and GNU make in order to build the necessary extensions.
 * Optionally [PhantomJS 1.9.2](https://code.google.com/p/phantomjs/downloads/list) to enable support for browser analysis of pages.
