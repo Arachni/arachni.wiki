@@ -1,4 +1,4 @@
-## Version 1.2
+## Version 1.3
 
 There are a lot of options, customizations and tweaks you can use but fear not and don't let yourself be overwhelmed.
 This guide will walk you through each and every one of them and teach you how to use them in order to make your scans as efficient as possible.
@@ -99,6 +99,10 @@ in the [knowledge base](http://support.arachni-scanner.com/kb/).
     * [Headers (--audit-headers)](#audit-headers)
     * [Link template (--audit-link-template)](#audit-link-template)
       * [Example](#audit-link-template_example)
+    * [JSONs (--audit-jsons)](#audit-jsons)
+    * [XMLs (--audit-xmls)](#audit-xmls)
+    * [UI Forms (--audit-ui-forms)](#audit-ui-forms)
+    * [UI Forms (--audit-ui-inputs)](#audit-ui-inputs)
     * [Parameter names (--audit-parameter-names)](#audit-parameter-names)
     * [With extra parameter (--audit-with-extra-parameter)](#audit-with-extra-parameter)
     * [With both methods (--audit-with-both-methods)](#audit-with-both-methods)
@@ -665,11 +669,51 @@ Audit HTTP request headers.
 This option allows you to extract and audit inputs from generic paths based on a specified template
 in the form of a Ruby regular expression using names groups.
 
-<h3 name='audit-link-template_example'><a href='#audit-link-template_example'>Example</a></h3>
+<h4 name='audit-link-template_example'><a href='#audit-link-template_example'>Example</a></h4>
 
 To extract the `input1` and `input2` inputs from: `http://test.com/input1/value1/input2/value2`
   
 Use: `/input1\/(?<input1>\w+)\/input2\/(?<input2>\w+)/`
+
+<h3 name='audit-jsons'><a href='#audit-jsons'>JSONs (--audit-jsons)</a></h3>
+
+**Expects**: `<n/a>`
+
+**Default**: `enabled`
+
+**Multiple invocations?**: `no`
+
+Enable auditing of JSON inputs extracted from browser or proxy requests.
+
+<h3 name='audit-xmls'><a href='#audit-xmls'>XMLs (--audit-xmls)</a></h3>
+
+**Expects**: `<n/a>`
+
+**Default**: `enabled`
+
+**Multiple invocations?**: `no`
+
+Enable auditing of XML inputs extracted from browser or proxy requests.
+
+<h3 name='audit-ui-inputs'><a href='#audit-ui-inputs'>UI Inputs (--audit-ui-inputs)</a></h3>
+
+**Expects**: `<n/a>`
+
+**Default**: `enabled`
+
+**Multiple invocations?**: `no`
+
+Enable auditing of oprhan user interface inputs (like `<input>` elements not belonging to any form) which submit their data via DOM event callbacks.
+
+<h3 name='audit-ui-forms'><a href='#audit-ui-forms'>UI Forms (--audit-ui-forms)</a></h3>
+
+**Expects**: `<n/a>`
+
+**Default**: `enabled`
+
+**Multiple invocations?**: `no`
+
+Enable auditing of input and button groups which don't belong to any form, but are instead associated via JavaScript code and submitted via DOM event callbacks.
 
 <h3 name='audit-parameter-names'><a href='#audit-parameter-names'>Parameter names (--audit-parameter-names)</a></h3>
 
