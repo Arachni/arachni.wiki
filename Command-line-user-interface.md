@@ -161,6 +161,7 @@ in the [knowledge base](http://support.arachni-scanner.com/kb/).
     * [Save (--profile-save-filepath)](#profile-save-filepath)
     * [Load (--profile-load-filepath)](#profile-load-filepath)
 * [Browser cluster](#browser-cluster)
+    * [Local storage (--browser-cluster-local-storage)](#browser-cluster-local-storage)
     * [Wait for element (--browser-cluster-wait-for-element)](#browser-cluster-wait-for-element)
         * [Example](#browser-cluster-wait-for-element_example)
     * [Pool size (--browser-cluster-pool-size)](#browser-cluster-pool-size)
@@ -1293,6 +1294,16 @@ This option allows you to load and run a saved profile.
 **Note**: This option does not impede your ability to specify more options or resave the profile.
 
 <h2 name='browser-cluster'><a href='#browser-cluster'>Browser cluster</a></h2>
+
+<h3 name='browser-cluster-local-storage'><a href='#browser-cluster-local-storage'>Local storage (--browser-cluster-local-storage)</a></h3>
+
+**Expects**: `filepath`
+
+**Default**: `disabled`
+
+**Multiple invocations?**: `no`
+
+Populates the browsers' local storage from the JSON data found in the specified file.
 
 <h3 name='browser-cluster-wait-for-element'><a href='#browser-cluster-wait-for-element'>Wait for element (--browser-cluster-wait-for-element)</a></h3>
 
