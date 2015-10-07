@@ -102,7 +102,7 @@ in the [knowledge base](http://support.arachni-scanner.com/kb/).
     * [JSONs (--audit-jsons)](#audit-jsons)
     * [XMLs (--audit-xmls)](#audit-xmls)
     * [UI Forms (--audit-ui-forms)](#audit-ui-forms)
-    * [UI Forms (--audit-ui-inputs)](#audit-ui-inputs)
+    * [UI Inputs (--audit-ui-inputs)](#audit-ui-inputs)
     * [Parameter names (--audit-parameter-names)](#audit-parameter-names)
     * [With extra parameter (--audit-with-extra-parameter)](#audit-with-extra-parameter)
     * [With both methods (--audit-with-both-methods)](#audit-with-both-methods)
