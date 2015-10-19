@@ -1,4 +1,4 @@
-## Version 1.3
+## Version 1.3.2
 
 There are a lot of options, customizations and tweaks you can use but fear not and don't let yourself be overwhelmed.
 This guide will walk you through each and every one of them and teach you how to use them in order to make your scans as efficient as possible.
@@ -1454,7 +1454,7 @@ If enabled, the scan will be suspended when the `--timeout` is reached, instead 
 
 ```
 $ arachni -h
-Arachni - Web Application Security Scanner Framework v1.2
+Arachni - Web Application Security Scanner Framework v1.3.2
    Author: Tasos "Zapotek" Laskos <tasos.laskos@arachni-scanner.com>
 
            (With the support of the community and the Arachni Team.)
@@ -1534,8 +1534,8 @@ Scope
                                
       --scope-url-rewrite PATTERN:SUBSTITUTION
                               Rewrite URLs based on the given PATTERN and SUBSTITUTION.
-                                To convert:  http://test.com/articles/some-stuff/23 to http://test.com/articles.php?id=23
-                                Use:         /articles\/[\w-]+\/(\d+)/:articles.php?id=\1
+                                To convert:  http://example.com/articles/some-stuff/23 to http://example.com/articles.php?id=23
+                                Use:         articles/[\w-]+/(\d+):articles.php?id=\1
                                
       --scope-dom-depth-limit LIMIT
                               How deep to go into the DOM tree of each page, for pages with JavaScript code.
@@ -1562,14 +1562,19 @@ Audit
       --audit-link-template TEMPLATE
                               Regular expression with named captures to use to extract input information from generic paths.
                                 To extract the 'input1' and 'input2' inputs from:
-                                  http://test.com/input1/value1/input2/value2
+                                  http://example.com/input1/value1/input2/value2
                                 Use:
-                                  /input1\/(?<input1>\w+)\/input2\/(?<input2>\w+)/
+                                  input1/(?<input1>\w+)/input2/(?<input2>\w+)
                                 (Can be used multiple times.)
                                
       --audit-jsons           Audit JSON request inputs.
                                
       --audit-xmls            Audit XML request inputs.
+                               
+      --audit-ui-inputs       Audit orphan Input elements with events.
+                               
+      --audit-ui-forms        Audit UI Forms.
+                                Input and button groups that do not belong to a parent <form> element.
                                
       --audit-parameter-names Inject payloads into parameter names.
                                
@@ -1606,7 +1611,7 @@ Input
 HTTP
       --http-user-agent USER_AGENT
                               Value for the 'User-Agent' HTTP request header.
-                                (Default: Arachni/v2.0dev)
+                                (Default: Arachni/v1.3.2)
                                
       --http-request-concurrency MAX_CONCURRENCY
                               Maximum HTTP request concurrency.
@@ -1750,6 +1755,9 @@ Profiles
                                
 
 Browser cluster
+      --browser-cluster-local-storage FILE
+                              Sets the browsers' local storage using the JSON data in FILE.
+                               
       --browser-cluster-wait-for-element PATTERN:CSS
                               Wait for element matching CSS to appear when visiting a page whose URL matches the PATTERN.
                                
