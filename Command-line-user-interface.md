@@ -21,21 +21,21 @@ To see a control screen via which you can inspect an issue summary and perform a
 
 You can simply run Arachni like so:
 
-    arachni http://test.com
+    arachni http://example.com
 
 which will load all checks, the plugins under `/plugins/defaults` and audit
 all forms, links and cookies.
 
-In the following example, all checks will be run against _http://test.com_,
+In the following example, all checks will be run against http://example.com,
 auditing links/forms/cookies and following subdomains while also printing verbose messages.
 
-The results of the scan will be saved in the the file `test.com.afr`.
+The results of the scan will be saved in the the file `example.com.afr`.
 
-    arachni --output-verbose --scope-include-subdomains http://test.com --report-save-path=test.com.afr
+    arachni --output-verbose --scope-include-subdomains http://example.com --report-save-path=example.com.afr
 
 The Arachni Framework Report (`.afr`) file can later be used to create reports in several formats, like so:
 
-    arachni_reporter test.com.afr --reporter=html:outfile=my_report.html.zip
+    arachni_reporter example.com.afr --reporter=html:outfile=my_report.html.zip
 
 To see all available reporter components run:
 
@@ -488,24 +488,24 @@ This can prevent infinite loops caused by pages like photo galleries or catalogu
 With `--scope-auto-redundant=2` and given the following list of URLs:
 
 ```
-http://test.com/?stuff=1
-http://test.com/?stuff=2
-http://test.com/?stuff=other-stuff
-http://test.com/?stuff=blah
-http://test.com/?stuff=blah&stuff2=1
-http://test.com/?stuff=blah&stuff2=2
-http://test.com/?stuff=blah2&stuff2=bloo
-http://test.com/path.php?stuff=blah&stuff2=1
+http://example.com/?stuff=1
+http://example.com/?stuff=2
+http://example.com/?stuff=other-stuff
+http://example.com/?stuff=blah
+http://example.com/?stuff=blah&stuff2=1
+http://example.com/?stuff=blah&stuff2=2
+http://example.com/?stuff=blah2&stuff2=bloo
+http://example.com/path.php?stuff=blah&stuff2=1
 ```
 
 Only the following will be included:
 
 ```
-http://test.com/?stuff=1
-http://test.com/?stuff=2
-http://test.com/?stuff=blah&stuff2=1
-http://test.com/?stuff=blah&stuff2=2
-http://test.com/path.php?stuff=blah&stuff2=1
+http://example.com/?stuff=1
+http://example.com/?stuff=2
+http://example.com/?stuff=blah&stuff2=1
+http://example.com/?stuff=blah&stuff2=2
+http://example.com/path.php?stuff=blah&stuff2=1
 ```
 
 <h3 name='scope-directory-depth-limit'><a href='#scope-directory-depth-limit'>Directory depth limit (--scope-directory-depth-limit)</a></h3>
@@ -568,7 +568,7 @@ Uses the paths contained within the given file instead of performing a crawl.
 This option expects a pattern and a substitution, like so:
 `--scope-url-rewrite='articles/[\w-]+/(\d+):articles.php?id=\1'`
 
-The above will rewrite the URL `http://test.com/articles/some-stuff/23` as `http://test.com/articles.php?id=23`.
+The above will rewrite the URL `http://example.com/articles/some-stuff/23` as `http://example.com/articles.php?id=23`.
 
 <h3 name='scope-dom-depth-limit'><a href='#scope-dom-depth-limit'>DOM depth limit (--scope-dom-depth-limit)</a></h3>
 
