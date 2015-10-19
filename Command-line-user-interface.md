@@ -27,7 +27,7 @@ which will load all checks, the plugins under `/plugins/defaults` and audit
 all forms, links and cookies.
 
 In the following example, all checks will be run against _http://test.com_,
-auditing links/forms/cookies and following subdomains while also printing verbose mesages.
+auditing links/forms/cookies and following subdomains while also printing verbose messages.
 
 The results of the scan will be saved in the the file `test.com.afr`.
 
@@ -198,7 +198,7 @@ Outputs the Arachni banner and version information.
 
 **Multiple invocations?**: `no`
 
-The string passed to this option will be used as the value for the `From` HTTP reuest header field.
+The string passed to this option will be used as the value for the `From` HTTP request header field.
 The option value should be the e-mail address of the person who authorized the scan.
 
 <h2 name='output'><a href='#output'>Output</a></h2>
@@ -234,7 +234,7 @@ Arachni's output messages are classified into several categories, each of them p
 
 * `[*]` are status messages.
 * `[~]` are informational messages.
-* `[+]` are sucess messages.
+* `[+]` are success messages.
 * `[v]` are verbose messages.
 * `[!]` are debug messages.
 * `[-]` are error messages.
@@ -566,7 +566,7 @@ Uses the paths contained within the given file instead of performing a crawl.
 
 
 This option expects a pattern and a substitution, like so:
-`--scope-url-rewrite='/articles\/[\w-]+\/(\d+)/:articles.php?id=\1'`
+`--scope-url-rewrite='articles/[\w-]+/(\d+):articles.php?id=\1'`
 
 The above will rewrite the URL `http://test.com/articles/some-stuff/23` as `http://test.com/articles.php?id=23`.
 
@@ -672,9 +672,9 @@ in the form of a Ruby regular expression using names groups.
 
 <h4 name='audit-link-template_example'><a href='#audit-link-template_example'>Example</a></h4>
 
-To extract the `input1` and `input2` inputs from: `http://test.com/input1/value1/input2/value2`
+To extract the `input1` and `input2` inputs from: `http://example.com/input1/value1/input2/value2`
   
-Use: `/input1\/(?<input1>\w+)\/input2\/(?<input2>\w+)/`
+Use: `input1/(?<input1>\w+)/input2/(?<input2>\w+)`
 
 <h3 name='audit-jsons'><a href='#audit-jsons'>JSONs (--audit-jsons)</a></h3>
 
@@ -704,7 +704,7 @@ Enable auditing of XML inputs extracted from browser or proxy requests.
 
 **Multiple invocations?**: `no`
 
-Enable auditing of oprhan user interface inputs (like `<input>` elements not belonging to any form) which submit their data via DOM event callbacks.
+Enable auditing of orphan user interface inputs (like `<input>` elements not belonging to any form) which submit their data via DOM event callbacks.
 
 <h3 name='audit-ui-forms'><a href='#audit-ui-forms'>UI Forms (--audit-ui-forms)</a></h3>
 
@@ -1319,7 +1319,7 @@ Wait for element matching the `CSS` selector to appear when visiting a page whos
 
 <h4 name='browser-cluster-wait-for-element_example'><a href='#browser-cluster-wait-for-element_example'>Example</a></h4>
 
-To wait for an element with an ID attribute of `myElement` to appear when visiting a page whose URL includes the string `withElement` (like: `http://test.com/blah#withElement`):
+To wait for an element with an ID attribute of `myElement` to appear when visiting a page whose URL includes the string `withElement` (like: `http://example.com/blah#withElement`):
 
 ```
 --browser-cluster-wait-for-element='withElement:#myElement'
