@@ -240,14 +240,11 @@ Default options are:
 }
 ```
 
-Only the `url` option is mandatory.
-
-These options are passed to `Arachni::Options#update`, its documentation can be
-found at: http://www.rubydoc.info/github/Arachni/arachni/Arachni/Options#update-instance_method
-
-Options expecting a type of `Regexp` (unavailable in JSON) can be provided with
-type `String`; the string should not be enclosed in `/`; for example, use `test.*`
-instead of `/test.*/`.
+* Only the `url` option is mandatory.
+* These options are passed to [Arachni::Options#update](http://www.rubydoc.info/github/Arachni/arachni/Arachni/Options#update-instance_method).
+* Options expecting a type of `Regexp` (unavailable in JSON) can be specified as
+type `String`.
+  * The string should not be enclosed in `/`; for example, use `test.*` instead of `/test.*/`.
 
 #### Response
 
