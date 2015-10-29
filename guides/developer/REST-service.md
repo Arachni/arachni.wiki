@@ -13,7 +13,7 @@
 
 ## <a id="server" href="#server">Server</a>
 
-For server configuration please consult the [relevant page](REST-Server).
+For server configuration please consult the [[relevant page | REST-Server]].
 
 ## <a id="api" href="#api">API</a>
 
