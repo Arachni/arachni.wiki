@@ -1,6 +1,6 @@
 # REST service
 
-* [Starting the server](#starting-the-server)
+* [Server](#server)
 * [API](#api)
   * [List scans](#list-scans)
   * [Perform a new scan](#perform-a-new-scan)
@@ -9,9 +9,11 @@
   * [Resume a scan](#resume-a-scan)
   * [Retrieve a scan report](#retrieve-a-scan-report)
   * [Abort or shutdown a scan](#abort-or-shutdown-a-scan)
-* [Example client](#example-client)
+* [Example](#example-client)
 
-## <a id="starting-the-server" href="#starting-the-server">Starting the server</a>
+## <a id="server" href="#server">Server</a>
+
+For server configuration please consult the [relevant page](REST-Server).
 
 ## <a id="api" href="#api">API</a>
 
