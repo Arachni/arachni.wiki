@@ -116,6 +116,13 @@ loop do
         puts progress['errors'].join( "\n" )
     end
 
+    # Same thing as before, only new sitemap entries will be returned for each call.
+    if progress['sitemap'].any?
+        puts
+        puts 'Scanned pages:'
+        puts progress['sitemap'].join( "\n" )
+    end
+
     # When `busy` is set to `false`, it means that the scan has completed.
     break if !progress['busy']
     sleep 1
