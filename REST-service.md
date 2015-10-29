@@ -395,11 +395,6 @@ wait for a resume signal in order to continue the scan.
 - [XML](http://www.arachni-scanner.com/reports/report.xml) (`xml`).
 - [YAML](http://www.arachni-scanner.com/reports/report.yml) (`yaml`)
 
-**NOTICE**: The report samples above show issues in a format that includes variations
-while the returned report will return issues with full data and without variations.
-The returned format is the one you should target, as it will become the default
-after the next release.
-
 ### Abort or shutdown a scan
 
 #### Request
