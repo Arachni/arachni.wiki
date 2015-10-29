@@ -91,9 +91,6 @@ loop do
 
     # Because we're maintaining a session with the REST server, only issues
     # which have not been previously seen will be returned by each call.
-    #
-    # However, this is an issue summary, it will return issues with all data
-    # filled in from the first variation, but not include any variations.
     if progress['issues'].any?
         puts
 
