@@ -53,6 +53,14 @@ Output
                                 (Only applicable when '--reroute-to-logfile' is enabled.)
                                
 
+Authentication
+      --authentication-username USERNAME
+                              Username to use for HTTP authentication.
+                               
+      --authentication-password PASSWORD
+                              Password to use for HTTP authentication.
+                               
+
 SSL
       --ssl-ca FILE           Location of the CA certificate (.pem).
                                
