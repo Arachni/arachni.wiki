@@ -63,6 +63,7 @@ Authentication
 
 SSL
       --ssl-ca FILE           Location of the CA certificate (.pem).
+                                If provided, peer verification will be enabled, otherwise no verification will take place.
                                
       --ssl-private-key FILE  Location of the SSL private key (.pem).
                                
