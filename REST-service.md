@@ -307,79 +307,74 @@ A `500` error will be returned on invalid options:
 #### Response
 
 ```json
+
+
 {
-        # Status can be:
-        #
-        #   * ready -- Initialised and waiting for instructions.
-        #   * preparing -- Getting ready to start (i.e. initializing plugins etc.).
-        #   * scanning -- The instance is currently scanning the webapp.
-        #   * pausing -- The instance is being paused.
-        #   * paused -- The instance has been paused.
-        #   * cleanup -- The scan has completed and the instance is cleaning up
-        #       after itself (i.e. waiting for plugins to finish etc.).
-        #   * aborted -- The scan has been aborted, you can grab the report and shutdown.
-        #   * done -- The scan has completed, you can grab the report and shutdown.
-        "status" => "scanning",
-
-          # When "busy" is false it means that the scan has finished.
-          "busy" => true,
-
-          # Random seed used for the scan, can be used to remove audit URLs
-          # from sitemap.
-          "seed" => "4f20a9d809475356732dd2e50c1987f7",
-
-    # Runtime statistics can be used to gauge the performance of the scan as
-    # well as the health of the remote server.
-    "statistics" => {
-                   "http" => {
-                          "request_count" => 0,
-                         "response_count" => 0,
-                         "time_out_count" => 0,
-             "total_responses_per_second" => 0,
-                "burst_response_time_sum" => 0,
-                   "burst_response_count" => 0,
-             "burst_responses_per_second" => 0,
-            "burst_average_response_time" => 0,
-            "total_average_response_time" => 0,
-
-                        # Max concurrency can differ from the configured value
-                        # found in "original_max_concurrency" due to throttling.
-                        #
-                        # If Arachni detects server stress it will reduce the
-                        # concurrency in order to maintain stability.
-                        "max_concurrency" => 20,
-               "original_max_concurrency" => 20
-        },
-        "browser_cluster" => {
-                "seconds_per_job" => NaN,
-                 "total_job_time" => 0,
-               "queued_job_count" => 0,
-            "completed_job_count" => 0
-        },
-                "runtime" => 0.007555143,
-            "found_pages" => 0,
-          "audited_pages" => 0,
-           "current_page" => "http://test.com/profile"
+  "status": "scanning",
+  "busy": true,
+  "seed": "c0c039750bef4f5688da4fba929b06ac",
+  "statistics": {
+    "http": {
+      "request_count": 1312,
+      "response_count": 1208,
+      "time_out_count": 0,
+      "total_responses_per_second": 145.55173283136,
+      "burst_response_time_sum": 0,
+      "burst_response_count": 0,
+      "burst_responses_per_second": 0,
+      "burst_average_response_time": 0,
+      "total_average_response_time": 0.12118887582781,
+      "max_concurrency": 20,
+      "original_max_concurrency": 20
     },
-
-        # Recoverable runtime errors.
-        "errors" => [],
-
-      # Status messages.
-      "messages" => [
-        [0] "Initialising the browser cluster."
-    ],
-
-        # Identified issues.
-        "issues" => []
+    "browser_cluster": {
+      "seconds_per_job": 1.6666666666667,
+      "total_job_time": 25,
+      "queued_job_count": 31,
+      "completed_job_count": 15
+    },
+    "runtime": 9.251885252,
+    "found_pages": 10,
+    "audited_pages": 2,
+    "current_page": "http:\/\/testhtml5.vulnweb.com\/ajax\/popular?offset=0"
+  },
+  "errors": [
+    
+  ],
+  "messages": [
+    
+  ],
+  "issues": [
+    
+  ],
+  "sitemap": {
+    
+  }
 }
 ```
 
-So long as the client maintains a session with the service, only new `issues` and
-new `errors` will be returned.
+* `status` can be:
+   * `ready` -- Initialised and waiting for instructions.
+   * `preparing` -- Getting ready to start (i.e. initializing plugins etc.).
+   * `scanning` -- The instance is currently scanning the webapp.
+   * `pausing` -- The instance is being paused.
+   * `paused` -- The instance has been paused.
+   * `cleanup` -- The scan has completed and the instance is cleaning up
+       after itself (i.e. waiting for plugins to finish etc.).
+   * `aborted` -- The scan has been aborted, you can grab the report and shutdown.
+   * `done` -- The scan has completed, you can grab the report and shutdown.
+* `busy`
+  * `true` -- The scan is still in progress.
+  * `false` -- The scan has finished, it is safe to grab the report and shutdown.
+* `errors` -- Recoverable runtime errors.
+* `issues` -- Identified issues.
+* `sitemap` -- Scanned pages by URL and their HTTP status code.
+  * `url`: `code`
+* `messages` -- Status messages.
 
-If no session is being maintained, each call will always return all `issues` and
-all `errors`.
+So long as the client maintains a session with the service, only new `issues`, `sitemsp`
+entries and `errors` will be returned.
+If no session is being maintained, each call will always return all data.
 
 ### Pause a scan
 
