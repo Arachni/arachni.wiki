@@ -1,7 +1,7 @@
 
 ## REST
 
-### [[Server | REST server]
+### [[Server | REST server]]
 
 A REST server allows for remote management of scans over a simple web service.
 
