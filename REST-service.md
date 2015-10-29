@@ -379,8 +379,8 @@ all `errors`.
 
 ### Pause a scan
 
-This is a soft pause, it will not kill the scanner process but marely make it
-wait for a resume signal in order to contunue the scan.
+This is a soft pause, it will not kill the scanner process but merely make it
+wait for a resume signal in order to continue the scan.
 
 #### Request
 
