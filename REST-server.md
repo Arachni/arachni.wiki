@@ -7,6 +7,12 @@ The REST server allows for remote management of scans over a simple web service.
 
 ## <a name="setup" href="#setup">Setup</a>
 
+Starting the server is as simple as running:
+
+    arachni_rest_server
+
+This will bind on `http://localhost:7331` by default.
+
 ### <a name="help" href="#help">Help output</a>
 
 ```
