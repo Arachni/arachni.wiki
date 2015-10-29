@@ -124,8 +124,7 @@ Sufficient authN/authZ can be achieved by either:
 
 ### <a name="help" href="#help">Help output</a>
 
-
-The help output of the RPC server if fairly straightforward:
+The help output of the RPC server is fairly straightforward:
 
 ```
 Arachni - Web Application Security Scanner Framework v1.1
