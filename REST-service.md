@@ -11,9 +11,9 @@
   * [Abort or shutdown a scan](#abort-or-shutdown-a-scan)
 * [Example client](#example-client)
 
-## <a id="starting-the-server" href="starting-the-server">Starting the server</a>
+## <a id="starting-the-server" href="#starting-the-server">Starting the server</a>
 
-## <a id="api" href="api">API</a>
+## <a id="api" href="#api">API</a>
 
 ### <a id="list-scans" href="#list-scans">List scans</a>
 
