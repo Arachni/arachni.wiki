@@ -307,8 +307,6 @@ A `500` error will be returned on invalid options:
 #### Response
 
 ```json
-
-
 {
   "status": "scanning",
   "busy": true,
@@ -338,18 +336,10 @@ A `500` error will be returned on invalid options:
     "audited_pages": 2,
     "current_page": "http:\/\/testhtml5.vulnweb.com\/ajax\/popular?offset=0"
   },
-  "errors": [
-    
-  ],
-  "messages": [
-    
-  ],
-  "issues": [
-    
-  ],
-  "sitemap": {
-    
-  }
+  "errors": [],
+  "messages": [],
+  "issues": [],
+  "sitemap": {}
 }
 ```
 
