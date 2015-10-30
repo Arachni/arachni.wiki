@@ -414,7 +414,7 @@ end
 puts
 
 # Get the full scan report.
-ap get( "/scans/#{id}/report.json" )
+ap get( "/scans/#{id}/report" )
 
 # Get a list of all living scan processes, of course, it will include ours.
 puts 'Scan list:'
