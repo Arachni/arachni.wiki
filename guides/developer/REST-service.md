@@ -312,7 +312,7 @@ def request( path, options = {} )
             cookiejar:  COOKIE_JAR,
 
             # Enable compression.
-            accept_encoding: 'gzip deflate',
+            accept_encoding: 'gzip, deflate',
         )
     ).run
 
