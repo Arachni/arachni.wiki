@@ -307,8 +307,12 @@ def request( path, options = {} )
     response = Typhoeus::Request.new(
         "#{URL}/#{path}",
         options.merge(
+            # Maintain a session.
             cookiefile: COOKIE_JAR,
-            cookiejar:  COOKIE_JAR
+            cookiejar:  COOKIE_JAR,
+
+            # Enable compression.
+            accept_encoding: 'gzip deflate',
         )
     ).run
 
@@ -369,7 +373,7 @@ loop do
     # which have not been previously seen will be returned by each call.
     if progress['issues'].any?
         puts
-
+        puts 'Issues:'
         progress['issues'].each do |issue|
             summary = "#{issue['name']} in '#{issue['vector']['type']}'"
 
