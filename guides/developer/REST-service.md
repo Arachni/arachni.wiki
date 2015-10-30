@@ -314,7 +314,6 @@ def request( path, options = {} )
 
     fail response.return_message if response.code == 0
 
-    puts response.body
     JSON.load( response.body )
 end
 
