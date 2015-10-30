@@ -228,7 +228,7 @@ A `500` error will be returned on invalid options:
   * `url`: `code`
 * `messages` -- Status messages.
 
-So long as the client maintains a session with the service, only new `issues`, `sitemsp`
+So long as the client maintains a session with the service, only new `issues`, `sitemap`
 entries and `errors` will be returned.
 If no session is being maintained, each call will always return all data.
 
@@ -283,7 +283,7 @@ require 'typhoeus'
 require 'json'
 
 # Base URL of the REST service.
-URL        = 'http://localhost:9999'
+URL        = 'http://localhost:7331'
 
 # Cookie-Jar for the session.
 #
@@ -311,6 +311,7 @@ def request( path, options = {} )
 
     fail response.return_message if response.code == 0
 
+    puts response.body
     JSON.load( response.body )
 end
 
@@ -335,15 +336,15 @@ end
 #
 # The `id` included in the response data will allow us to manage it.
 id = post( '/scans',
-       url:    'http://testhtml5.vulnweb.com',
+    url:    'http://testhtml5.vulnweb.com',
 
-       # Only scan a few pages.
-       scope: {
-           page_limit: 10
-       },
+    # Only scan a few pages.
+    scope: {
+        page_limit: 10
+    },
 
-       # Load all checks.
-       checks: ['*']
+    # Load all checks.
+    checks: ['*']
 )['id']
 
 # Poll until the scan is finished.
@@ -382,18 +383,21 @@ loop do
         end
     end
 
-    # Same thing as with the issues, only new errors will be returned for each call.
-    if progress['errors'].any?
-        puts
-        puts 'Errors:'
-        puts progress['errors'].join( "\n" )
-    end
-
     # Same thing as before, only new sitemap entries will be returned for each call.
     if progress['sitemap'].any?
         puts
         puts 'Scanned pages:'
-        puts progress['sitemap'].join( "\n" )
+        progress['sitemap'].each do |url, code|
+            puts "[#{code}] #{url}"
+        end
+    end
+
+
+    # Same thing as before, only new errors will be returned for each call.
+    if progress['errors'].any?
+        puts
+        puts 'Errors:'
+        puts progress['errors'].join( "\n" )
     end
 
     # When `busy` is set to `false`, it means that the scan has completed.
