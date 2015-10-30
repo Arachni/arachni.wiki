@@ -251,9 +251,12 @@ wait for a resume signal in order to continue the scan.
 
 #### Request
 
+    GET /scans/:id/report
     GET /scans/:id/report.json
     GET /scans/:id/report.xml
     GET /scans/:id/report.yaml
+
+When the extension is missing, it will default to `json`.
 
 #### Response
 
