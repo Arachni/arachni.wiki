@@ -255,6 +255,7 @@ wait for a resume signal in order to continue the scan.
     GET /scans/:id/report.json
     GET /scans/:id/report.xml
     GET /scans/:id/report.yaml
+    GET /scans/:id/report.html.zip
 
 When the extension is missing, it will default to `json`.
 
@@ -263,6 +264,8 @@ When the extension is missing, it will default to `json`.
 - [JSON](http://www.arachni-scanner.com/reports/report.json) (`json`)
 - [XML](http://www.arachni-scanner.com/reports/report.xml) (`xml`).
 - [YAML](http://www.arachni-scanner.com/reports/report.yml) (`yaml`)
+- [HTML](http://www.arachni-scanner.com/reports/report.html/)
+    ([zip](http://www.arachni-scanner.com/reports/report.html.zip)) (`html`).
 
 ### <a id="abort-or-shutdown-a-scan" href="#abort-or-shutdown-a-scan">Abort or shutdown a scan</a>
 
