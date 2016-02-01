@@ -2,6 +2,7 @@
 
 **Per-platform instructions:**
 
+* [Windows](#windows)
 * [Linux](#linux)
 * [OSX](#osx)
 * [*nix](#nix)
@@ -9,6 +10,11 @@
     * [Source based](#nix-source-based)
         * [Gem](#nix-gem)
         * [Source](#nix-source)
+
+## <a name="windows" href="#windows">Windows</a>
+
+Windows users can download the latest self-contained archive for their system from the
+website's [download](http://arachni-scanner.com/latest#MS-Windows) page.
 
 ## <a name="linux" href="#linux">Linux</a>
 
