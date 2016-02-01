@@ -392,7 +392,7 @@ This will suppress all messages except for for the ones denoting sucess -- usual
 
 <h2 name='scope'><a href='#scope'>Scope</a></h2>
 
-`pattern` refers to valid Ruby regular expressions without being enclosed by `/`.
+`pattern` refers to valid Ruby regular expressions without being enclosed by `/` and are thus case-sensitive and single-line.
 
 Examples:
 
