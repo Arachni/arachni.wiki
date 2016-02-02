@@ -1,5 +1,3 @@
-## Version 1.4
-
 * [Server](#server)
 * [API](#api)
   * [List scans](#list-scans)

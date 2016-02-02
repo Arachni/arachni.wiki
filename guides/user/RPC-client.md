@@ -1,5 +1,3 @@
-## Version 1.3.2
-
 The RPC client command line interface is similar to the
 [[Command line user interface | Command line user interface]].
 
