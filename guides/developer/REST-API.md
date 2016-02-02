@@ -32,7 +32,9 @@ Scans are identified by their IDs, a list of which can be retrieved with:
 }
 ```
 
-More information for each scan may be added later.
+Information about all active scans, grouped by their `id`.
+
+_Currently no scan-related information is provided but that may change in the future._
 
 ### <a id="perform-a-new-scan" href="#perform-a-new-scan">Perform a new scan</a>
 
