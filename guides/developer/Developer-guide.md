@@ -1,5 +1,3 @@
-# Version 1.4
-
 ## [Core API](http://rubydoc.info/github/Arachni/arachni)
 
 Automatically generated documentation of the Arachni code-base.
