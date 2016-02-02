@@ -21,4 +21,8 @@ An overview of the command-line RPC client interface.
 
 ##  [[RPC server]]
 
-An overview of the RPC-server.
+An overview of the RPC server.
+
+##  [[REST server]]
+
+An overview of the REST server.
