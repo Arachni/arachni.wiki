@@ -11,7 +11,7 @@
         * [[ RPC Server (Dispatcher) | RPC-server]]
         * [[ REST Server | REST server]]
 * [[For developers | Developer-guide]]
-    * [[ REST service | REST service]]
+    * [[ REST API | REST service]]
     * [[ RPC API | RPC-API]]
     * [Core API documentation](http://rubydoc.info/github/Arachni/arachni)
     * [[ Development environment | Development-environment]]
