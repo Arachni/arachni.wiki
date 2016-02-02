@@ -1,4 +1,4 @@
-# Dispatcher -- v1.1
+# Dispatcher
 
 Dispatchers are remote agents which provide you with scanner _Instances_ -- _Instances_
 are the entities that actually perform the scans.
