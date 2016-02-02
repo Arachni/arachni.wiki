@@ -1,4 +1,4 @@
-# REST service
+# REST API
 
 * [Server](#server)
 * [API](#api)
