@@ -15,6 +15,8 @@ In order to see everything Arachni has to offer execute:
 
 To see a control screen via which you can inspect an issue summary and perform actions like pausing/resuming, aborting, suspending etc., press `Enter` while the scan is running.
 
+**NOTE:** This functionality is not available on MS Windows.
+
 ### Examples
 
 You can simply run Arachni like so:
