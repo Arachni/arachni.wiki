@@ -1,4 +1,4 @@
-# REST API
+## Version 1.4
 
 * [Server](#server)
 * [API](#api)
