@@ -1,5 +1,3 @@
-## REST Server -- v1.4
-
 The REST server allows for remote management of scans over a simple web service.
 
 * [Setup](#setup)
