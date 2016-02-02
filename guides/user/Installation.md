@@ -1,7 +1,3 @@
-# Installation instructions -- v1.0
-
-**Per-platform instructions:**
-
 * [Windows](#windows)
 * [Linux](#linux)
 * [OSX](#osx)
