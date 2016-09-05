@@ -352,6 +352,10 @@ id = post( '/scans',
         page_limit: 10
     },
 
+    audit: {
+        elements: ['link', 'form', 'cookie']
+    },
+
     # Load all checks.
     checks: ['*']
 )['id']
