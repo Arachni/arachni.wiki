@@ -594,7 +594,7 @@ This option limits how deep into each page's DOM structure the scan should go.
 **Multiple invocations?**: `no`
 
 
-This option limits the ammoutn of events to be triggered for each page DOM snapshot.
+This option limits the amount of events to be triggered for each page DOM snapshot.
 
 <h3 name='scope-https-only'><a href='#scope-https-only'>HTTPS only (--scope-https-only)</a></h3>
 
