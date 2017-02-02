@@ -1,3 +1,7 @@
+# Notice
+
+The preferred way to setup a development environment is outlined bellow, if however the build scripts fail on your machine, you can still setup your environment manually by installing the necessary dependencies: https://github.com/Arachni/arachni/wiki/Installation#nix-source-based
+
 # Setting up a development environment
 
 In order to ensure that what you'll be experiencing during development will be
