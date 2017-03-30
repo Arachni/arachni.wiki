@@ -1390,7 +1390,7 @@ Amount of browser workers (process) to maintain in the pool.
 
 **Expects**: `integer`
 
-**Default**: `25`
+**Default**: `10`
 
 **Multiple invocations?**: `no`
 
