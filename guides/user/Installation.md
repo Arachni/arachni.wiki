@@ -10,17 +10,17 @@
 ## <a name="windows" href="#windows">Windows</a>
 
 Windows users can download the latest self-contained archive for their system from the
-website's [download](http://arachni-scanner.com/latest#MS-Windows) page.
+website's [download](http://www.arachni-scanner.com/download/#MS-Windows) page.
 
 ## <a name="linux" href="#linux">Linux</a>
 
 Linux users can download the latest self-contained archive for their system from the
-website's [download](http://arachni-scanner.com/latest#Linux) page.
+website's [download](http://www.arachni-scanner.com/download/#Linux) page.
 
 ## <a name="osx" href="#osx">Mac OSX</a>
 
 OSX users can download the latest self-contained archive for their system from the
-website's [download](http://arachni-scanner.com/latest#Mac-OSX) page.
+website's [download](http://www.arachni-scanner.com/download/#Mac-OSX) page.
 
 ## <a name="nix" href="#nix">*nix</a>
 
